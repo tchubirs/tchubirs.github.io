@@ -7,9 +7,9 @@
 // quadro (obterQuadro) e a transcricao ao vivo (transcrever) sao injetados por quem chama (simples.js), que
 // e quem conhece a ponte do app - este arquivo nao abre video nem fala com a Kick sozinho.
 
-import { construirPedido, pedidoValido, validarContexto, VERSAO_CONTRATO, VERSAO_PROMPT } from './contexto-rust.js?v=5f9baa2e3c';
-import { acharNaLista, linhasDaTranscricao } from './falas.js?v=5f9baa2e3c';
-import { etiquetasParaFiltro } from './titulo.js?v=5f9baa2e3c';
+import { construirPedido, pedidoValido, validarContexto, VERSAO_CONTRATO, VERSAO_PROMPT } from './contexto-rust.js?v=81a0d87b47';
+import { acharNaLista, linhasDaTranscricao } from './falas.js?v=81a0d87b47';
+import { etiquetasParaFiltro } from './titulo.js?v=81a0d87b47';
 
 export const MAX_CANDIDATOS_POR_LIVE = 20;
 export const CONCORRENCIA_PADRAO = 2;

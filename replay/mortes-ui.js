@@ -11,17 +11,17 @@
 // servidor e os nomes do jogo sem canal. As mortes ficam só neste aparelho, por evento, como os lances
 // marcados e descartados; as que vão para a montagem viajam no link do projeto com as outras kills.
 
-import { t, tn } from './idiomas.js?v=5f9baa2e3c';
-import { escapar } from './escapar.js?v=5f9baa2e3c';
+import { t, tn } from './idiomas.js?v=81a0d87b47';
+import { escapar } from './escapar.js?v=81a0d87b47';
 import {
   lerMortes, horasDasMortes, casarMortes, nomesSemCanal, marcasDasMortes, juntarMortes, mortesParaGuardar,
   mortesGuardadas, fusoDoAparelho,
-} from './mortes.js?v=5f9baa2e3c';
-import { lerApelidos, guardarApelidos, juntarApelidos } from './nomes.js?v=5f9baa2e3c';
-import { morteDoVideo, juntarDoVideo, confirmarPeloTiro, janelasDosTiros } from './achar-mortes.js?v=5f9baa2e3c';
-import { procurarMortes, podeDescodificar } from './achar-mortes-video.js?v=5f9baa2e3c';
-import { abrirQuadros, abrirLeitor, podeLer } from './ler-tela.js?v=5f9baa2e3c';
-import { juntar, tempoFalta } from './ouvir.js?v=5f9baa2e3c';
+} from './mortes.js?v=81a0d87b47';
+import { lerApelidos, guardarApelidos, juntarApelidos } from './nomes.js?v=81a0d87b47';
+import { morteDoVideo, juntarDoVideo, confirmarPeloTiro, janelasDosTiros } from './achar-mortes.js?v=81a0d87b47';
+import { procurarMortes, podeDescodificar } from './achar-mortes-video.js?v=81a0d87b47';
+import { abrirQuadros, abrirLeitor, podeLer } from './ler-tela.js?v=81a0d87b47';
+import { juntar, tempoFalta } from './ouvir.js?v=81a0d87b47';
 
 const GUARDADO = 'povix.mortes';
 const MAX_EVENTOS = 30;

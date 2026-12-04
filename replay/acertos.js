@@ -17,8 +17,8 @@
  * Os modelos (`acertos-modelos.js`) são vetores de 3 a 4 mil números em 8 bits, filtrados para a banda de cada um.
  */
 
-import { fft } from './alertas.js?v=5f9baa2e3c';
-import MODELOS_PADRAO from './acertos-modelos.js?v=5f9baa2e3c';
+import { fft } from './alertas.js?v=81a0d87b47';
+import MODELOS_PADRAO from './acertos-modelos.js?v=81a0d87b47';
 
 export const TAXA_ACERTO = 12000;
 /** A nota (correlação) mínima de um pico guardado como candidato. */

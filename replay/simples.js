@@ -10,34 +10,34 @@
 // sempre (abrir o canal, gravar o clipe) chega pela `ponte` que o app.js passa: este arquivo não mexe no
 // estado dele por conta própria.
 
-import { t, tn } from './idiomas.js?v=5f9baa2e3c';
-import { procurarCanais, vodsDoCanal, vodDaKick, slugDoNome } from './kick.js?v=5f9baa2e3c';
+import { t, tn } from './idiomas.js?v=81a0d87b47';
+import { procurarCanais, vodsDoCanal, vodDaKick, slugDoNome } from './kick.js?v=81a0d87b47';
 import {
   lerEntrada, montarLista, lancesParaLista, nomeDoArquivo, tempoNaLive, NOMES_NO_LANCE, QUANTOS,
   acharVod, guardarVod, mensagensDosPicos, lerUltimo, guardarUltimo, comMomentoDoLink,
-} from './simples-lista.js?v=5f9baa2e3c';
-import { varrerNoite } from './procurar-momentos.js?v=5f9baa2e3c';
-import { somDoCanal } from './alinhar.js?v=5f9baa2e3c';
-import { TAXA_TIROS } from './tiros.js?v=5f9baa2e3c';
-import { alertasDoCanal } from './alertas.js?v=5f9baa2e3c';
-import { montarIndice, chaveDoIndice, indiceValido } from './indice.js?v=5f9baa2e3c';
-import { janelasDosPicos, estimarFalta, estimarFaltaFracao, tempoFalta } from './ouvir.js?v=5f9baa2e3c';
-import { onde } from './relogio.js?v=5f9baa2e3c';
-import { abrirQuadrosEscondidos } from './rosto.js?v=5f9baa2e3c';
-import { escapar } from './escapar.js?v=5f9baa2e3c';
+} from './simples-lista.js?v=81a0d87b47';
+import { varrerNoite } from './procurar-momentos.js?v=81a0d87b47';
+import { somDoCanal } from './alinhar.js?v=81a0d87b47';
+import { TAXA_TIROS } from './tiros.js?v=81a0d87b47';
+import { alertasDoCanal } from './alertas.js?v=81a0d87b47';
+import { montarIndice, chaveDoIndice, indiceValido } from './indice.js?v=81a0d87b47';
+import { janelasDosPicos, estimarFalta, estimarFaltaFracao, tempoFalta } from './ouvir.js?v=81a0d87b47';
+import { onde } from './relogio.js?v=81a0d87b47';
+import { abrirQuadrosEscondidos } from './rosto.js?v=81a0d87b47';
+import { escapar } from './escapar.js?v=81a0d87b47';
 import {
   tituloDoMomento, etiquetasDoMomento, confExibida, confMedia, VERSAO_ETIQUETAS, textoDoContexto,
-} from './titulo.js?v=5f9baa2e3c';
+} from './titulo.js?v=81a0d87b47';
 import {
   lerFiltro, guardarFiltro, limparFiltro, filtroAtivo, filtraAlgo, aplicarFiltro, chipsDoFiltro, semChip, comFala, TIPOS_DO_FILTRO,
-} from './simples-filtro.js?v=5f9baa2e3c';
-import { lerFalas, guardarFala, acharNaLista, melhorFala } from './falas.js?v=5f9baa2e3c';
+} from './simples-filtro.js?v=81a0d87b47';
+import { lerFalas, guardarFala, acharNaLista, melhorFala } from './falas.js?v=81a0d87b47';
 import {
   analisarCandidatos, comContexto, contextoVigente, contextoDoMomento, precisaDeContexto, MAX_CANDIDATOS_POR_LIVE, ENDPOINT_PADRAO,
-} from './contexto-candidatos.js?v=5f9baa2e3c';
-import { VERSAO_CONTRATO, MAX_IMAGEM_BYTES } from './contexto-rust.js?v=5f9baa2e3c';
-import { fundirPovsPorCanal } from './simples-lista.js?v=5f9baa2e3c';
-import { transmissoesDaBusca, pedidoDaBusca, limitesDaBusca, relogioDoTrecho, mesmoPedido, guardarMedidaBusca, estimativaDaBusca } from './busca-escopo.js?v=5f9baa2e3c';
+} from './contexto-candidatos.js?v=81a0d87b47';
+import { VERSAO_CONTRATO, MAX_IMAGEM_BYTES } from './contexto-rust.js?v=81a0d87b47';
+import { fundirPovsPorCanal } from './simples-lista.js?v=81a0d87b47';
+import { transmissoesDaBusca, pedidoDaBusca, limitesDaBusca, relogioDoTrecho, mesmoPedido, guardarMedidaBusca, estimativaDaBusca } from './busca-escopo.js?v=81a0d87b47';
 
 const CHAVE_MODO = 'povix.modo';
 const CHAVE_VISTO = 'povix.simplesVisto';

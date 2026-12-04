@@ -6,11 +6,12 @@
 // Kick vinham outros clipes misturados. Duas abas: "Melhores" (por potencial; feed no celular, ranking
 // compacto em tela larga, só CSS) e "Por streamer" (uma fileira por streamer, o melhor primeiro).
 
-import { clipeDaKick, fonteDoVod, idDaPaginaDoVod } from './kick.js?v=5f9baa2e3c';
-import { escapar } from './escapar.js?v=5f9baa2e3c';
-import { paraLink } from './relogio.js?v=5f9baa2e3c';
-import { cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=5f9baa2e3c';
-import { prepararSomDaGravacao } from './retrato.js?v=5f9baa2e3c';
+import { clipeDaKick, fonteDoVod, idDaPaginaDoVod } from './kick.js?v=81a0d87b47';
+import { escapar } from './escapar.js?v=81a0d87b47';
+import { paraLink } from './relogio.js?v=81a0d87b47';
+import { cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=81a0d87b47';
+import { suavizar } from './suavizar.js?v=81a0d87b47';
+import { prepararSomDaGravacao } from './retrato.js?v=81a0d87b47';
 
 const TEXTOS = {
   pt: {
@@ -623,7 +624,7 @@ function textoDoPost(m, idioma, evento = '') {
   const tag = (x) => `#${String(x).normalize('NFKD').replace(/[^\p{L}\p{N}_]/gu, '')}`;
   const tags = ['rust', 'rustclips', 'kick', evento, m.canal].filter(Boolean).map(tag);
   const resumo = (m.resumo && (m.resumo[idioma] || m.resumo.pt)) || '';
-  return `${resumo}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
+  return `${suavizar(resumo)}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
 }
 
 async function copiarPost(botao) {

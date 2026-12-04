@@ -3,17 +3,18 @@
 // "Tela cheia" do modo simples; o 9:16 grava esse MP4 num quadro vertical (retrato.js), com a webcam por cima
 // quando o rosto do streamer se acha (rosto.js) e o meio do jogo quando não.
 
-import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=5f9baa2e3c';
-import { executarCorte, emMp4 } from './baixar.js?v=5f9baa2e3c';
-import { lerTs, recortar, juntarMp4 } from './mp4.js?v=5f9baa2e3c';
-import { juntarGravados } from './juntar-gravados.js?v=5f9baa2e3c';
+import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=81a0d87b47';
+import { executarCorte, emMp4 } from './baixar.js?v=81a0d87b47';
+import { lerTs, recortar, juntarMp4 } from './mp4.js?v=81a0d87b47';
+import { juntarGravados } from './juntar-gravados.js?v=81a0d87b47';
 import {
   gravar, enquadramentoInicial, reformar, limitar, divisaoDoQuadro, DIVISAO_OMISSAO, extensaoDe, RETRATO, zonaSegura,
-} from './retrato.js?v=5f9baa2e3c';
-import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=5f9baa2e3c';
+} from './retrato.js?v=81a0d87b47';
+import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=81a0d87b47';
+import { suavizar } from './suavizar.js?v=81a0d87b47';
 import {
   abrirDetector, procurarRosto, caixaDaWebcam, instantesDoClipe, rostoGuardado, guardarRosto,
-} from './rosto.js?v=5f9baa2e3c';
+} from './rosto.js?v=81a0d87b47';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CLIPE = /^clip_[A-Za-z0-9]{10,40}$/;
@@ -92,7 +93,8 @@ export function linhasDaChamada(texto, largura, medir, px) {
   return null;
 }
 
-function desenharChamada(ctx, texto, alvo = RETRATO) {
+function desenharChamada(ctx, textoOriginal, alvo = RETRATO) {
+  const texto = suavizar(textoOriginal);
   const zona = zonaSegura(alvo);
   const margem = Math.round(alvo.largura * 0.05);
   const largura = zona.direita - margem * 2;

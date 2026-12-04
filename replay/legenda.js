@@ -11,9 +11,10 @@
 // da noite (o início do clipe mais o tempo dentro do áudio). Assim, aparar as pontas do clipe depois
 // de gerar a legenda não desalinha nada.
 
-import { geometria as geometriaDoChat, limparChat, LETRA } from './chat-clipe.js?v=5f9baa2e3c';
-import { ZONA_TIKTOK } from './retrato.js?v=5f9baa2e3c';
-import { limparCaixas } from './caixa-previa.js?v=5f9baa2e3c';
+import { geometria as geometriaDoChat, limparChat, LETRA } from './chat-clipe.js?v=81a0d87b47';
+import { ZONA_TIKTOK } from './retrato.js?v=81a0d87b47';
+import { limparCaixas } from './caixa-previa.js?v=81a0d87b47';
+import { transcricaoSuave } from './suavizar.js?v=81a0d87b47';
 
 export const ESTILOS = ['destaque', 'palavra', 'simples'];
 export const TAMANHOS = ['p', 'm', 'g'];
@@ -580,7 +581,8 @@ function caixaRedonda(ctx, x, y, w, h, r) {
  * `geo` vem de `geometriaLegenda`; `nome` é o slug do streamer (só aparece com a escolha ligada).
  * Devolve true se pintou alguma coisa.
  */
-export function desenharLegenda(ctx, tr, ms, legenda, geo, { nome = '' } = {}) {
+export function desenharLegenda(ctx, trOriginal, ms, legenda, geo, { nome = '' } = {}) {
+  const tr = transcricaoSuave(trOriginal);
   const l = limparLegenda(legenda);
   const px = geo.fonte;
   const fonte = fonteDe(l.estilo, px);
