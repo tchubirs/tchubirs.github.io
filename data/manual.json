@@ -1,0 +1,122 @@
+﻿{
+ "_leia": "Dados que só o Tchubi sabe. Campo null = não aparece no site. Nada aqui é inventado. Pra preencher: steam.profileUrl (link do perfil), twitchrivals.link (canal/VOD), editions[].placement {en,pt} e editions[].vod (link do VOD ou clipe).",
+ "steam": {
+  "profileUrl": null
+ },
+ "twitchAllTime": {
+  "peakViewers": null,
+  "hoursStreamed": null,
+  "source": null
+ },
+ "kickFollowers": {
+  "value": 3071,
+  "checked": "2026-10-27"
+ },
+ "events": [
+  {
+   "id": "kickoff1",
+   "name": "Rust Kick Off",
+   "date": "2025-11-09",
+   "facts": {
+    "en": "November 9, 2025 · 150+ creators invited",
+    "pt": "9 de novembro de 2025 · mais de 150 criadores convidados"
+   },
+   "placement": {
+    "en": "Champion",
+    "pt": "Campeão"
+   },
+   "proof": [],
+   "won": true,
+   "confirmed": "dono, 27/10/2026; data 9 nov. 2025 confirmada pelo dono em 15/12/2026",
+   "source": "https://streamscharts.com/news/rust-kick-off-2025-viewership-chat-analytics"
+  },
+  {
+   "id": "kickoff2",
+   "name": "Rust Kick Off 2",
+   "date": "2026-06",
+   "facts": {
+    "en": "$100,000 tournament with 150 of the biggest Rust creators.",
+    "pt": "Torneio de US$ 100 mil com 150 dos maiores criadores de Rust."
+   },
+   "placement": null,
+   "proof": [
+    {
+     "type": "youtube",
+     "id": "xhmwzLwGmwY",
+     "title": "Farmei 5k dol em 30 segundos no KICK OFF 2",
+     "short": true
+    },
+    {
+     "type": "youtube",
+     "id": "glsJdnCz7qs",
+     "title": "Dormi no RUST KICK OFF 2 valendo 100k dol",
+     "short": true
+    }
+   ]
+  },
+  {
+   "id": "twitchrivals",
+   "name": "Twitch Rivals: Rust",
+   "editions": [
+    {
+     "n": "III",
+     "date": "2023-05",
+     "facts": {
+      "en": "May 16–20, 2023 · $100K prize pool · 160 creators",
+      "pt": "16 a 20 de maio de 2023 · US$ 100 mil · 160 criadores"
+     },
+     "placement": null,
+     "source": "https://devtrackers.gg/rust/p/0a39c521-twitch-rivals-rust-iii-event",
+     "vod": null
+    },
+    {
+     "n": "IV",
+     "date": "2023-12",
+     "facts": {
+      "en": "Dec 11–15, 2023 · $100K prize pool · 10th anniversary edition",
+      "pt": "11 a 15 de dez. de 2023 · US$ 100 mil · edição de 10 anos do Rust"
+     },
+     "placement": null,
+     "source": "https://escharts.com/tournaments/other/twitch-rivals-rust-10th-anniversary-team-battle-iv",
+     "vod": null
+    },
+    {
+     "n": "V",
+     "date": "2024-12",
+     "facts": {
+      "en": "Dec 9–14, 2024 · $100K prize pool",
+      "pt": "9 a 14 de dez. de 2024 · US$ 100 mil"
+     },
+     "placement": null,
+     "source": "https://escharts.com/tournaments/other/twitch-rivals-rust-team-battle-v",
+     "vod": null
+    },
+    {
+     "n": "VI",
+     "date": "2025-12",
+     "facts": {
+      "en": "Dec 8–12, 2025 · $100K prize pool · 150 creators",
+      "pt": "8 a 12 de dez. de 2025 · US$ 100 mil · 150 criadores"
+     },
+     "placement": null,
+     "source": "https://rust.facepunch.com/news/getting-it-right/",
+     "vod": null
+    }
+   ],
+   "proof": [],
+   "link": null
+  },
+  {
+   "id": "facepunch",
+   "name": "Facepunch",
+   "date": null,
+   "facts": {
+    "en": "Official partner of Facepunch, the studio behind Rust.",
+    "pt": "Parceiro oficial da Facepunch, o estúdio do Rust."
+   },
+   "placement": null,
+   "proof": []
+  }
+ ]
+}
+
