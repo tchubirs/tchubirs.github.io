@@ -8,6 +8,11 @@
   "hoursStreamed": null,
   "source": null
  },
+ "twitchFollowers": {
+  "value": 41465,
+  "checked": "2026-12-15",
+  "source": "https://www.twitchmetrics.net/c/105867680-tchubi (41.465); a pagina do canal na Twitch mostra 41,5 mil em 15/12/2026"
+ },
  "kickFollowers": {
   "value": 3071,
   "checked": "2026-10-27"

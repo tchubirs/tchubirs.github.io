@@ -36,7 +36,7 @@
       sKickoff: 'A $100,000 Rust tournament with 150 of the biggest creators. I played it live.',
       sRivals: 'Twitch\'s official Rust event with the biggest creators in the world. I played four editions.', sKickoff1: 'The first Rust Kick Off, Kick\'s Rust tournament for creators. I played it live.', tipKickoff1: 'Kick\'s first Rust tournament', editions: 'Editions', played: 'Played', source: 'Source', watchRivals: 'Watch on Twitch ↗', steamProfile: 'Steam profile ↗', first: '1st', platform: 'Platform', tipKickoff1Won: 'Champion · Kick\'s first Rust tournament', sKickoff1Won: 'Won the first Rust Kick Off, Kick\'s Rust tournament for creators.',
       sFacepunch: 'Official partner of Facepunch, the studio behind Rust.',
-      sLtg: 'My training server for BR/LATAM. 1v1 arenas, BedWars, FFA, Battlefield, targets. I run it and write the plugins behind it.',
+      sLtg: 'Aim-training Rust server for BR/LATAM. Seven modes on one IP: 1v1 arenas, BedWars, FFA, Battlefield, targets. Monthly ranking with prizes. I run it and write the plugins behind it.',
       sTwitch: 'Main channel. Rust in Portuguese, long sessions, an active chat.',
       sKick: 'Verified creator on Kick.',
       sYt: 'Highlights and clips from the streams.',
@@ -64,7 +64,7 @@
       sKickoff: 'Torneio de Rust de US$ 100 mil com 150 dos maiores criadores. Joguei ao vivo.',
       sRivals: 'O evento oficial de Rust da Twitch, com os maiores criadores do mundo. Joguei quatro edições.', sKickoff1: 'O primeiro Rust Kick Off, o torneio de Rust da Kick pra criadores. Joguei ao vivo.', tipKickoff1: 'Primeiro torneio de Rust da Kick', editions: 'Edições', played: 'Joguei', source: 'Fonte', watchRivals: 'Ver na Twitch ↗', steamProfile: 'Perfil na Steam ↗', first: '1º', platform: 'Plataforma', tipKickoff1Won: 'Campeão · primeiro torneio de Rust da Kick', sKickoff1Won: 'Venci o primeiro Rust Kick Off, o torneio de Rust da Kick pra criadores.',
       sFacepunch: 'Parceiro oficial da Facepunch, o estúdio do Rust.',
-      sLtg: 'Meu servidor de treino pra BR/LATAM. Arenas 1v1, BedWars, FFA, Battlefield, alvos. Eu rodo ele e escrevo os plugins.',
+      sLtg: 'Servidor de treino de mira pra BR/LATAM. Sete modos num IP só: arenas 1v1, BedWars, FFA, Battlefield, alvos. Ranking mensal com premiação. Eu rodo ele e escrevo os plugins.',
       sTwitch: 'Canal principal. Rust em português, sessões longas, chat ativo.',
       sKick: 'Criador verificado na Kick.',
       sYt: 'Melhores momentos e clipes das lives.',
@@ -75,12 +75,12 @@
   };
   const PROJECTS = {
     en: [
-      ['AURA LTG', 'My Rust training server, live for BR/LATAM: 1v1 arenas, BedWars, FFA, Battlefield. I run it and write the plugins behind it.', 'https://ltgrust.com', 'ltgrust.com ↗'],
+      ['LTG AURA', 'Aim-training Rust server for BR/LATAM: seven modes on one IP, monthly ranking with prizes. I run it and write the plugins behind it.', 'https://ltgrust.com', 'ltgrust.com ↗'],
       ['AURA', 'My Rust server network for BR/LATAM. 2x trio server.', 'https://aurarust.gg', 'aurarust.gg ↗'],
       ['Povix', 'Syncs every streamer POV of a Rust event on Kick, finds the big moments and turns them into ready-to-post clips.', 'https://tchubirs.github.io/replay/momentos.html', 'see it live ↗']
     ],
     pt: [
-      ['AURA LTG', 'Meu servidor de treino de Rust, no ar pra BR/LATAM: arenas 1v1, BedWars, FFA, Battlefield. Eu rodo ele e escrevo os plugins.', 'https://ltgrust.com', 'ltgrust.com ↗'],
+      ['LTG AURA', 'Servidor de treino de mira de Rust pra BR/LATAM: sete modos num IP só, ranking mensal com premiação. Eu rodo ele e escrevo os plugins.', 'https://ltgrust.com', 'ltgrust.com ↗'],
       ['AURA', 'Minha rede de servidores de Rust pra BR/LATAM. Servidor 2x trio.', 'https://aurarust.gg', 'aurarust.gg ↗'],
       ['Povix', 'Sincroniza o POV de todos os streamers de um evento de Rust na Kick, acha os melhores lances e entrega o clipe pronto pra postar.', 'https://tchubirs.github.io/replay/momentos.html', 'ver no ar ↗']
     ]
@@ -129,13 +129,22 @@
     pick: ['00111110', '01000011', '00000101', '00001010', '00010100', '00101000', '01010000', '10100000']
   };
   const pix = name => `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${PIX[name].map((row, y) => [...row].map((b, x) => b === '1' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('')}</svg>`;
+  // Simple Icons (CC0) para Twitch/Kick/YouTube/Facepunch; triangulo da AURA = favicon do aurarust.gg
+  const LOGO = {
+﻿    twitch: ['0 0 24 24', 'M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z'],
+    kick: ['0 0 24 24', 'M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z'],
+    youtube: ['0 0 24 24', 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'],
+    facepunch: ['0 0 24 24', 'M12 0C5.388 0 0 5.388 0 12s5.388 12 12 12 12-5.388 12-12S18.629 0 12 0zm0 21.314c-5.133 0-9.297-4.164-9.297-9.297S6.867 2.72 12 2.72s9.297 4.164 9.297 9.297-4.164 9.297-9.297 9.297zM10.028 12l1.48 1.479-1.922 1.92-1.478-1.478-1.428 1.444-1.92-1.92L6.203 12l-1.377-1.377 1.92-1.904 1.36 1.377 1.411-1.41 1.921 1.903L10.03 12zm9.162-1.462-1.411 1.411 1.479 1.479-1.92 1.904-1.48-1.48-1.444 1.446-1.904-1.921 1.445-1.428-1.377-1.377 1.904-1.92 1.376 1.376 1.411-1.41 1.92 1.92z'],
+    aura: ['0 0 100 100', 'M50 9.2 6 84.9 41.6 66.3 27.9 67.6 34.4 55.6 48.1 51.4 36 53.2 50 27.5 64 53.2 51.9 51.4 65.6 55.6 72.1 67.6 58.4 66.3 94 84.9Z']
+  };
+  const logo = (name, label) => `<svg viewBox="${LOGO[name][0]}" role="img" aria-label="${label}" class="logo"><title>${label}</title><path d="${LOGO[name][1]}"/></svg>`;
   const loc = v => v && typeof v === 'object' ? v[lang] : v;
   const ev = id => (manual.events || []).find(e => e.id === id) || {};
   const yt = (id, short) => ({ thumb: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, url: short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`, short: !!short });
 
   function items() {
     const tw = stats.twitch || {}, k = stats.kick || {}, ko = ev('kickoff2'), ko1 = ev('kickoff1'), tr = ev('twitchrivals'), fp = ev('facepunch');
-    const at = manual.twitchAllTime || {};
+    const at = manual.twitchAllTime || {}, twF = manual.twitchFollowers || {};
     const ytList = stats.youtube || [];
     const proofs = e => (e.proof || []).filter(p => p.type === 'youtube').map(p => ({ ...yt(p.id, p.short), title: p.title }));
     const eds = tr.editions || [];
@@ -152,20 +161,20 @@
         stats: [[t('editions'), String(eds.length)]],
         rows: eds.map(e => [`Rivals ${e.n}`, [e.facts?.[lang] || monthYear(e.date), loc(e.placement)].filter(Boolean).join(' · ') || t('played'), e.source, e.vod]),
         media: proofs(tr), link: tr.link ? [tr.link, t('watchRivals')] : null },
-      { id: 'facepunch', cls: 'c-event', icon: 'badge', name: 'Facepunch', meta: t('tipFacepunch'), qty: '✓', tip: t('tipFacepunch'),
+      { id: 'facepunch', cls: 'c-event', logo: 'facepunch', name: 'Facepunch', meta: t('tipFacepunch'), qty: '✓', tip: t('tipFacepunch'),
         title: 'Facepunch', sub: t('tipFacepunch'), desc: fp.facts?.[lang] || t('sFacepunch'), stats: [], media: [] },
-      { id: 'ltg', icon: 'server', name: 'AURA LTG', meta: 'BR / LATAM', tag: 'LIVE', tip: t('tipLtg'),
-        title: 'AURA LTG', sub: 'BR / LATAM', desc: t('sLtg'), stats: [], media: [{ thumb: 'assets/ltg.jpg', url: 'https://ltgrust.com', title: 'ltgrust.com' }], link: ['https://ltgrust.com', t('ltgSite')] },
-      { id: 'rustaco', icon: 'server', name: 'AURA', meta: 'BR / LATAM · 2x', tip: t('tipRustaco'),
+      { id: 'ltg', cls: 'c-ltg', mono: 'LTG', name: 'LTG AURA', meta: 'BR / LATAM', tag: 'LIVE', tip: t('tipLtg'),
+        title: 'LTG AURA', sub: 'BR / LATAM · aim training', desc: t('sLtg'), stats: [], media: [{ thumb: 'assets/ltg-2026.jpg', url: 'https://ltgrust.com', title: 'ltgrust.com' }], link: ['https://ltgrust.com', t('ltgSite')] },
+      { id: 'rustaco', logo: 'aura', name: 'AURA', meta: 'BR / LATAM · 2x', tip: t('tipRustaco'),
         title: 'AURA', sub: 'aurarust.gg', desc: t('sRustaco'), stats: [], media: [], link: ['https://aurarust.gg', 'aurarust.gg ↗'] },
-      { id: 'twitch', cls: 'c-hp', mono: 'TW', name: 'Twitch', meta: t('tipTwitch'), qty: fmt(tw.followers), tip: t('tipTwitch'),
+      { id: 'twitch', cls: 'c-tw', logo: 'twitch', name: 'Twitch', meta: t('tipTwitch'), qty: fmt(twF.value ?? tw.followers), tip: t('tipTwitch'),
         title: 'Twitch', sub: '/tchubi', desc: t('sTwitch'),
-        stats: [[t('followers') + (stats.updated ? ` · ${t('asOf')}${date(stats.updated)}` : ''), full(tw.followers)], at.peakViewers && [t('peak'), full(at.peakViewers)], at.hoursStreamed && [t('hours'), full(at.hoursStreamed)]],
+        stats: [[t('followers') + (twF.checked ? ` · ${t('asOf')}${date(twF.checked)}` : stats.updated ? ` · ${t('asOf')}${date(stats.updated)}` : ''), full(twF.value ?? tw.followers)], at.peakViewers && [t('peak'), full(at.peakViewers)], at.hoursStreamed && [t('hours'), full(at.hoursStreamed)]],
         media: (tw.clipsAll || []).slice(0, 2).map(c => ({ thumb: c.thumb, url: c.url, title: c.title })), link: ['https://twitch.tv/tchubi', 'twitch.tv/tchubi ↗'] },
-      { id: 'kick', cls: 'c-water', mono: 'KK', name: 'Kick', meta: t('tipKick'), qty: fmt(manual.kickFollowers?.value), tip: t('tipKick'),
+      { id: 'kick', cls: 'c-kk', logo: 'kick', name: 'Kick', meta: t('tipKick'), qty: fmt(manual.kickFollowers?.value), tip: t('tipKick'),
         title: 'Kick', sub: k.live ? t('live') : '/tchubi', desc: t('sKick'),
         stats: [[t('followers') + (manual.kickFollowers?.checked ? ` · ${t('asOf')}${date(manual.kickFollowers.checked)}` : ''), full(manual.kickFollowers?.value)], [t('verified'), '✓']], media: [], link: ['https://kick.com/tchubi', 'kick.com/tchubi ↗'] },
-      { id: 'youtube', cls: 'c-food', mono: 'YT', name: 'YouTube', meta: ytList[0] ? date(ytList[0].published) : t('tipYt'), qty: ytList.length ? String(ytList.length) : null, tip: t('tipYt'),
+      { id: 'youtube', cls: 'c-yt', logo: 'youtube', name: 'YouTube', meta: ytList[0] ? date(ytList[0].published) : t('tipYt'), tip: t('tipYt'),
         title: 'YouTube', sub: ytList[0] ? date(ytList[0].published) : '', desc: t('sYt'), stats: [],
         media: ytList.slice(0, 2).map(v => ({ thumb: v.thumb, url: v.url, title: v.title, short: v.short })), link: ['https://www.youtube.com/c/Tchubi', 'youtube.com/c/Tchubi ↗'] }
     ];
@@ -174,14 +183,14 @@
       title: 'Rust · Steam', sub: stats.steam?.name || '', desc: t('sSteam'), stats: [stats.steam?.rustHours && [t('rustHours'), full(stats.steam.rustHours)], stats.steam?.memberSince && [t('since'), stats.steam.memberSince]], media: [], link: [steamUrl, t('steamProfile')] });
     return list;
   }
-  const perRow = () => matchMedia('(max-width:700px)').matches ? 3 : 4;
+  const perRow = () => 3;
   let selected = 'kickoff1';
   function renderInv() {
     const list = items();
     $('#inv').innerHTML = list.map(it => `
       <button class="slot ${it.cls || ''}" role="option" data-id="${it.id}" aria-selected="${it.id === selected}">
         ${it.tag ? `<span class="s-tag">${esc(it.tag)}</span>` : ''}
-        ${it.icon ? pix(it.icon) : `<span class="s-mono">${it.mono}</span>`}
+        ${it.logo ? logo(it.logo, it.name) : it.icon ? pix(it.icon) : `<span class="s-mono">${it.mono}</span>`}
         <span class="s-name">${esc(it.name)}</span>
         ${it.meta ? `<span class="s-meta">${esc(it.meta)}</span>` : ''}
         ${it.qty ? `<span class="s-qty">${esc(it.qty)}</span>` : ''}
@@ -220,7 +229,7 @@
     $('#updated').textContent = stats.updated ? t('updated') + date(stats.updated) : '';
   }
   function renderHud() {
-    const f = stats.twitch?.followers;
+    const f = manual.twitchFollowers?.value ?? stats.twitch?.followers;
     if (f) $('#hud-twitch').textContent = fmt(f);
     const kf = manual.kickFollowers?.value;
     if (kf) $('#hud-kick').textContent = fmt(kf);
