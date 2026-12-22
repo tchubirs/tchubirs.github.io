@@ -10,6 +10,7 @@ import { clipeDaKick, fonteDoVod, idDaPaginaDoVod } from './kick.js';
 import { escapar } from './escapar.js';
 import { paraLink } from './relogio.js';
 import { cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js';
+import { suavizar } from './suavizar.js';
 import { prepararSomDaGravacao } from './retrato.js';
 
 const TEXTOS = {
@@ -623,7 +624,7 @@ function textoDoPost(m, idioma, evento = '') {
   const tag = (x) => `#${String(x).normalize('NFKD').replace(/[^\p{L}\p{N}_]/gu, '')}`;
   const tags = ['rust', 'rustclips', 'kick', evento, m.canal].filter(Boolean).map(tag);
   const resumo = (m.resumo && (m.resumo[idioma] || m.resumo.pt)) || '';
-  return `${resumo}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
+  return `${suavizar(resumo)}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
 }
 
 async function copiarPost(botao) {

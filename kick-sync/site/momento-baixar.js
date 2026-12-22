@@ -11,6 +11,7 @@ import {
   gravar, enquadramentoInicial, reformar, limitar, divisaoDoQuadro, DIVISAO_OMISSAO, extensaoDe, RETRATO, zonaSegura,
 } from './retrato.js';
 import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js';
+import { suavizar } from './suavizar.js';
 import {
   abrirDetector, procurarRosto, caixaDaWebcam, instantesDoClipe, rostoGuardado, guardarRosto,
 } from './rosto.js';
@@ -92,7 +93,8 @@ export function linhasDaChamada(texto, largura, medir, px) {
   return null;
 }
 
-function desenharChamada(ctx, texto, alvo = RETRATO) {
+function desenharChamada(ctx, textoOriginal, alvo = RETRATO) {
+  const texto = suavizar(textoOriginal);
   const zona = zonaSegura(alvo);
   const margem = Math.round(alvo.largura * 0.05);
   const largura = zona.direita - margem * 2;

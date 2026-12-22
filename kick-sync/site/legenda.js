@@ -14,6 +14,7 @@
 import { geometria as geometriaDoChat, limparChat, LETRA } from './chat-clipe.js';
 import { ZONA_TIKTOK } from './retrato.js';
 import { limparCaixas } from './caixa-previa.js';
+import { transcricaoSuave } from './suavizar.js';
 
 export const ESTILOS = ['destaque', 'palavra', 'simples'];
 export const TAMANHOS = ['p', 'm', 'g'];
@@ -580,7 +581,8 @@ function caixaRedonda(ctx, x, y, w, h, r) {
  * `geo` vem de `geometriaLegenda`; `nome` é o slug do streamer (só aparece com a escolha ligada).
  * Devolve true se pintou alguma coisa.
  */
-export function desenharLegenda(ctx, tr, ms, legenda, geo, { nome = '' } = {}) {
+export function desenharLegenda(ctx, trOriginal, ms, legenda, geo, { nome = '' } = {}) {
+  const tr = transcricaoSuave(trOriginal);
   const l = limparLegenda(legenda);
   const px = geo.fonte;
   const fonte = fonteDe(l.estilo, px);
