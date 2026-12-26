@@ -405,5 +405,7 @@ export async function clipeDaKick(id, { buscar = fetch, sinal } = {}) {
     // mão dá 403 e parece um clipe apagado.
     m3u8: clip.video_url || clip.clip_url,
     vodId: clip.livestream_id ? String(clip.livestream_id) : null,
+    // O segundo do VOD em que o clipe começa: põe o clipe no relógio da noite.
+    vodInicioS: Number.isFinite(clip.vod_starts_at) ? clip.vod_starts_at : null,
   };
 }

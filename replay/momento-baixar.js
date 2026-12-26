@@ -3,17 +3,18 @@
 // "Tela cheia" do modo simples; o 9:16 grava esse MP4 num quadro vertical (retrato.js), com a webcam por cima
 // quando o rosto do streamer se acha (rosto.js) e o meio do jogo quando não.
 
-import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=5f9baa2e3c';
-import { executarCorte, emMp4 } from './baixar.js?v=5f9baa2e3c';
-import { lerTs, recortar, juntarMp4 } from './mp4.js?v=5f9baa2e3c';
-import { juntarGravados } from './juntar-gravados.js?v=5f9baa2e3c';
+import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=af44697be9';
+import { executarCorte, emMp4 } from './baixar.js?v=af44697be9';
+import { lerTs, recortar, juntarMp4 } from './mp4.js?v=af44697be9';
+import { juntarGravados } from './juntar-gravados.js?v=af44697be9';
 import {
   gravar, enquadramentoInicial, reformar, limitar, divisaoDoQuadro, DIVISAO_OMISSAO, extensaoDe, RETRATO, zonaSegura,
-} from './retrato.js?v=5f9baa2e3c';
-import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=5f9baa2e3c';
+} from './retrato.js?v=af44697be9';
+import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=af44697be9';
+import { suavizar } from './suavizar.js?v=af44697be9';
 import {
   abrirDetector, procurarRosto, caixaDaWebcam, instantesDoClipe, rostoGuardado, guardarRosto,
-} from './rosto.js?v=5f9baa2e3c';
+} from './rosto.js?v=af44697be9';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CLIPE = /^clip_[A-Za-z0-9]{10,40}$/;
@@ -92,7 +93,8 @@ export function linhasDaChamada(texto, largura, medir, px) {
   return null;
 }
 
-function desenharChamada(ctx, texto, alvo = RETRATO) {
+function desenharChamada(ctx, textoOriginal, alvo = RETRATO) {
+  const texto = suavizar(textoOriginal);
   const zona = zonaSegura(alvo);
   const margem = Math.round(alvo.largura * 0.05);
   const largura = zona.direita - margem * 2;
@@ -131,6 +133,34 @@ async function melhorPlaylist(url, sinal) {
   return { playlist: lerPlaylist(await lerTexto(melhor.url, sinal), melhor.url), qualidade: melhor };
 }
 
+/** A Kick apaga as gravações em 7 a 30 dias: depois disso só abre o que tem clipe. */
+const VOD_VIVE_MS = 30 * 86_400_000;
+export const vodVive = (m, agora = Date.now()) => UUID.test(m?.uuid || '') && Number.isFinite(m.aosS) && agora - m.inicioMs < VOD_VIVE_MS;
+export const aindaAbre = (m, agora = Date.now()) => CLIPE.test(m?.clipe || '') || vodVive(m, agora);
+
+/**
+ * De onde sai o vídeo de um momento: o VOD, ou o clipe da Kick quando não há VOD ou ele já foi apagado (a Kick
+ * apaga os VODs em 7 a 30 dias e os clipes ficam; medido em 26/12: 0 VODs do Abisal confirmados, 47 de 54 clipes vivos).
+ * `relogioMs` é a hora da noite no segundo 0 do vídeo, ou null quando não se sabe.
+ */
+export async function fonteDoMomento(m, { sinal } = {}) {
+  const temClipe = CLIPE.test(m.clipe || '');
+  if (UUID.test(m.uuid || '') && Number.isFinite(m.aosS)) {
+    try {
+      const f = await fonteDoVod(m.uuid, { sinal });
+      return { vod: true, m3u8: f.m3u8, vodId: f.vodId, relogioMs: m.inicioMs - m.aosS * 1000 };
+    } catch (e) {
+      if (e?.name === 'AbortError' || !temClipe) throw e;
+    }
+  }
+  if (!temClipe) throw Object.assign(new Error('sem vídeo'), { name: 'SEM-VIDEO' });
+  const c = await clipeDaKick(m.clipe, { sinal });
+  return {
+    vod: false, m3u8: c.m3u8, vodId: null,
+    relogioMs: Number.isFinite(m.aosS) && Number.isFinite(c.vodInicioS) ? m.inicioMs + (c.vodInicioS - m.aosS) * 1000 : null,
+  };
+}
+
 /**
  * O MP4 16:9 do momento. Com VOD, a janela que a tela toca: de `antesS` antes de `aosS` até ao fim do momento,
  * contada no tempo do próprio vídeo (o mesmo que o player usa). Sem VOD, o clipe da Kick inteiro.
@@ -138,24 +168,24 @@ async function melhorPlaylist(url, sinal) {
  * `gancho` (só com VOD e pico conhecido): {deS, ateS} dos ~2 s do pico no tempo do arquivo sem gancho, para o
  * 9:16 gravar à frente. Com `comGancho`, o MP4 já sai com eles à frente: duas entradas na lista de edição, sem
  * reconverter (mp4.js), e `comGancho: true` na volta.
+ *
+ * `corte` ({deS, ateS} no tempo do vídeo que toca) troca a janela pela que a pessoa escolheu; aí não há gancho.
  */
-export async function cortarMomento(m, { antesS = 3, comGancho = false, sinal, aoProgresso } = {}) {
-  let url;
+export async function cortarMomento(m, { antesS = 3, comGancho = false, corte = null, sinal, aoProgresso } = {}) {
+  const fonte = await fonteDoMomento(m, { sinal });
   let deS;
   let ateS;
   let g = null;
-  if (UUID.test(m.uuid || '') && Number.isFinite(m.aosS)) {
-    url = (await fonteDoVod(m.uuid, { sinal })).m3u8;
+  if (corte) {
+    deS = Math.max(0, corte.deS);
+    ateS = corte.ateS;
+  } else if (fonte.vod) {
     deS = Math.max(0, m.aosS - antesS);
     ateS = m.aosS + (m.fimMs - m.inicioMs) / 1000;
     const gm = ganchoDoMomento(m);
     if (gm) g = { deS: m.aosS + (gm.deMs - m.inicioMs) / 1000, ateS: m.aosS + (gm.ateMs - m.inicioMs) / 1000 };
-  } else if (CLIPE.test(m.clipe || '')) {
-    url = (await clipeDaKick(m.clipe, { sinal })).m3u8;
-  } else {
-    throw Object.assign(new Error('sem vídeo'), { name: 'SEM-VIDEO' });
   }
-  const { playlist, qualidade } = await melhorPlaylist(url, sinal);
+  const { playlist, qualidade } = await melhorPlaylist(fonte.m3u8, sinal);
   if (deS == null) { deS = 0; ateS = playlist.duracaoS; }
   const segmentos = playlist.segmentos.filter((s) => s.mediaT + s.duracaoS > deS && s.mediaT < ateS);
   if (!segmentos.length) throw Object.assign(new Error('o vídeo não cobre o momento'), { name: 'SEM-VIDEO' });
@@ -195,8 +225,8 @@ export async function cortarMomento(m, { antesS = 3, comGancho = false, sinal, a
   return {
     blob: new Blob([r.bytes], { type: r.tipo }), tipo: r.tipo, duracaoS: r.duracaoS ?? ateS - deS, fps: qualidade.fps,
     gancho, comGancho: embutido,
-    // O relógio da noite no segundo 0 do arquivo (para a legenda), quando o corte saiu de um VOD.
-    relogioMs: Number.isFinite(m.aosS) && UUID.test(m.uuid || '') ? m.inicioMs + (inicioS - m.aosS) * 1000 : null,
+    // O relógio da noite no segundo 0 do arquivo (para a legenda).
+    relogioMs: fonte.relogioMs == null ? null : fonte.relogioMs + inicioS * 1000,
   };
 }
 

@@ -6,11 +6,12 @@
 // Kick vinham outros clipes misturados. Duas abas: "Melhores" (por potencial; feed no celular, ranking
 // compacto em tela larga, só CSS) e "Por streamer" (uma fileira por streamer, o melhor primeiro).
 
-import { clipeDaKick, fonteDoVod, idDaPaginaDoVod } from './kick.js?v=5f9baa2e3c';
-import { escapar } from './escapar.js?v=5f9baa2e3c';
-import { paraLink } from './relogio.js?v=5f9baa2e3c';
-import { cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=5f9baa2e3c';
-import { prepararSomDaGravacao } from './retrato.js?v=5f9baa2e3c';
+import { fonteDoVod, idDaPaginaDoVod } from './kick.js?v=af44697be9';
+import { escapar } from './escapar.js?v=af44697be9';
+import { paraLink } from './relogio.js?v=af44697be9';
+import { aindaAbre, cortarMomento, fonteDoMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=af44697be9';
+import { suavizar } from './suavizar.js?v=af44697be9';
+import { prepararSomDaGravacao } from './retrato.js?v=af44697be9';
 
 const TEXTOS = {
   pt: {
@@ -179,7 +180,7 @@ function linkDoPovix(m) {
     marca: { de: m.inicioMs, ate: m.fimMs },
     momentos: [{ ms: meio, protagonista: m.canal }],
   });
-  return `index.html#s=${encodeURIComponent(sessao)}`;
+  return `avancado.html#s=${encodeURIComponent(sessao)}`;
 }
 
 function capa(m) {
@@ -356,22 +357,21 @@ async function tocar(cartaoEl) {
   cartaoEl.classList.add('tocando');
   caixa.replaceChildren(video);
   try {
-    let url;
     let de = 0;
     let ate = null;
     // Com o VOD à mão, toca-se dele: dá para abrir uns segundos antes e fechar depois do corte do clipe
-    // (o dono, 17/10: o clipe tem de começar no contexto e acabar no desfecho). Sem VOD, o clipe da Kick.
-    if (temClipe(m) && !(UUID.test(m.uuid || '') && Number.isFinite(m.aosS))) {
-      url = (await clipeDaKick(m.clipe, { sinal: vez.controlo.signal })).m3u8;
-    } else {
-      // As visões do outro lado pedem-se já, em paralelo com a do principal.
+    // (o dono, 17/10: o clipe tem de começar no contexto e acabar no desfecho). Sem VOD, ou com ele já apagado,
+    // o clipe da Kick.
+    // As visões do outro lado pedem-se já, em paralelo com a do principal.
+    if (UUID.test(m.uuid || '') && Number.isFinite(m.aosS)) {
       vez.fontesPov = povsDe(m).map((pv) => {
         const f = fonteDoVod(pv.uuid, { sinal: vez.controlo.signal });
         f.catch(() => {});
         return [pv, f];
       });
-      const fonte = await fonteDoVod(m.uuid, { sinal: vez.controlo.signal });
-      url = fonte.m3u8;
+    }
+    const fonte = await fonteDoMomento(m, { sinal: vez.controlo.signal });
+    if (fonte.vod) {
       if (fonte.vodId && !UUID7.test(m.vodId || '')) {
         m.vodId = fonte.vodId;
         const kick = cartaoEl.querySelector('.momKick');
@@ -386,7 +386,7 @@ async function tocar(cartaoEl) {
       const noFim = () => { if (video.currentTime >= ate) { video.pause(); video.removeEventListener('timeupdate', noFim); } };
       video.addEventListener('timeupdate', noFim);
     }
-    vez.hls = ligarPlayer(video, url, de, falhou);
+    vez.hls = ligarPlayer(video, fonte.m3u8, de, falhou);
     // O principal nunca espera (o dono, 17/10: quem olha não pode ficar parado à espera): as visões do inimigo
     // entram quando ficam prontas, já no instante certo do principal.
     if (ate != null && vez.fontesPov?.length) tocarPovs(m, vez);
@@ -623,7 +623,7 @@ function textoDoPost(m, idioma, evento = '') {
   const tag = (x) => `#${String(x).normalize('NFKD').replace(/[^\p{L}\p{N}_]/gu, '')}`;
   const tags = ['rust', 'rustclips', 'kick', evento, m.canal].filter(Boolean).map(tag);
   const resumo = (m.resumo && (m.resumo[idioma] || m.resumo.pt)) || '';
-  return `${resumo}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
+  return `${suavizar(resumo)}\n\n🎥 kick.com/${m.canal}\n${[...new Set(tags)].join(' ')}`;
 }
 
 async function copiarPost(botao) {
@@ -726,7 +726,7 @@ async function iniciar() {
   } catch { dados = null; }
   const f = await falas;
   estado.falas = f && typeof f === 'object' && !Array.isArray(f) ? f : {};
-  const momentos = Array.isArray(dados?.momentos) ? dados.momentos.filter(valido) : [];
+  const momentos = Array.isArray(dados?.momentos) ? dados.momentos.filter((m) => valido(m) && aindaAbre(m)) : [];
   if (!momentos.length) { avisar('naoExiste', { nome: estado.nome }); return; }
   for (const m of momentos) porId.set(m.id, { ...m });
   estado.dados = dados;

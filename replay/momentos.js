@@ -10,7 +10,7 @@
 // esta página tem de entregar é essa lista pronta, com os ficheiros já
 // numerados para caírem na ordem certa dentro do editor.
 
-import { base, limparApelido } from './nomes.js?v=5f9baa2e3c';
+import { base, limparApelido } from './nomes.js?v=af44697be9';
 
 /** Quanto tempo, por omissão, de cada lado — os números do próprio dono. */
 export const PADRAO = {
