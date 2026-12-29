@@ -770,7 +770,9 @@ export async function gravar(video, {
   const tela = criarTela();
   tela.width = alvo.largura;
   tela.height = alvo.altura;
-  const ctx = tela.getContext('2d');
+  // Sem transparência. Com ela, quando o quadro 1 é pintado um instante antes de o gravador começar, o Chrome grava esse quadro
+  // numa faixa de cor (preto = 16) e os outros em outra (preto = 0), e o arquivo só anota a primeira: o vídeo saía com contraste a mais.
+  const ctx = tela.getContext('2d', { alpha: false });
   // O recorte quase nunca tem o tamanho do destino: uma webcam de 320 px de
   // largura vai para uma faixa de 1080. Com a reamostragem de omissão isso
   // sai aos degraus; `high` é bilinear com mipmaps e custa quase nada quando

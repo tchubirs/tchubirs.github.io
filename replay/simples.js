@@ -10,35 +10,35 @@
 // sempre (abrir o canal, gravar o clipe) chega pela `ponte` que o app.js passa: este arquivo não mexe no
 // estado dele por conta própria.
 
-import { aindaAbre, vodVive } from './momento-baixar.js?v=af44697be9';
-import { t, tn } from './idiomas.js?v=af44697be9';
-import { procurarCanais, vodsDoCanal, vodDaKick, slugDoNome } from './kick.js?v=af44697be9';
+import { aindaAbre, vodVive } from './momento-baixar.js?v=660e71ea97';
+import { t, tn } from './idiomas.js?v=660e71ea97';
+import { procurarCanais, vodsDoCanal, vodDaKick, slugDoNome } from './kick.js?v=660e71ea97';
 import {
   lerEntrada, montarLista, lancesParaLista, nomeDoArquivo, tempoNaLive, NOMES_NO_LANCE, QUANTOS,
   acharVod, guardarVod, mensagensDosPicos, lerUltimo, guardarUltimo, comMomentoDoLink,
-} from './simples-lista.js?v=af44697be9';
-import { varrerNoite } from './procurar-momentos.js?v=af44697be9';
-import { somDoCanal } from './alinhar.js?v=af44697be9';
-import { TAXA_TIROS } from './tiros.js?v=af44697be9';
-import { alertasDoCanal } from './alertas.js?v=af44697be9';
-import { montarIndice, chaveDoIndice, indiceValido } from './indice.js?v=af44697be9';
-import { janelasDosPicos, estimarFalta, estimarFaltaFracao, tempoFalta } from './ouvir.js?v=af44697be9';
-import { onde } from './relogio.js?v=af44697be9';
-import { abrirQuadrosEscondidos } from './rosto.js?v=af44697be9';
-import { escapar } from './escapar.js?v=af44697be9';
+} from './simples-lista.js?v=660e71ea97';
+import { varrerNoite } from './procurar-momentos.js?v=660e71ea97';
+import { somDoCanal } from './alinhar.js?v=660e71ea97';
+import { TAXA_TIROS } from './tiros.js?v=660e71ea97';
+import { alertasDoCanal } from './alertas.js?v=660e71ea97';
+import { montarIndice, chaveDoIndice, indiceValido } from './indice.js?v=660e71ea97';
+import { janelasDosPicos, estimarFalta, estimarFaltaFracao, tempoFalta } from './ouvir.js?v=660e71ea97';
+import { onde } from './relogio.js?v=660e71ea97';
+import { abrirQuadrosEscondidos } from './rosto.js?v=660e71ea97';
+import { escapar } from './escapar.js?v=660e71ea97';
 import {
   tituloDoMomento, etiquetasDoMomento, confExibida, confMedia, VERSAO_ETIQUETAS, textoDoContexto,
-} from './titulo.js?v=af44697be9';
+} from './titulo.js?v=660e71ea97';
 import {
   lerFiltro, guardarFiltro, limparFiltro, filtroAtivo, filtraAlgo, aplicarFiltro, chipsDoFiltro, semChip, comFala, TIPOS_DO_FILTRO,
-} from './simples-filtro.js?v=af44697be9';
-import { lerFalas, guardarFala, acharNaLista, melhorFala } from './falas.js?v=af44697be9';
+} from './simples-filtro.js?v=660e71ea97';
+import { lerFalas, guardarFala, acharNaLista, melhorFala } from './falas.js?v=660e71ea97';
 import {
   analisarCandidatos, comContexto, contextoVigente, contextoDoMomento, precisaDeContexto, MAX_CANDIDATOS_POR_LIVE, ENDPOINT_PADRAO,
-} from './contexto-candidatos.js?v=af44697be9';
-import { VERSAO_CONTRATO, MAX_IMAGEM_BYTES } from './contexto-rust.js?v=af44697be9';
-import { fundirPovsPorCanal } from './simples-lista.js?v=af44697be9';
-import { transmissoesDaBusca, pedidoDaBusca, limitesDaBusca, relogioDoTrecho, mesmoPedido, guardarMedidaBusca, estimativaDaBusca } from './busca-escopo.js?v=af44697be9';
+} from './contexto-candidatos.js?v=660e71ea97';
+import { VERSAO_CONTRATO, MAX_IMAGEM_BYTES } from './contexto-rust.js?v=660e71ea97';
+import { fundirPovsPorCanal } from './simples-lista.js?v=660e71ea97';
+import { transmissoesDaBusca, pedidoDaBusca, limitesDaBusca, relogioDoTrecho, mesmoPedido, guardarMedidaBusca, estimativaDaBusca } from './busca-escopo.js?v=660e71ea97';
 
 const CHAVE_MODO = 'povix.modo';
 const CHAVE_VISTO = 'povix.simplesVisto';
@@ -902,12 +902,12 @@ export function montarSimples(ponte) {
       if (r.estado === 'canal-nao-existe' || r.estado === 'nome-invalido') {
         erro(t('simples.ninguem'));
         mostrarParecidos(slug);
-      } else if (['sem-vods', 'vods-indisponiveis'].includes(r.estado)) {
+      } else if (['sem-vods', 'vods-indisponiveis', 'gravacoes-fechadas'].includes(r.estado)) {
         // Sem gravação na Kick, mas com clipes já escolhidos aqui: vai para eles.
         const prontos = await momentosProntos(EVENTO_DOS_MOMENTOS, { canal: slug });
         if (velha()) return;
         if (prontos.length) { location.href = `momentos.html?e=${EVENTO_DOS_MOMENTOS}&c=${encodeURIComponent(slug)}`; return; }
-        erro(t('simples.semVideo', { canal: slug }));
+        erro(r.estado === 'gravacoes-fechadas' ? t('estado.gravacoesFechadas') : t('simples.semVideo', { canal: slug }));
       }
       else erro(t('simples.semRede'));
       return;

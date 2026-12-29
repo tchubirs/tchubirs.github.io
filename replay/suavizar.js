@@ -6,6 +6,8 @@ const REGRAS = [
   [/^kill\w*$/i, (w) => w.replace(/i/i, '1')],
   [/^caralh\w*$/i, () => 'krl'], [/^porra\w*$/i, () => 'prr'], [/^merda\w*$/i, () => 'mrd'],
   [/^put[ao]s?$/i, () => 'pt'], [/^fod\w*$/i, () => 'f*'], [/^vi[aá]d\w*$/i, () => 'vd'], [/^(cu|cuz[aã]o)$/i, () => 'c*'],
+  [/^mat(é|aste|aron|ó|ad[oa]s?)$/i, (w) => w.replace(/a/i, '4')], [/^(mor[ií]|muri(ó|eron)|muer(e|es|t[oa]s?|te))$/i, (w) => w.replace(/[eio]/i, (l) => ({ e: '3', i: '1', o: '0' })[l.toLowerCase()])],
+  [/^mierd\w*$/i, () => 'mrd'], [/^poll(a|as)$/i, () => 'p*'], [/^culo$/i, () => 'c*'], [/^porong\w*$/i, () => 'prng'], [/^(coger|coja|cojan)$/i, () => 'c*'],
   [/^bost\w*$/i, () => 'bst'], [/^desgra[cç]\w*$/i, () => 'dsgrç'], [/^arromb\w*$/i, () => 'arromb*'],
 ];
 

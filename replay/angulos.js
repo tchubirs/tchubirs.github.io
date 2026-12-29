@@ -21,7 +21,7 @@
 
 import {
   RETRATO, formatoQueFunciona, extensaoDe, noSitio, bitsDoVideo, fpsDaFonte, BITS_SOM, capturarSom,
-} from './retrato.js?v=af44697be9';
+} from './retrato.js?v=660e71ea97';
 
 /** O 16:9 do modo seguido. */
 export const DEITADO = Object.freeze({ largura: 1920, altura: 1080 });
@@ -258,7 +258,9 @@ export async function gravarAngulos(videos, {
   const medida = telaDe(plano.modo);
   tela.width = medida.largura;
   tela.height = medida.altura;
-  const ctx = tela.getContext('2d');
+  // Sem transparência. Com ela, quando o quadro 1 é pintado um instante antes de o gravador começar, o Chrome grava esse quadro
+  // numa faixa de cor (preto = 16) e os outros em outra (preto = 0), e o arquivo só anota a primeira: o vídeo saía com contraste a mais.
+  const ctx = tela.getContext('2d', { alpha: false });
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 

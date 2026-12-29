@@ -22,8 +22,8 @@
 //    tiles alive; the export goes to the top rung of the ladder for the same
 //    window. Preview quality and file quality are unrelated on purpose.
 
-import { lerMaster, lerPlaylist, segmentosNaJanela } from './kick.js?v=af44697be9';
-import { tsParaMp4, compactar } from './mp4.js?v=af44697be9';
+import { lerMaster, lerPlaylist, segmentosNaJanela } from './kick.js?v=660e71ea97';
+import { tsParaMp4, compactar } from './mp4.js?v=660e71ea97';
 
 /** Kick is not ours to hammer. Nothing here opens more sockets than this. */
 const AO_MESMO_TEMPO = 4;
@@ -110,6 +110,9 @@ async function lerCorpo(r, vivo) {
 
 export async function pegarSegmento(url, { buscar, sinal, aoTentar, prazoMs }) {
   let ultimo = null;
+  // `#bytes=de-ate`: o pedaço é uma faixa do arquivo (ver `lerPlaylist`).
+  const [, limpo, de, ate] = /^(.*)#bytes=(\d+)-(\d+)$/.exec(url) || [null, url];
+  const headers = de ? { headers: { Range: `bytes=${de}-${ate}` } } : {};
   for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
     if (sinal?.aborted) throw new Error('cancelado');
     try {
@@ -118,11 +121,16 @@ export async function pegarSegmento(url, { buscar, sinal, aoTentar, prazoMs }) {
       // O corpo lê-se aos bocados para que cada bocado conte como sinal de
       // vida (ver `PRAZO_MS`).
       const b = await comPrazo(async (signal, vivo) => {
-        const r = await buscar(url, { signal });
+        const r = await buscar(limpo, { signal, ...headers });
         if (r.status === 404 || r.status === 403) { const p = new Error(`HTTP ${r.status}`); p.permanente = true; throw p; }
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         vivo();
-        return lerCorpo(r, vivo);
+        const corpo = await lerCorpo(r, vivo);
+        if (!de) return corpo;
+        // Quem ignora o Range manda o arquivo inteiro (200): corta-se aqui.
+        const parte = r.status === 206 ? corpo : corpo.slice(+de, +ate + 1);
+        if (parte.byteLength !== ate - de + 1) throw new Error('faixa incompleta');
+        return parte;
       }, { sinal, prazoMs });
       if (!b.byteLength) throw new Error('segmento vazio');
       return new Uint8Array(b);

@@ -59,7 +59,7 @@ export async function vodsDoCanal(slug, { buscar = fetch, sinal } = {}) {
   if (!Array.isArray(lista)) return { slug: nome, estado: 'formato-inesperado', vods: [] };
   if (!lista.length) return { slug: nome, estado: 'sem-vods', vods: [] };
 
-  const vods = lista.map((v) => ({
+  const visiveis = lista.map((v) => ({
     id: v.id,
     titulo: v.session_title ?? DESCONHECIDO,
     // Kick serves this without a zone. Treated as UTC: measured against the
@@ -87,8 +87,11 @@ export async function vodsDoCanal(slug, { buscar = fetch, sinal } = {}) {
     categoriaJogo: Number.isFinite(v.categories?.[0]?.category_id) ? v.categories[0].category_id === 1 : DESCONHECIDO,
     privado: v.video?.is_private === true,
     apagado: v.video?.is_pruned === true || Boolean(v.video?.deleted_at),
-  })).filter((v) => v.master && !v.privado && !v.apagado);
+  })).filter((v) => !v.privado && !v.apagado);
 
+  // Desde 12/2026 a Kick lista as gravações sem o endereço do vídeo: não estão privadas nem apagadas, só não abrem aqui.
+  if (visiveis.length && !visiveis.some((v) => v.master)) return { slug: nome, estado: 'gravacoes-fechadas', vods: [] };
+  const vods = visiveis.filter((v) => v.master);
   if (!vods.length) return { slug: nome, estado: 'vods-indisponiveis', vods: [] };
   vods.sort((a, b) => (a.inicioApi ?? 0) - (b.inicioApi ?? 0));
   return { slug: nome, estado: 'ok', vods };
@@ -145,15 +148,28 @@ export function lerPlaylist(texto, urlDaPlaylist) {
   let dur = DESCONHECIDO;
   let descontinuidade = false;
   let mediaT = 0;
+  let faixa = null;
+  const fimDaFaixa = new Map();
 
   for (const l of linhas) {
     if (l.startsWith('#EXT-X-PROGRAM-DATE-TIME:')) { pdt = Date.parse(l.slice(25)); continue; }
     if (l.startsWith('#EXTINF:')) { dur = parseFloat(l.slice(8)) || 0; continue; }
     if (l === '#EXT-X-DISCONTINUITY') { descontinuidade = true; continue; }
+    if (l.startsWith('#EXT-X-BYTERANGE:')) { faixa = l.slice(17).split('@').map(Number); continue; }
     if (!l || l.startsWith('#')) continue;
 
+    let url = /^https?:/.test(l) ? l : `${base}/${l}`;
+    // Os clipes da Kick guardam vários pedaços no mesmo .ts, cada um numa faixa de bytes. A faixa vai no
+    // endereço (`#bytes=de-ate`): cada pedaço fica com o seu, em todas as caches, e `pegarSegmento` pede só ela.
+    // Sem isto cada pedaço vinha com o .ts inteiro, e o arquivo repetia trechos e perdia o final (26/12).
+    if (faixa) {
+      const de = faixa[1] ?? fimDaFaixa.get(url) ?? 0;
+      fimDaFaixa.set(url, de + faixa[0]);
+      url += `#bytes=${de}-${de + faixa[0] - 1}`;
+      faixa = null;
+    }
     segmentos.push({
-      url: /^https?:/.test(l) ? l : `${base}/${l}`,
+      url,
       // `inicio` is wall clock in ms. When a segment has no PDT of its own we
       // carry the previous one forward by its duration — that is arithmetic on
       // a measured value, not an invented timestamp.

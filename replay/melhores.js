@@ -16,8 +16,8 @@
 //
 // Tudo aqui é conta, sem página: os testes correm em node.
 
-import { t, tn, idiomaActual } from './idiomas.js?v=af44697be9';
-import { termosDoFiltro, momentosDePalavras } from './chat.js?v=af44697be9';
+import { t, tn, idiomaActual } from './idiomas.js?v=660e71ea97';
+import { termosDoFiltro, momentosDePalavras } from './chat.js?v=660e71ea97';
 
 // Dois sinais a menos disto um do outro (de qualquer canal) são o mesmo lance.
 export const JUNTAR_MS = 60_000;

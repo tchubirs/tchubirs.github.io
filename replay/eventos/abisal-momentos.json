@@ -751,9 +751,9 @@
    "inicioMs": 1792207811000,
    "fimMs": 1792207860000,
    "resumo": {
-    "pt": "Mesma história: parado na base do Abisal, explica que, se sequestrado, faria força pra cagar e evitar o abuso.",
-    "en": "Same story: idle in his Abisal base, he says if kidnapped he'd force himself to poop to avoid being assaulted.",
-    "es": "Misma historia: quieto en su base de Abisal, dice que si lo secuestran haría fuerza para cagar y evitar el abuso."
+    "pt": "Parado na base do Abisal, explica que, se fosse sequestrado, faria força pra cagar e evitar o abuso.",
+    "en": "Idle in his Abisal base, he says if kidnapped he'd force himself to poop to avoid being assaulted.",
+    "es": "Quieto en su base de Abisal, dice que si lo secuestran haría fuerza para cagar y evitar el abuso."
    },
    "reacao": {
     "pt": "Ele ri gesticulando; chat em KEKW e WeirdChamp.",
@@ -1432,9 +1432,9 @@
     "es": "Desde el periscopio del submarino en Abisal acierta un torpedo; el feed muestra 'Titurin eliminado +1'."
    },
    "reacao": {
-    "pt": "Levanta o braço e solta '¡Pa' bien!' curto; chat parado.",
-    "en": "Raises his arm with a short 'nice!'; chat silent.",
-    "es": "Levanta el brazo con un '¡Pa' bien!' corto; chat quieto."
+    "pt": "Levanta o braço e solta '¡Pa' bien!' curto.",
+    "en": "Raises his arm with a short 'nice!'.",
+    "es": "Levanta el brazo con un '¡Pa' bien!' corto."
    },
    "potencial": 42,
    "clipe": "clip_01M53RPCPQ6H5G9MF73AV2MJEF",
@@ -1495,9 +1495,9 @@
    "inicioMs": 1792201422000,
    "fimMs": 1792201465000,
    "resumo": {
-    "pt": "Mesmo lance: o C4 não gruda na parede no raid noturno do Abisal e ele xinga 'que juego de poronga'.",
-    "en": "Same play: the C4 won't stick during the Abisal night raid and he swears at the game.",
-    "es": "Misma jugada: el C4 no se pega en el raid nocturno de Abisal y suelta 'que juego de poronga'."
+    "pt": "O C4 não gruda na parede no raid noturno do Abisal e ele xinga 'que juego de poronga'.",
+    "en": "The C4 won't stick during the Abisal night raid and he swears at the game.",
+    "es": "El C4 no se pega en el raid nocturno de Abisal y suelta 'que juego de poronga'."
    },
    "reacao": {
     "pt": "Xinga o jogo no fim; chat ri.",
@@ -2242,9 +2242,9 @@
     "es": "Navegando al atardecer en Abisal, el barco recibe impactos y estalla en chispas; 'no me lo creo, perdido'."
    },
    "reacao": {
-    "pt": "Incredulidade curta; sem chat.",
-    "en": "Brief disbelief; no chat.",
-    "es": "Incredulidad breve; sin chat."
+    "pt": "Incredulidade curta.",
+    "en": "Brief disbelief.",
+    "es": "Incredulidad breve."
    },
    "potencial": 38,
    "clipe": "clip_01M53RCSJGAAJ6HGVRXS1N8FCZ",
@@ -2276,9 +2276,9 @@
     "es": "En Abisal dice 'me lo voy a robar, maté a todos' y al momento muere de escopeta pump de nicolasviano a 1 m."
    },
    "reacao": {
-    "pt": "Ele fica sério, sem grito; chat ri (KEKL, 'smurfeando de chill').",
-    "en": "He stays flat, no yell; chat laughs (KEKL).",
-    "es": "Se queda serio, sin grito; el chat ríe (KEKL)."
+    "pt": "Ele fica sério; chat ri (KEKL, 'smurfeando de chill').",
+    "en": "He stays flat; chat laughs (KEKL).",
+    "es": "Se queda serio; el chat ríe (KEKL)."
    },
    "potencial": 38,
    "clipe": "clip_01M53TTVS4CTZ46X1FEDPH8EQZ",
@@ -2305,14 +2305,14 @@
    "inicioMs": 1792178117000,
    "fimMs": 1792178143000,
    "resumo": {
-    "pt": "Geitta mata/saqueia um jogador ao lado de um contêiner; clipe do público 'el infarto a la ratona'.",
-    "en": "Geitta kills/loots a player next to a container; viewer clip titled 'the mouse's heart attack'.",
-    "es": "Geitta mata/saquea a un jugador junto a un contenedor; clip del público 'el infarto a la ratona'."
+    "pt": "Geitta mata e saqueia um jogador ao lado de um contêiner.",
+    "en": "Geitta kills and loots a player next to a container.",
+    "es": "Geitta mata y saquea a un jugador junto a un contenedor."
    },
    "reacao": {
-    "pt": "Ela solta 'no, no'; susto curto, chat quase sem reação.",
-    "en": "She lets out 'no, no'; short scare, chat barely reacts.",
-    "es": "Suelta 'no, no'; susto corto, el chat casi no reacciona."
+    "pt": "Ela solta 'no, no' num susto curto.",
+    "en": "She lets out 'no, no' in a short scare.",
+    "es": "Suelta 'no, no' en un susto corto."
    },
    "potencial": 38,
    "clipe": "clip_01M5328Z9KCNFH6ATJ6W20M3E9",
@@ -2914,9 +2914,9 @@
    "inicioMs": 1792094937000,
    "fimMs": 1792094984000,
    "resumo": {
-    "pt": "PNK conta como foi morto saindo da agua por um M39 e explode em rage: 'este juego me tiene quemado'.",
+    "pt": "PNK conta como foi morto saindo da água por um M39 e explode de raiva: 'este juego me tiene quemado'.",
     "en": "PNK recounts being killed by an M39 when surfacing and rages: 'this game has me burned out'.",
-    "es": "PNK cuenta como lo mataron con una M39 al salir del agua y explota: 'este juego me tiene quemado'."
+    "es": "PNK cuenta cómo lo mataron con una M39 al salir del agua y explota: 'este juego me tiene quemado'."
    },
    "reacao": {
     "pt": "Rage com xingamentos e gagueira de raiva; chat ri pouco.",
@@ -3238,9 +3238,9 @@
     "es": "PoohToto se esconde bajo el agua de alguien que lo persigue y grita '¡ese tío no me deja!'."
    },
    "reacao": {
-    "pt": "Ri na câmera e repete '¿no?' nervoso; chat quieto.",
-    "en": "Laughs on cam and nervously repeats 'no?'; chat quiet.",
-    "es": "Se ríe en cámara y repite '¿no?' nervioso; chat quieto."
+    "pt": "Ri na câmera e repete '¿no?' nervoso.",
+    "en": "Laughs on cam and nervously repeats 'no?'.",
+    "es": "Se ríe en cámara y repite '¿no?' nervioso."
    },
    "potencial": 35,
    "clipe": "clip_01M53M0GT5M1ZRBBY4MAGPGDT8",
@@ -3616,14 +3616,14 @@
    "inicioMs": 1792098381000,
    "fimMs": 1792098423000,
    "resumo": {
-    "pt": "PNK e morto ao sair da agua perto de barcos inimigos e grita 'Dios, Dios, Dios! no disparo fuera del agua'.",
+    "pt": "PNK é morto ao sair da água perto de barcos inimigos e grita '¡Dios, Dios, Dios!'.",
     "en": "PNK is killed surfacing near enemy boats and yells 'God, God, God! I can't shoot out of the water'.",
     "es": "PNK muere al sacar la cabeza del agua cerca de barcos enemigos y grita '¡Dios, Dios, Dios!'."
    },
    "reacao": {
-    "pt": "Grito curto de susto/frustracao; chat quase vazio.",
-    "en": "Short scared/frustrated yell; chat nearly empty.",
-    "es": "Grito corto de susto/frustracion; chat casi vacio."
+    "pt": "Grito curto de susto e frustração.",
+    "en": "Short scared/frustrated yell.",
+    "es": "Grito corto de susto y frustración."
    },
    "potencial": 34,
    "clipe": "clip_01M50P7QT1WTM185ME39C56HK7",
@@ -4023,9 +4023,9 @@
    "inicioMs": 1792208383000,
    "fimMs": 1792208421000,
    "resumo": {
-    "pt": "Debaixo d'água à noite no Abisal com elnash; algo (provavelmente tubarão) 'come o mono'.",
-    "en": "Underwater at night in Abisal with elnash; something (likely a shark) 'eats the monkey'.",
-    "es": "Bajo el agua de noche en Abisal con elnash; algo (probablemente un tiburón) 'se comió al mono'."
+    "pt": "Debaixo d'água à noite no Abisal com elnash; algo 'come o mono'.",
+    "en": "Underwater at night in Abisal with elnash; something 'eats the monkey'.",
+    "es": "Bajo el agua de noche en Abisal con elnash; algo 'se comió al mono'."
    },
    "reacao": {
     "pt": "Exclamação curta 'ah ah, toma'; chat 'UPAAA'.",
@@ -4112,9 +4112,9 @@
     "es": "Cae herido (WOUNDED) junto a contenedores y lo remata 'un peruano' mientras canta la posición."
    },
    "reacao": {
-    "pt": "Cara de espanto na cam, 'ay casi casi'; sem explosão de chat.",
-    "en": "Shocked look on cam, 'ay casi casi'; no chat burst.",
-    "es": "Cara de sorpresa en cámara, 'ay casi casi'; sin explosión del chat."
+    "pt": "Cara de espanto na cam, 'ay casi casi'.",
+    "en": "Shocked look on cam, 'ay casi casi'.",
+    "es": "Cara de sorpresa en cámara, 'ay casi casi'."
    },
    "potencial": 30,
    "clipe": "clip_01M53H4G1AA9ZF8159609HCACK",
@@ -4165,9 +4165,9 @@
    "inicioMs": 1792189222000,
    "fimMs": 1792189246000,
    "resumo": {
-    "pt": "No Abisal, sem munição, ele avisa que só tem uma bala e manda o parceiro não matar com ela; foto do pico ausente.",
-    "en": "On Abisal, out of ammo, he says he has one bullet left and tells his mate not to kill with it; peak frame missing.",
-    "es": "En Abisal, sin balas, dice que solo le queda una bala y pide no matar con ella; falta la foto del pico."
+    "pt": "No Abisal, sem munição, ele avisa que só tem uma bala e manda o parceiro não matar com ela.",
+    "en": "On Abisal, out of ammo, he says he has one bullet left and tells his mate not to kill with it.",
+    "es": "En Abisal, sin balas, dice que solo le queda una y pide no matar con ella."
    },
    "reacao": {
     "pt": "Chat ri com KEKW e palmas; ele fala calmo.",
@@ -5508,9 +5508,9 @@
    "inicioMs": 1792205111000,
    "fimMs": 1792205149000,
    "resumo": {
-    "pt": "Luta na selva do Abisal: sangrando, ele avisa o parceiro e mata um inimigo; título fala em 'triple'.",
-    "en": "Jungle fight on Abisal: bleeding, he calls out to his mate and kills an enemy; title says 'triple'.",
-    "es": "Pelea en la selva de Abisal: sangrando, avisa al compañero y mata a un enemigo; el título dice 'triple'."
+    "pt": "Luta na selva do Abisal: sangrando, ele avisa o parceiro e mata um inimigo.",
+    "en": "Jungle fight on Abisal: bleeding, he calls out to his mate and kills an enemy.",
+    "es": "Pelea en la selva de Abisal: sangrando, avisa al compañero y mata a un enemigo."
    },
    "reacao": {
     "pt": "Ele fala rápido 'yo lo maté'; chat ri de outra coisa.",
@@ -6078,9 +6078,9 @@
     "es": "Lo matan con arma de pesca (arpón) y no entiende cómo lo vieron en la oscuridad."
    },
    "reacao": {
-    "pt": "Reclama confuso, 'não vejo nada'; sem pico.",
-    "en": "Confused complaining, 'I can't see anything'; no peak.",
-    "es": "Se queja confundido, 'yo no veo nada'; sin pico."
+    "pt": "Reclama confuso, 'não vejo nada'.",
+    "en": "Confused complaining, 'I can't see anything'.",
+    "es": "Se queja confundido, 'yo no veo nada'."
    },
    "potencial": 25,
    "clipe": "clip_01M53XF89BB4YCN5H9JBVKDTT3",
@@ -6098,9 +6098,9 @@
    "inicioMs": 1792193975000,
    "fimMs": 1792194028000,
    "resumo": {
-    "pt": "Parte 3: faz exercícios de capa de Supergirl de costas para a câmera.",
-    "en": "Part 3: does exercises in the Supergirl cape with his back to the camera.",
-    "es": "Parte 3: hace ejercicios con la capa de Supergirl de espaldas a la cámara."
+    "pt": "Faz exercícios com a capa de Supergirl, de costas para a câmera.",
+    "en": "He exercises in the Supergirl cape with his back to the camera.",
+    "es": "Hace ejercicios con la capa de Supergirl, de espaldas a la cámara."
    },
    "reacao": {
     "pt": "Chat com palmas e emotes; ele sorri.",
@@ -6584,14 +6584,14 @@
    "inicioMs": 1792222481000,
    "fimMs": 1792222634000,
    "resumo": {
-    "pt": "Streamer ajuda outro jogador e faz piadas em espanhol rioplatense; POV com muita fala e sem desfecho.",
-    "en": "Streamer helps another player and jokes in Rioplatense Spanish; POV with lots of talk and no clear ending.",
-    "es": "El streamer ayuda a otro jugador y bromea en español rioplatense; POV con mucha charla y sin desenlace claro."
+    "pt": "Ajuda outro jogador e faz piadas em espanhol rioplatense.",
+    "en": "He helps another player and jokes in Rioplatense Spanish.",
+    "es": "Ayuda a otro jugador y bromea en español rioplatense."
    },
    "reacao": {
-    "pt": "fala de zoeira, sem chat",
-    "en": "joking talk, no chat",
-    "es": "charla de broma, sin chat"
+    "pt": "Fala de zoeira.",
+    "en": "Joking talk.",
+    "es": "Charla de broma."
    },
    "potencial": 25,
    "clipe": "clip_01M54CQ1A5S42YWYF7VEFS4A5C",
@@ -7252,14 +7252,14 @@
    "inicioMs": 1792086851000,
    "fimMs": 1792086877000,
    "resumo": {
-    "pt": "PNK morre e reclama que ate uma 'rana' (mergulhador) o mata; desabafo autodepreciativo curto.",
-    "en": "PNK dies and complains that even a 'frog' (diver) kills him; short self-deprecating rant.",
-    "es": "PNK muere y se queja de que hasta una rana (buzo) lo mata; desahogo autodespectivo corto."
+    "pt": "PNK morre e reclama que até uma 'rana' (mergulhador) o mata.",
+    "en": "PNK dies and complains that even a 'frog' (diver) kills him.",
+    "es": "PNK muere y se queja de que hasta una rana (buzo) lo mata."
    },
    "reacao": {
-    "pt": "Lamento resignado, sem grito; chat vazio.",
-    "en": "Resigned lament, no shouting; empty chat.",
-    "es": "Lamento resignado, sin gritos; chat vacio."
+    "pt": "Lamento resignado.",
+    "en": "Resigned lament.",
+    "es": "Lamento resignado."
    },
    "potencial": 24,
    "clipe": "clip_01M50B7C9NX3CZJ97KD1VK9PH3",
@@ -7338,9 +7338,9 @@
     "es": "En el corral habla de 'la mejor vaca' y de pronto queda abatido."
    },
    "reacao": {
-    "pt": "Quase sem reação audível.",
-    "en": "Barely any audible reaction.",
-    "es": "Casi sin reacción audible."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 22,
    "clipe": "clip_01M53TCXW58MGKDY6A54A3PWGQ",
@@ -7364,9 +7364,9 @@
     "es": "Lo tumban en el pasto cerca de la playa gritando 'me estoy comiendo' mientras pasa un minicóptero."
    },
    "reacao": {
-    "pt": "Uns 'no no' rápidos, sem grito forte; sem chat.",
-    "en": "Quick 'no no', no strong yell; no chat.",
-    "es": "Unos 'no no' rápidos, sin grito fuerte; sin chat."
+    "pt": "Uns 'no no' rápidos.",
+    "en": "Quick 'no no'.",
+    "es": "Unos 'no no' rápidos."
    },
    "potencial": 22,
    "clipe": "clip_01M545JTAD72C0B2JFNHE4PMGE",
@@ -7390,9 +7390,9 @@
     "es": "Dentro del barco, el equipo nota que los enemigos les están rompiendo cajas y objetos."
    },
    "reacao": {
-    "pt": "Agitação leve, 'es caos'; sem chat.",
-    "en": "Mild agitation, 'it's chaos'; no chat.",
-    "es": "Agitación leve, 'es caos'; sin chat."
+    "pt": "Agitação leve, 'es caos'.",
+    "en": "Mild agitation, 'it's chaos'.",
+    "es": "Agitación leve, 'es caos'."
    },
    "potencial": 22,
    "clipe": "clip_01M53NS85XN63PMWJ6V9GFV1FM",
@@ -7419,9 +7419,9 @@
     "es": "Lo tumban bajo el agua cerca de un barco por un buzo enemigo."
    },
    "reacao": {
-    "pt": "Confuso, 'como me matas, no entiendo'.",
+    "pt": "Confuso: 'cómo me matas, no entiendo'.",
     "en": "Confused, 'how did you kill me, I don't get it'.",
-    "es": "Confundido, 'cómo me matas, no entiendo'."
+    "es": "Confundido: 'cómo me matas, no entiendo'."
    },
    "potencial": 22,
    "clipe": "clip_01M53VN8VH5VTX1M8ZRTSCDGA7",
@@ -7440,9 +7440,9 @@
    "inicioMs": 1792199528000,
    "fimMs": 1792199565000,
    "resumo": {
-    "pt": "No Abisal ele combina com o parceiro como matar um inimigo e mexe no inventário; nada decisivo aparece.",
-    "en": "On Abisal he plans with his mate how to kill an enemy and fiddles with inventory; nothing decisive shows.",
-    "es": "En Abisal planea con su compañero cómo matar a un enemigo y toca el inventario; no se ve nada decisivo."
+    "pt": "No Abisal ele combina com o parceiro como matar um inimigo.",
+    "en": "On Abisal he plans with his mate how to kill an enemy.",
+    "es": "En Abisal planea con su compañero cómo matar a un enemigo."
    },
    "reacao": {
     "pt": "Chat em KEKW; ele conversa normal.",
@@ -7547,14 +7547,14 @@
    "inicioMs": 1792176239000,
    "fimMs": 1792176309000,
    "resumo": {
-    "pt": "POV de admin: Maacg observa de perto o time chileno (808Cayu, DonPol) tomando o cargo ship.",
-    "en": "Admin POV: Maacg watches the Chilean team (808Cayu, DonPol) taking the cargo ship up close.",
-    "es": "POV de admin: Maacg mira de cerca al team chileno (808Cayu, DonPol) tomando el cargo."
+    "pt": "Maacg observa de perto o time chileno (808Cayu, DonPol) tomando o cargo ship.",
+    "en": "Maacg watches the Chilean team (808Cayu, DonPol) taking the cargo ship up close.",
+    "es": "Maacg mira de cerca al team chileno (808Cayu, DonPol) tomando el cargo."
    },
    "reacao": {
-    "pt": "Sem reação de voz ('ok, ahí es'); chat vazio.",
-    "en": "No voice reaction ('ok, there it is'); empty chat.",
-    "es": "Sin reacción de voz ('ok, ahí es'); chat vacío."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 22,
    "clipe": "clip_01M54DN5P1YWG9KY7TQ62KT5WF",
@@ -8303,9 +8303,9 @@
     "es": "PvP con arpón bajo el agua de noche; la hieren y sangra."
    },
    "reacao": {
-    "pt": "Fala tranquila com o time, sem pico.",
-    "en": "Calm team talk, no peak.",
-    "es": "Charla tranquila con el equipo, sin pico."
+    "pt": "Fala tranquila com o time.",
+    "en": "Calm team talk.",
+    "es": "Charla tranquila con el equipo."
    },
    "potencial": 20,
    "clipe": "clip_01M53HP9VSJTAAC9BV7BBGMAED",
@@ -9717,14 +9717,14 @@
    "inicioMs": 1792282839000,
    "fimMs": 1792282872000,
    "resumo": {
-    "pt": "Clipe do publico 'troleo xd': streamer se aproxima de jogadores numa base e fala de 'beso de sorpresa'.",
-    "en": "Viewer clip 'troleo xd': streamer approaches players at a base talking about a 'surprise kiss'.",
-    "es": "Clip del publico 'troleo xd': el streamer se acerca a jugadores en una base hablando de 'beso de sorpresa'."
+    "pt": "Chega perto de jogadores numa base e fala de 'beso de sorpresa'.",
+    "en": "He walks up to players at a base talking about a 'surprise kiss'.",
+    "es": "Se acerca a jugadores en una base hablando de 'beso de sorpresa'."
    },
    "reacao": {
-    "pt": "Fala baixa, sem reacao clara; chat 'xd'.",
-    "en": "Low talk, no clear reaction; chat 'xd'.",
-    "es": "Habla baja, sin reaccion clara; chat 'xd'."
+    "pt": "Fala baixa; chat 'xd'.",
+    "en": "Low talk; chat 'xd'.",
+    "es": "Habla baja; chat 'xd'."
    },
    "potencial": 12,
    "clipe": "clip_01M5665V7HW2WTR2SZ4NFHGK6R",
@@ -9849,9 +9849,9 @@
     "es": "Desde la cubierta del barco apunta a un jugador nadando en mar abierto."
    },
    "reacao": {
-    "pt": "Sem reação audível; título 'CHITER??' sugere suspeita, mas não se vê.",
-    "en": "No audible reaction; title 'CHEATER??' hints suspicion, not shown.",
-    "es": "Sin reacción audible; el título 'CHITER??' sugiere sospecha, no se ve."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 12,
    "clipe": "clip_01M547ZGC86C8VXV70PTNGKY9C",
@@ -9875,9 +9875,9 @@
     "es": "Sigue disparando desde el barco mientras pasa un cohete."
    },
    "reacao": {
-    "pt": "Sem fala; sem reação.",
-    "en": "No speech; no reaction.",
-    "es": "Sin habla; sin reacción."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 12,
    "clipe": "clip_01M53WAX9A3RGH8PHZDJM6Q3G0",
@@ -9927,9 +9927,9 @@
     "es": "En un bote pequeño cerca de las rocas habla del hacha que falta y suelta 'que me cago'."
    },
    "reacao": {
-    "pt": "Susto pequeno na voz, sem ver o motivo; chat parado.",
-    "en": "Small startle in her voice, cause not shown; chat idle.",
-    "es": "Pequeño susto en la voz, sin ver la causa; chat parado."
+    "pt": "Susto pequeno na voz.",
+    "en": "Small startle in her voice.",
+    "es": "Pequeño susto en la voz."
    },
    "potencial": 12,
    "clipe": "clip_01M53Z9S3EMB6H10PBB2KEX6BY",
@@ -10329,9 +10329,9 @@
     "es": "Intenta sacar el barco encallado dando marcha atrás ('¿va o no va?')."
    },
    "reacao": {
-    "pt": "Fala calma; sem pico de emoção.",
-    "en": "Calm talk; no emotional peak.",
-    "es": "Habla calmada; sin pico de emoción."
+    "pt": "Fala calma.",
+    "en": "Calm talk.",
+    "es": "Habla calmada."
    },
    "potencial": 10,
    "clipe": "clip_01M53MGKYFXYKYF8SNG0S83A0J",
@@ -10481,9 +10481,9 @@
     "es": "Bajo el agua en Abisal, sangrando, pregunta '¿murió?'."
    },
    "reacao": {
-    "pt": "Fala baixa, sem pico.",
-    "en": "Quiet talk, no peak.",
-    "es": "Habla baja, sin pico."
+    "pt": "Fala baixa.",
+    "en": "Quiet talk.",
+    "es": "Habla baja."
    },
    "potencial": 10,
    "clipe": "clip_01M53HQNKRMT2X5E6SNPHC2STC",
@@ -10510,9 +10510,9 @@
     "es": "Sangrando en la playa junto a un muro, intenta recordar un nombre ('¡el morikayo!') y se venda."
    },
    "reacao": {
-    "pt": "Cara séria na cam, fala curta; nenhuma reação.",
-    "en": "Serious face on cam, short line; no reaction.",
-    "es": "Cara seria en cámara, frase corta; sin reacción."
+    "pt": "Cara séria na cam, fala curta.",
+    "en": "Serious face on cam, short line.",
+    "es": "Cara seria en cámara, frase corta."
    },
    "potencial": 10,
    "clipe": "clip_01M53PVY93ADXZ503CGPFPW2VJ",
@@ -11029,14 +11029,14 @@
    "inicioMs": 1792210318000,
    "fimMs": 1792210406000,
    "resumo": {
-    "pt": "Donpol procura corpo no bombote e confirma o kill; fala repetitiva.",
-    "en": "Donpol looks for a body in the bombote and confirms the kill; repetitive speech.",
-    "es": "Donpol busca un cuerpo en el bombote y confirma la baja; habla repetitivo."
+    "pt": "Donpol procura um corpo no bombote e confirma o kill.",
+    "en": "Donpol looks for a body in the bombote and confirms the kill.",
+    "es": "Donpol busca un cuerpo en el bombote y confirma la baja."
    },
    "reacao": {
-    "pt": "Sem chat e sem reação; clipe público com 5 views.",
-    "en": "No chat and no reaction; public clip with 5 views.",
-    "es": "Sin chat ni reacción; clip público con 5 vistas."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 8,
    "clipe": "clip_01M5411D5A1ABP8TXXNXG0JWCQ",
@@ -12075,9 +12075,9 @@
     "es": "Buceando a oscuras en Abisal para ver cuánto le queda a una caja."
    },
    "reacao": {
-    "pt": "Nenhuma.",
-    "en": "None.",
-    "es": "Ninguna."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 5,
    "clipe": "clip_01M53HBWR9PF9E2ADGD30ZQZKJ",
@@ -12365,14 +12365,14 @@
    "inicioMs": 1792198379000,
    "fimMs": 1792198531000,
    "resumo": {
-    "pt": "Sai do Rust e recarrega por causa de um bug no barco; conversa confusa com o time.",
-    "en": "Quits Rust and reloads because of a boat bug; confused chat with the team.",
-    "es": "Sale de Rust y recarga por un bug del barco; charla confusa con el equipo."
+    "pt": "Sai do Rust e recarrega por causa de um bug no barco.",
+    "en": "Quits Rust and reloads because of a boat bug.",
+    "es": "Sale de Rust y recarga por un bug del barco."
    },
    "reacao": {
-    "pt": "Nenhuma reação marcante.",
-    "en": "No notable reaction.",
-    "es": "Ninguna reacción destacable."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 5,
    "clipe": "clip_01M53NPZ5JAF7J60GW8SSK6AF3",
@@ -13266,9 +13266,9 @@
     "es": "Quieto en el inventario de buzo vacío mientras habla con el equipo."
    },
    "reacao": {
-    "pt": "Nenhuma.",
-    "en": "None.",
-    "es": "Ninguna."
+    "pt": "",
+    "en": "",
+    "es": ""
    },
    "potencial": 3,
    "clipe": "clip_01M53Y0J4SC7REJ1VTYSFYXKF5",

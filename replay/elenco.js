@@ -31,7 +31,7 @@
 //  - `contar` conta os soltos nos canais, e `paraTexto` escreve-os numa linha
 //    "Sem time: a, b" no fim.
 
-import { limparApelido } from './nomes.js?v=af44697be9';
+import { limparApelido } from './nomes.js?v=660e71ea97';
 
 /**
  * Caminhos da Kick que não são canais.

@@ -20,7 +20,7 @@
 //
 // Nada aqui toca na página: os testes correm no Node, com quadros verdadeiros (test/telas-morte/).
 
-import { base } from './nomes.js?v=af44697be9';
+import { base } from './nomes.js?v=660e71ea97';
 
 // ── a tela de morte num quadro pequeno ────────────────────────────────────
 

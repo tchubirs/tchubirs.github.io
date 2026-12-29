@@ -3,18 +3,18 @@
 // "Tela cheia" do modo simples; o 9:16 grava esse MP4 num quadro vertical (retrato.js), com a webcam por cima
 // quando o rosto do streamer se acha (rosto.js) e o meio do jogo quando não.
 
-import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=af44697be9';
-import { executarCorte, emMp4 } from './baixar.js?v=af44697be9';
-import { lerTs, recortar, juntarMp4 } from './mp4.js?v=af44697be9';
-import { juntarGravados } from './juntar-gravados.js?v=af44697be9';
+import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=660e71ea97';
+import { executarCorte, emMp4 } from './baixar.js?v=660e71ea97';
+import { lerTs, recortar, juntarMp4 } from './mp4.js?v=660e71ea97';
+import { juntarGravados } from './juntar-gravados.js?v=660e71ea97';
 import {
   gravar, enquadramentoInicial, reformar, limitar, divisaoDoQuadro, DIVISAO_OMISSAO, extensaoDe, RETRATO, zonaSegura,
-} from './retrato.js?v=af44697be9';
-import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=af44697be9';
-import { suavizar } from './suavizar.js?v=af44697be9';
+} from './retrato.js?v=660e71ea97';
+import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=660e71ea97';
+import { suavizar } from './suavizar.js?v=660e71ea97';
 import {
-  abrirDetector, procurarRosto, caixaDaWebcam, instantesDoClipe, rostoGuardado, guardarRosto,
-} from './rosto.js?v=af44697be9';
+  abrirDetector, procurarRosto, caixaDaWebcam, FOLGA_ROSTO, instantesDoClipe, rostoGuardado, guardarRosto,
+} from './rosto.js?v=660e71ea97';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CLIPE = /^clip_[A-Za-z0-9]{10,40}$/;
@@ -278,8 +278,15 @@ async function acharRosto(canal, v, duracaoS, sinal) {
 }
 
 /** Os recortes do 9:16: a webcam em cima e o jogo embaixo quando há rosto; o meio do jogo quando não. */
-function enquadrar(rosto, fonte) {
-  if (!rosto) return { modo: 'um', divisao: DIVISAO_OMISSAO, rects: enquadramentoInicial(fonte.largura, fonte.altura, 'um') };
+export function enquadrar(rosto, fonte) {
+  const um = () => ({ modo: 'um', divisao: DIVISAO_OMISSAO, rects: enquadramentoInicial(fonte.largura, fonte.altura, 'um') });
+  if (!rosto) return um();
+  // A câmera é a tela toda (sem jogo atrás): partir em dois repetia a parede em cima e cortava a cabeça embaixo.
+  if ((rosto.webcam?.largura ?? rosto.largura * FOLGA_ROSTO) > 0.45) {
+    const u = um();
+    const [r] = u.rects;
+    return { ...u, rects: [limitar({ ...r, x: (rosto.x + rosto.largura / 2) * fonte.largura - r.largura / 2 }, fonte)] };
+  }
   const base = enquadramentoInicial(fonte.largura, fonte.altura, 'dois', DIVISAO_OMISSAO);
   const w = rosto.webcam;
   const cam = w ? limitar({
@@ -290,7 +297,7 @@ function enquadrar(rosto, fonte) {
   if (cam && divisao != null) return { modo: 'dois', divisao, rects: reformar([cam, base[1]], { modo: 'dois', divisao, fonte }) };
   const caixa = caixaDaWebcam(rosto, fonte, DIVISAO_OMISSAO);
   return caixa ? { modo: 'dois', divisao: DIVISAO_OMISSAO, rects: [caixa, base[1]] }
-    : { modo: 'um', divisao: DIVISAO_OMISSAO, rects: enquadramentoInicial(fonte.largura, fonte.altura, 'um') };
+    : um();
 }
 
 /**

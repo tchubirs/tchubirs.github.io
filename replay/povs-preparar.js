@@ -1,7 +1,7 @@
-import { carregarCanais } from './carregar.js?v=af44697be9';
-import { lerMaster, lerPlaylist } from './kick.js?v=af44697be9';
-import { agruparPorNoite, noiteParaAbrir } from './noites.js?v=af44697be9';
-import { linhaDoCanal, janelaComum, trechoComum } from './relogio.js?v=af44697be9';
+import { carregarCanais } from './carregar.js?v=660e71ea97';
+import { lerMaster, lerPlaylist } from './kick.js?v=660e71ea97';
+import { agruparPorNoite, noiteParaAbrir } from './noites.js?v=660e71ea97';
+import { linhaDoCanal, janelaComum, trechoComum } from './relogio.js?v=660e71ea97';
 
 export async function prepararPovs({ canais, ms, nudges, vodsPorCanal, vodsDoEvento, pecasLidas, lerTexto, sinal, buscar = fetch }) {
   const cancelar = () => { if (sinal?.aborted) throw new DOMException('cancelado', 'AbortError'); };

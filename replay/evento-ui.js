@@ -12,27 +12,27 @@
 import {
   lerElenco, codificar, descodificar, contar, paraTexto, juntarElencos, paraArquivo, deArquivo, nomeDoArquivo,
   apelidosDoTexto,
-} from './elenco.js?v=af44697be9';
-import { montarNomesNaTela } from './nomes-ui.js?v=af44697be9';
-import { montarMortes } from './mortes-ui.js?v=af44697be9';
-import { carregarCanais, procurarAoVivo } from './carregar.js?v=af44697be9';
-import { escolherCaminho } from './portas.js?v=af44697be9';
+} from './elenco.js?v=660e71ea97';
+import { montarNomesNaTela } from './nomes-ui.js?v=660e71ea97';
+import { montarMortes } from './mortes-ui.js?v=660e71ea97';
+import { carregarCanais, procurarAoVivo } from './carregar.js?v=660e71ea97';
+import { escolherCaminho } from './portas.js?v=660e71ea97';
 import {
   montarMapa, linhasVisiveis, tempoDoX, xDoTempo, zoom, oQueEstaAqui, filtrar, pintarMapa, ordenarFaixas, linhasDoTempo,
-} from './mapa.js?v=af44697be9';
-import { procurarAngulos, ordenarCandidatos, resumo } from './cena.js?v=af44697be9';
-import { lerMaster, lerPlaylist, procurarCanais, slugDoNome } from './kick.js?v=af44697be9';
-import { linhaDoCanal } from './relogio.js?v=af44697be9';
-import { somDoCanal, tsDoCanal } from './alinhar.js?v=af44697be9';
-import { t, tn, idiomaActual } from './idiomas.js?v=af44697be9';
-import { atalhos } from './atalhos.js?v=af44697be9';
-import { escapar } from './escapar.js?v=af44697be9';
-import { separarPorJogo } from './jogo.js?v=af44697be9';
-import { idDoCanal, mensagensEntre, calor, picos, segundoDoPico, juntarPorOrdem } from './chat.js?v=af44697be9';
-import { agendar } from './aovivo.js?v=af44697be9';
+} from './mapa.js?v=660e71ea97';
+import { procurarAngulos, ordenarCandidatos, resumo } from './cena.js?v=660e71ea97';
+import { lerMaster, lerPlaylist, procurarCanais, slugDoNome } from './kick.js?v=660e71ea97';
+import { linhaDoCanal } from './relogio.js?v=660e71ea97';
+import { somDoCanal, tsDoCanal } from './alinhar.js?v=660e71ea97';
+import { t, tn, idiomaActual } from './idiomas.js?v=660e71ea97';
+import { atalhos } from './atalhos.js?v=660e71ea97';
+import { escapar } from './escapar.js?v=660e71ea97';
+import { separarPorJogo } from './jogo.js?v=660e71ea97';
+import { idDoCanal, mensagensEntre, calor, picos, segundoDoPico, juntarPorOrdem } from './chat.js?v=660e71ea97';
+import { agendar } from './aovivo.js?v=660e71ea97';
 import {
   normalDoChat, unirJanelas, sinaisDoEvento, melhoresLances, filtrarLances, motivoDoLance, contaDoLance, coincide,
-} from './melhores.js?v=af44697be9';
+} from './melhores.js?v=660e71ea97';
 
 // Um canal ao vivo tem na lista um VOD de duração zero que vai crescendo. Até se pedir a lista outra
 // vez, o que ele já tem acaba "agora".
@@ -365,6 +365,7 @@ export function montarEvento({
     const motivos = {
       'nome-invalido': t('estado.nomeInvalido'),
       'sem-vods': t('estado.semVods'), 'vods-indisponiveis': t('estado.vodsIndisponiveis'),
+      'gravacoes-fechadas': t('estado.gravacoesFechadas'),
       'rate-limit': t('estado.rateLimit'), 'sem-rede': t('estado.semRede'),
     };
     const nomes = (slugs) => slugs.slice(0, 12).join(', ') + (slugs.length > 12 ? ` +${slugs.length - 12}` : '');
