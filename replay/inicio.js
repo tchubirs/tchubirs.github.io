@@ -1,11 +1,11 @@
 // O caminho novo do Povix: uma pergunta, três botões, e do primeiro toque ao vídeo baixado em 3 toques
 // (Ver os melhores → o clipe → Baixar). O motor é o do site: fonteDoMomento, cortarMomento, gravarVertical.
-import { idDaPaginaDoVod, clipeDaKick, lerLinkKick, vodDaKick } from './kick.js?v=660e71ea97';
-import { escapar as e } from './escapar.js?v=660e71ea97';
-import { paraLink } from './relogio.js?v=660e71ea97';
-import { aindaAbre as abre, vodVive, fonteDoMomento, cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=660e71ea97';
-import { suavizar } from './suavizar.js?v=660e71ea97';
-import { prepararSomDaGravacao } from './retrato.js?v=660e71ea97';
+import { idDaPaginaDoVod, clipeDaKick, lerLinkKick, vodDaKick } from './kick.js?v=ffda6d5cfb';
+import { escapar as e } from './escapar.js?v=ffda6d5cfb';
+import { paraLink } from './relogio.js?v=ffda6d5cfb';
+import { aindaAbre as abre, vodVive, fonteDoMomento, cortarMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=ffda6d5cfb';
+import { suavizar } from './suavizar.js?v=ffda6d5cfb';
+import { prepararSomDaGravacao } from './retrato.js?v=ffda6d5cfb';
 
 const T = {
   pt: {

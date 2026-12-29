@@ -18,7 +18,7 @@
 //
 // Nada aqui toca na página: os testes correm no Node.
 
-import { base } from './nomes.js?v=660e71ea97';
+import { base } from './nomes.js?v=ffda6d5cfb';
 
 const DIA_MS = 86400e3;
 const HORA_MS = 3600e3;

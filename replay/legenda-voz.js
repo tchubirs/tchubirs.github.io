@@ -10,11 +10,11 @@
 // O leitor: o Whisper base no legenda-worker.js, que se abre uma vez e fica aberto enquanto a página
 // estiver aberta. Parar a meio fecha-o (é a única maneira de parar o WebAssembly a meio de uma conta).
 
-import { pegarSegmento } from './baixar.js?v=660e71ea97';
-import { aacDeSegmentos } from './audio-ts.js?v=660e71ea97';
-import { descodificarAac } from './alinhar.js?v=660e71ea97';
-import { oQueFalta } from './legenda-arquivos.js?v=660e71ea97';
-import { SEGUNDOS_POR_SEGUNDO, ABRIR_S } from './legenda.js?v=660e71ea97';
+import { pegarSegmento } from './baixar.js?v=ffda6d5cfb';
+import { aacDeSegmentos } from './audio-ts.js?v=ffda6d5cfb';
+import { descodificarAac } from './alinhar.js?v=ffda6d5cfb';
+import { oQueFalta } from './legenda-arquivos.js?v=ffda6d5cfb';
+import { SEGUNDOS_POR_SEGUNDO, ABRIR_S } from './legenda.js?v=ffda6d5cfb';
 
 export const TAXA_VOZ = 16000;
 const TAXA_ORIGEM = 48000;

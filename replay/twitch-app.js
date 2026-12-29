@@ -12,11 +12,11 @@
  * da Kick, sem uma linha nova: um VOD da Twitch entra la como uma peca de um
  * segmento so.
  */
-import { t, aplicarIdioma, definirIdioma, idiomaActual, idiomaDoBrowser, IDIOMAS } from './idiomas.js?v=660e71ea97';
-import { procurarCanais, vodsDoCanal, pecaDoVod, loginDoCanal, tempoDoPlayer } from './twitch.js?v=660e71ea97';
-import { linhaDoCanal, onde, janelaComum, quantosNoAr } from './relogio.js?v=660e71ea97';
-import { agruparPorNoite, rotuloDaNoite } from './noites.js?v=660e71ea97';
-import { escapar } from './escapar.js?v=660e71ea97';
+import { t, aplicarIdioma, definirIdioma, idiomaActual, idiomaDoBrowser, IDIOMAS } from './idiomas.js?v=ffda6d5cfb';
+import { procurarCanais, vodsDoCanal, pecaDoVod, loginDoCanal, tempoDoPlayer } from './twitch.js?v=ffda6d5cfb';
+import { linhaDoCanal, onde, janelaComum, quantosNoAr } from './relogio.js?v=ffda6d5cfb';
+import { agruparPorNoite, rotuloDaNoite } from './noites.js?v=ffda6d5cfb';
+import { escapar } from './escapar.js?v=ffda6d5cfb';
 
 const $ = (id) => document.getElementById(id);
 // Quantos players cabem de uma vez. Cada um e um iframe com video a correr, e

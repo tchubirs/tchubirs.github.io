@@ -3,18 +3,18 @@
 // "Tela cheia" do modo simples; o 9:16 grava esse MP4 num quadro vertical (retrato.js), com a webcam por cima
 // quando o rosto do streamer se acha (rosto.js) e o meio do jogo quando não.
 
-import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=660e71ea97';
-import { executarCorte, emMp4 } from './baixar.js?v=660e71ea97';
-import { lerTs, recortar, juntarMp4 } from './mp4.js?v=660e71ea97';
-import { juntarGravados } from './juntar-gravados.js?v=660e71ea97';
+import { fonteDoVod, clipeDaKick, lerMaster, lerPlaylist } from './kick.js?v=ffda6d5cfb';
+import { executarCorte, emMp4 } from './baixar.js?v=ffda6d5cfb';
+import { lerTs, recortar, juntarMp4 } from './mp4.js?v=ffda6d5cfb';
+import { juntarGravados } from './juntar-gravados.js?v=ffda6d5cfb';
 import {
   gravar, enquadramentoInicial, reformar, limitar, divisaoDoQuadro, DIVISAO_OMISSAO, extensaoDe, RETRATO, zonaSegura,
-} from './retrato.js?v=660e71ea97';
-import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=660e71ea97';
-import { suavizar } from './suavizar.js?v=660e71ea97';
+} from './retrato.js?v=ffda6d5cfb';
+import { geometriaLegenda, desenharLegenda, limparTranscricao, LEGENDA_OMISSAO, fonteDe } from './legenda.js?v=ffda6d5cfb';
+import { suavizar } from './suavizar.js?v=ffda6d5cfb';
 import {
   abrirDetector, procurarRosto, caixaDaWebcam, FOLGA_ROSTO, instantesDoClipe, rostoGuardado, guardarRosto,
-} from './rosto.js?v=660e71ea97';
+} from './rosto.js?v=ffda6d5cfb';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CLIPE = /^clip_[A-Za-z0-9]{10,40}$/;
@@ -253,7 +253,8 @@ const esperar = (v, evento, sinal) => new Promise((ok, mal) => {
 /** O rosto do streamer: o guardado neste aparelho, ou procurado em alguns quadros do próprio MP4. */
 async function acharRosto(canal, v, duracaoS, sinal) {
   const guardado = rostoGuardado(canal);
-  if (guardado) return guardado;
+  // Um rosto guardado antes de haver `limite` procura-se de novo, uma vez.
+  if (guardado && guardado.limite !== undefined) return guardado;
   let detector = null;
   const tela = document.createElement('canvas');
   try {
@@ -277,6 +278,21 @@ async function acharRosto(canal, v, duracaoS, sinal) {
   }
 }
 
+/** Quanto o recorte do jogo pode sair do meio para fugir da webcam, em fracção da fonte: a mira continua perto do centro. */
+const DESVIO_MAX = 0.06;
+
+/** O recorte do jogo, desviado só o que a webcam invade e encostado embaixo, para a hotbar sair inteira. */
+function longeDaWebcam(jogo, rosto, fonte) {
+  const y = fonte.altura - jogo.altura;
+  if (rosto.limite == null) return { ...jogo, y };
+  const invade = rosto.x + rosto.largura / 2 < 0.5
+    ? rosto.limite * fonte.largura - jogo.x
+    : rosto.limite * fonte.largura - (jogo.x + jogo.largura);
+  const paraDentro = rosto.x + rosto.largura / 2 < 0.5 ? invade > 0 : invade < 0;
+  if (!paraDentro || Math.abs(invade) > DESVIO_MAX * fonte.largura) return { ...jogo, y };
+  return limitar({ ...jogo, x: jogo.x + invade, y }, fonte);
+}
+
 /** Os recortes do 9:16: a webcam em cima e o jogo embaixo quando há rosto; o meio do jogo quando não. */
 export function enquadrar(rosto, fonte) {
   const um = () => ({ modo: 'um', divisao: DIVISAO_OMISSAO, rects: enquadramentoInicial(fonte.largura, fonte.altura, 'um') });
@@ -294,9 +310,12 @@ export function enquadrar(rosto, fonte) {
     largura: w.largura * 1.03 * fonte.largura, altura: w.altura * 1.03 * fonte.altura,
   }, fonte) : null;
   const divisao = cam ? divisaoDoQuadro(cam, 0) : null;
-  if (cam && divisao != null) return { modo: 'dois', divisao, rects: reformar([cam, base[1]], { modo: 'dois', divisao, fonte }) };
+  if (cam && divisao != null) {
+    const [c, j] = reformar([cam, base[1]], { modo: 'dois', divisao, fonte });
+    return { modo: 'dois', divisao, rects: [c, longeDaWebcam(j, rosto, fonte)] };
+  }
   const caixa = caixaDaWebcam(rosto, fonte, DIVISAO_OMISSAO);
-  return caixa ? { modo: 'dois', divisao: DIVISAO_OMISSAO, rects: [caixa, base[1]] }
+  return caixa ? { modo: 'dois', divisao: DIVISAO_OMISSAO, rects: [caixa, longeDaWebcam(base[1], rosto, fonte)] }
     : um();
 }
 

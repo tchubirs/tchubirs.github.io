@@ -11,10 +11,10 @@
 // da noite (o início do clipe mais o tempo dentro do áudio). Assim, aparar as pontas do clipe depois
 // de gerar a legenda não desalinha nada.
 
-import { geometria as geometriaDoChat, limparChat, LETRA } from './chat-clipe.js?v=660e71ea97';
-import { ZONA_TIKTOK } from './retrato.js?v=660e71ea97';
-import { limparCaixas } from './caixa-previa.js?v=660e71ea97';
-import { transcricaoSuave } from './suavizar.js?v=660e71ea97';
+import { geometria as geometriaDoChat, limparChat, LETRA } from './chat-clipe.js?v=ffda6d5cfb';
+import { ZONA_TIKTOK } from './retrato.js?v=ffda6d5cfb';
+import { limparCaixas } from './caixa-previa.js?v=ffda6d5cfb';
+import { transcricaoSuave } from './suavizar.js?v=ffda6d5cfb';
 
 export const ESTILOS = ['destaque', 'palavra', 'simples'];
 export const TAMANHOS = ['p', 'm', 'g'];

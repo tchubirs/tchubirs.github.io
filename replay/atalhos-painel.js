@@ -7,8 +7,8 @@
 
 import {
   ACOES, ACAO, GRUPOS, comboDoEvento, pedacos, textoDe, ariaDe,
-} from './atalhos.js?v=660e71ea97';
-import { escapar } from './escapar.js?v=660e71ea97';
+} from './atalhos.js?v=ffda6d5cfb';
+import { escapar } from './escapar.js?v=ffda6d5cfb';
 
 const tirarAcentos = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 

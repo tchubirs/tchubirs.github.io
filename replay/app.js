@@ -9,81 +9,81 @@ import './dicas.js';
 import {
   vodsDoCanal, lerMaster, lerPlaylist, procurarCanais, lerLinkKick, clipeDaKick, vodDaKick, idDaPaginaDoVod, DESCONHECIDO, slugDoNome,
   segmentosNaJanela,
-} from './kick.js?v=660e71ea97';
+} from './kick.js?v=ffda6d5cfb';
 import {
   linhaDoCanal, janelaComum, onde, trechoComum, quantosNoAr, comNudge, paraLink, doLink, seguirAncora,
   passoDoArrasto, ARRASTO_INTERVALO_MS, ARRASTO_ESPERA_MS, vistaDaLinha, saiuDaVista,
   ZOOM_MIN_MS, larguraDoZoom, valorDoZoom, zoomEmVolta, andarVista,
-} from './relogio.js?v=660e71ea97';
-import { cortarTodosOsAngulos } from './baixar.js?v=660e71ea97';
-import { juntarMp4 } from './mp4.js?v=660e71ea97';
-import { juntarGravados } from './juntar-gravados.js?v=660e71ea97';
-import { instanteAoVivo, bordaAoVivo, medirAtraso, instantesAoVivo, ATRASO_PADRAO_MS } from './aovivo.js?v=660e71ea97';
-import { alinharPeloSom, custoEstimadoMB, instantesParaOuvir } from './alinhar.js?v=660e71ea97';
-import { abrirJanela, irAEcraCheio, capacidades } from './janela.js?v=660e71ea97';
-import { ordemDosAngulos, aplicarOrdem } from './grelha.js?v=660e71ea97';
+} from './relogio.js?v=ffda6d5cfb';
+import { cortarTodosOsAngulos } from './baixar.js?v=ffda6d5cfb';
+import { juntarMp4 } from './mp4.js?v=ffda6d5cfb';
+import { juntarGravados } from './juntar-gravados.js?v=ffda6d5cfb';
+import { instanteAoVivo, bordaAoVivo, medirAtraso, instantesAoVivo, ATRASO_PADRAO_MS } from './aovivo.js?v=ffda6d5cfb';
+import { alinharPeloSom, custoEstimadoMB, instantesParaOuvir } from './alinhar.js?v=ffda6d5cfb';
+import { abrirJanela, irAEcraCheio, capacidades } from './janela.js?v=ffda6d5cfb';
+import { ordemDosAngulos, aplicarOrdem } from './grelha.js?v=ffda6d5cfb';
 import {
   RETRATO, enquadramentoInicial, limitar, desenhar, gravar, formatoQueFunciona, extensaoDe, prepararSomDaGravacao,
   reformar, limparDivisao, DIVISAO_OMISSAO, divisaoDoQuadro, proporcaoDoQuadro, encaixar,
   MODELO_OMISSAO, limparModelo, paraFraccoes, deFraccoes, DEITADO, ZONA_TIKTOK,
-} from './retrato.js?v=660e71ea97';
+} from './retrato.js?v=ffda6d5cfb';
 import {
   abrirDetector, abrirQuadrosEscondidos, procurarRosto, caixaDaWebcam, instantesDoClipe, degrauDoRosto,
   rostoGuardado, guardarRosto,
-} from './rosto.js?v=660e71ea97';
+} from './rosto.js?v=ffda6d5cfb';
 import {
   limparChat, geometria as geometriaDoChat, desenharChat, mensagensDoClipe, prepararEmotes,
   VIDA_MAX_MS as VIDA_CHAT_MS, LETRA as LETRA_CHAT, retanguloDoChat, CHAT_OMISSAO,
-} from './chat-clipe.js?v=660e71ea97';
-import { ligarCaixa, estiloDaCaixa } from './caixa-previa.js?v=660e71ea97';
+} from './chat-clipe.js?v=ffda6d5cfb';
+import { ligarCaixa, estiloDaCaixa } from './caixa-previa.js?v=ffda6d5cfb';
 import {
   limparLegenda, limparTranscricao, geometriaLegenda, desenharLegenda, transcricaoDoAudio, textoDaLinha,
   editarLinha, apagarLinha, deslocarLinha, rotuloTempo, cobre, linhaNoInstante, PASSO_MS, fonteDe as fonteDaLegenda,
   idiomaParaOuvir, segurarMs, retanguloDaLegenda, LEGENDA_OMISSAO,
-} from './legenda.js?v=660e71ea97';
-import { abrirVoz, somDosPedacos, degrauDoSom, estimativaS, faltaBaixar } from './legenda-voz.js?v=660e71ea97';
-import { guardarFala, linhasDaTranscricao } from './falas.js?v=660e71ea97';
-import { tituloDeDeteccao, confDoSom } from './titulo.js?v=660e71ea97';
-import { podeLer } from './ler-tela.js?v=660e71ea97';
-import { planoDeAngulos, gravarAngulos } from './angulos.js?v=660e71ea97';
-import { agruparPorNoite, rotuloDaNoite, noiteParaAbrir } from './noites.js?v=660e71ea97';
+} from './legenda.js?v=ffda6d5cfb';
+import { abrirVoz, somDosPedacos, degrauDoSom, estimativaS, faltaBaixar } from './legenda-voz.js?v=ffda6d5cfb';
+import { guardarFala, linhasDaTranscricao } from './falas.js?v=ffda6d5cfb';
+import { tituloDeDeteccao, confDoSom } from './titulo.js?v=ffda6d5cfb';
+import { podeLer } from './ler-tela.js?v=ffda6d5cfb';
+import { planoDeAngulos, gravarAngulos } from './angulos.js?v=ffda6d5cfb';
+import { agruparPorNoite, rotuloDaNoite, noiteParaAbrir } from './noites.js?v=ffda6d5cfb';
 import {
   novoMomento, acrescentar, remover, removerVarios, planoDaMontagem, ordenar,
   alternarVitima, filtrar, temMorte, clipesDoMomento, comAjuste, numeroNaMontagem,
   ajusteDe, ajustesQueContam, momentosParaLink, momentosDoLink, comVitimaEscrita, semVitimaEscrita,
-} from './momentos.js?v=660e71ea97';
-import { lerApelidos } from './nomes.js?v=660e71ea97';
+} from './momentos.js?v=ffda6d5cfb';
+import { lerApelidos } from './nomes.js?v=ffda6d5cfb';
 import {
   planearCorte, executarCorte, nomeDoFicheiro, largarOQueNaoServe, oQueFalta,
-} from './baixar.js?v=660e71ea97';
-import { criarZip, crc32 } from './zip.js?v=660e71ea97';
-import { retencaoDoCanal, prazoDoVod, ordemDeGuardar } from './prazo.js?v=660e71ea97';
-import { eDoJogo } from './jogo.js?v=660e71ea97';
-import { fcpxmlMulticam, textoDoPacote, linkDoVod } from './pacote.js?v=660e71ea97';
-import { queFazerComOLeitor, limitarSaltos } from './leitor.js?v=660e71ea97';
-import { criarApanhador } from './frames.js?v=660e71ea97';
-import { varrerNoite, custoVarrerMB } from './procurar-momentos.js?v=660e71ea97';
-import { alertasDoCanal } from './alertas.js?v=660e71ea97';
+} from './baixar.js?v=ffda6d5cfb';
+import { criarZip, crc32 } from './zip.js?v=ffda6d5cfb';
+import { retencaoDoCanal, prazoDoVod, ordemDeGuardar } from './prazo.js?v=ffda6d5cfb';
+import { eDoJogo } from './jogo.js?v=ffda6d5cfb';
+import { fcpxmlMulticam, textoDoPacote, linkDoVod } from './pacote.js?v=ffda6d5cfb';
+import { queFazerComOLeitor, limitarSaltos } from './leitor.js?v=ffda6d5cfb';
+import { criarApanhador } from './frames.js?v=ffda6d5cfb';
+import { varrerNoite, custoVarrerMB } from './procurar-momentos.js?v=ffda6d5cfb';
+import { alertasDoCanal } from './alertas.js?v=ffda6d5cfb';
 import {
   ESPERTO_A_PARTIR_MS, janelasDosPicos, msPorOuvir, somaMs, juntar, eMuito, estimarFalta, tempoFalta,
-} from './ouvir.js?v=660e71ea97';
-import { TAXA_TIROS } from './tiros.js?v=660e71ea97';
-import { termosDoFiltro, momentosDePalavras } from './chat.js?v=660e71ea97';
-import { SENSIBILIDADES_DETECAO, opcoesDaSensibilidade, juntarProximos } from './lances.js?v=660e71ea97';
-import { parecidos, juntarPerto } from './aprender.js?v=660e71ea97';
-import { somDoCanal } from './alinhar.js?v=660e71ea97';
+} from './ouvir.js?v=ffda6d5cfb';
+import { TAXA_TIROS } from './tiros.js?v=ffda6d5cfb';
+import { termosDoFiltro, momentosDePalavras } from './chat.js?v=ffda6d5cfb';
+import { SENSIBILIDADES_DETECAO, opcoesDaSensibilidade, juntarProximos } from './lances.js?v=ffda6d5cfb';
+import { parecidos, juntarPerto } from './aprender.js?v=ffda6d5cfb';
+import { somDoCanal } from './alinhar.js?v=ffda6d5cfb';
 import {
   MAXIMO_S, mover, janelaInicial, nomeDoClipe, posicaoDaCabeca, dentroDosLimites, duracaoCurta,
-} from './clipe.js?v=660e71ea97';
-import { IDIOMAS, t, tn, definirIdioma, idiomaDoBrowser, idiomaActual, aplicarIdioma } from './idiomas.js?v=660e71ea97';
-import { notaDeMorte, quemMorreu, medir, limiar, pareceMorto } from './morte.js?v=660e71ea97';
-import { escapar } from './escapar.js?v=660e71ea97';
-import { montarEvento, rotuloDoDia } from './evento-ui.js?v=660e71ea97';
-import { montarPortas } from './portas.js?v=660e71ea97';
-import { montarSimples, modoSimples } from './simples.js?v=660e71ea97';
-import { prepararPovs } from './povs-preparar.js?v=660e71ea97';
-import { atalhos, ACAO, comboDoEvento, partes } from './atalhos.js?v=660e71ea97';
-import { montarPainelAtalhos, pintarDicas } from './atalhos-painel.js?v=660e71ea97';
+} from './clipe.js?v=ffda6d5cfb';
+import { IDIOMAS, t, tn, definirIdioma, idiomaDoBrowser, idiomaActual, aplicarIdioma } from './idiomas.js?v=ffda6d5cfb';
+import { notaDeMorte, quemMorreu, medir, limiar, pareceMorto } from './morte.js?v=ffda6d5cfb';
+import { escapar } from './escapar.js?v=ffda6d5cfb';
+import { montarEvento, rotuloDoDia } from './evento-ui.js?v=ffda6d5cfb';
+import { montarPortas } from './portas.js?v=ffda6d5cfb';
+import { montarSimples, modoSimples } from './simples.js?v=ffda6d5cfb';
+import { prepararPovs } from './povs-preparar.js?v=ffda6d5cfb';
+import { atalhos, ACAO, comboDoEvento, partes } from './atalhos.js?v=ffda6d5cfb';
+import { montarPainelAtalhos, pintarDicas } from './atalhos-painel.js?v=ffda6d5cfb';
 
 /* Os glifos dos controlos do vídeo são DESENHO e não emoji.
    Um ⏸ ou um 🔇 sai diferente em cada sistema — no iPhone sai a cores, no

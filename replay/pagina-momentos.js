@@ -6,12 +6,12 @@
 // Kick vinham outros clipes misturados. Duas abas: "Melhores" (por potencial; feed no celular, ranking
 // compacto em tela larga, só CSS) e "Por streamer" (uma fileira por streamer, o melhor primeiro).
 
-import { fonteDoVod, idDaPaginaDoVod } from './kick.js?v=660e71ea97';
-import { escapar } from './escapar.js?v=660e71ea97';
-import { paraLink } from './relogio.js?v=660e71ea97';
-import { aindaAbre, cortarMomento, fonteDoMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=660e71ea97';
-import { suavizar } from './suavizar.js?v=660e71ea97';
-import { prepararSomDaGravacao } from './retrato.js?v=660e71ea97';
+import { fonteDoVod, idDaPaginaDoVod } from './kick.js?v=ffda6d5cfb';
+import { escapar } from './escapar.js?v=ffda6d5cfb';
+import { paraLink } from './relogio.js?v=ffda6d5cfb';
+import { aindaAbre, cortarMomento, fonteDoMomento, gravarVertical, ganchoDoMomento, transcricaoDasFalas } from './momento-baixar.js?v=ffda6d5cfb';
+import { suavizar } from './suavizar.js?v=ffda6d5cfb';
+import { prepararSomDaGravacao } from './retrato.js?v=ffda6d5cfb';
 
 const TEXTOS = {
   pt: {

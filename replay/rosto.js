@@ -20,7 +20,7 @@
 //
 // A geometria (os ladrilhos, juntar os rostos, a caixa) é pura, para se testar sem navegador.
 
-import { proporcaoDoQuadro, limitar, encaixar, DIVISAO_OMISSAO } from './retrato.js?v=660e71ea97';
+import { proporcaoDoQuadro, limitar, encaixar, DIVISAO_OMISSAO } from './retrato.js?v=ffda6d5cfb';
 
 /** Quantos quadros se olham por canal. */
 export const QUADROS_POR_CANAL = 5;
@@ -313,6 +313,33 @@ export function bordasDaWebcam(quadros, rosto, { limiar = 10, cobertura = 0.8 } 
   return { x: esq / W, y: cima / H, largura: largura / W, altura: altura / H, lados };
 }
 
+/**
+ * Até onde a webcam entra no jogo: a linha vertical parada mais perto do meio, à altura do rosto, em fracção
+ * da largura da fonte. Serve só para o recorte do jogo fugir dela; por isso vale também quando
+ * `bordasDaWebcam` não fecha a caixa ou para numa linha de dentro (a cadeira, o fone). `null` sem linha.
+ */
+export function limiteDaWebcam(quadros, rosto, { limiar = 10, cobertura = 0.6 } = {}) {
+  const q = (quadros || []).filter((f) => f?.cinza && f.largura === quadros[0]?.largura && f.altura === quadros[0]?.altura);
+  if (q.length < 3 || !rosto) return null;
+  const { largura: W, altura: H } = q[0];
+  const esquerda = rosto.x + rosto.largura / 2 < 0.5;
+  const y0 = Math.max(0, Math.round((rosto.y - rosto.altura * 0.5) * H));
+  const y1 = Math.min(H, Math.round((rosto.y + rosto.altura * 1.5) * H));
+  if (y1 - y0 < 8) return null;
+  // Do meio para a borda. Antes de 0.34 está a hotbar, que também é parada.
+  const beira = Math.round((esquerda ? rosto.x + rosto.largura : 1 - rosto.x) * W);
+  for (let d = Math.round(W * 0.34); d > Math.max(1, beira); d--) {
+    const x = esquerda ? d : W - 1 - d;
+    let linhas = 0;
+    for (let y = y0; y < y1; y++) {
+      const i = y * W + x;
+      if (q.filter((f) => Math.abs(f.cinza[i + 1] - f.cinza[i - 1]) >= limiar).length >= q.length - (q.length >= 4 ? 1 : 0)) linhas++;
+    }
+    if (linhas >= (y1 - y0) * cobertura) return (esquerda ? x + 1 : x) / W;
+  }
+  return null;
+}
+
 /** Os instantes a olhar dentro do clipe: espalhados, sem as pontas (a entrada e a saída mudam de cena). */
 export function instantesDoClipe(deMs, ateMs, n = QUADROS_POR_CANAL) {
   if (!(ateMs > deMs) || !(n > 0)) return [];
@@ -423,6 +450,7 @@ export async function procurarRosto({ instantes, quadro, detector, sinal, criarI
   // A caixa da webcam inteira, quando as bordas se acham; senão fica só o rosto (e a caixa à volta dele).
   const webcam = rosto ? bordasDaWebcam(cinzas, rosto) : null;
   if (webcam) rosto.webcam = { x: webcam.x, y: webcam.y, largura: webcam.largura, altura: webcam.altura };
+  if (rosto) rosto.limite = limiteDaWebcam(cinzas, rosto);
   return { rosto, lidos: porQuadro.length };
 }
 
@@ -538,7 +566,8 @@ export function rostoGuardado(slug, armazem = globalThis.localStorage) {
       const w = r.webcam;
       const webcam = w && ok(w.x) && ok(w.y) && ok(w.largura) && ok(w.altura) && w.largura > 0 && w.altura > 0
         ? { x: w.x, y: w.y, largura: w.largura, altura: w.altura } : null;
-      return { x: r.x, y: r.y, largura: r.largura, altura: r.altura, ...(webcam ? { webcam } : {}) };
+      return { x: r.x, y: r.y, largura: r.largura, altura: r.altura, ...(webcam ? { webcam } : {}),
+        ...(r.limite === null || ok(r.limite) ? { limite: r.limite } : {}) };
     }
   } catch { /* estragado ou sem armazém: procura-se de novo */ }
   return null;
@@ -552,6 +581,7 @@ export function guardarRosto(slug, rosto, armazem = globalThis.localStorage) {
     const w = rosto.webcam;
     limpo[slug] = { x: rosto.x, y: rosto.y, largura: rosto.largura, altura: rosto.altura };
     if (w) limpo[slug].webcam = { x: w.x, y: w.y, largura: w.largura, altura: w.altura };
+    if (rosto.limite !== undefined) limpo[slug].limite = rosto.limite;
     armazem?.setItem(CHAVE_ROSTOS, JSON.stringify(limpo));
   } catch { /* janela privada: fica só nesta sessão */ }
 }
