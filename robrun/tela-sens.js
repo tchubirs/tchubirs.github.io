@@ -1,6 +1,6 @@
 // Tela da sensibilidade. As contas ficam em calc.js; K traz as peças de app.js.
-import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=a52cba93';
-import { le, escreve, pessoas } from './mira.js?v=a52cba93';
+import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=412ae084';
+import { le, escreve, pessoas } from './mira.js?v=412ae084';
 
 const ASPECTOS = { '16:9': 16 / 9, '16:10': 1.6, '21:9': 64 / 27, '32:9': 32 / 9, '4:3': 4 / 3 };
 const MODOS = ['igual', 'lento', 'volta', 'tela'], PONTOS = [0, 50, 100];
