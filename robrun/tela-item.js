@@ -1,11 +1,11 @@
 // Página do item. Cada parte só aparece quando um arquivo de data/ prova a ligação; K traz as peças de app.js.
-import { perCell, unlockPath, ttk, damageAt, RAID, FENCE } from './calc.js?v=26edae17';
+import { perCell, unlockPath, ttk, damageAt, RAID, FENCE } from './calc.js?v=e15a10c5';
 
 let cru;
 // mesmo endereço que a página do guia usa: vem junto com o site publicado
 const guia = () => (cru ??= fetch('data/guide.json' + new URL(import.meta.url).search).then(r => { if (!r.ok) throw new Error('guide'); return r.json(); }).catch(() => { cru = null; return { langs: [], topics: {} }; }));
 
-const st = (x, k) => x.stats.find(s => s[0] === k)?.[1];
+export const st = (x, k) => x.stats.find(s => s[0] === k)?.[1];
 // "5,000,000", "+11,7%", "0.4 s", "6 × 18 cells"
 export const nu = s => {
   const l = String(s ?? '').match(/\d[\d.,]*/g); if (!l) return null;
@@ -62,7 +62,7 @@ export function liga(x, { itens, hs, nos, ar }) {
     if (g?.opens?.safe) abre.push(['p_safe', g.opens.safe]);
     if (g?.spots && p) abre.push(['p_' + p.type, g.spots]);
     if (!g && p) abre.push(['p_' + p.type, p.count]);
-    if (/steal the exhibit/.test(g?.why || '')) abre.push(['iExh', 0]);
+    if (/steal(ing)? the exhibit/.test(g?.why || '')) abre.push(['iExh', 0]);
     return { h, abre, seg: p?.drill?.item.slug === x.slug ? p.drill.sec : p && !p.drill && tem(p.keys) ? p.unlockSec : null };
   });
   const troca = hs.flatMap(h => h.gear).filter(g => g.barter), g = troca.find(y => y.slug === x.slug);
@@ -100,7 +100,7 @@ export function liga(x, { itens, hs, nos, ar }) {
 const mk = n => /Mk\d$/.exec(n)?.[0] || '';
 const ORDEM = ['Healing amount', 'Max damage', 'Damage', 'Points needed to fill', 'Defense points', 'Speedup', 'Capacity', 'Inventory rows', 'Pockets', 'Extra trunk rows', 'Extra cargo slots', 'Cycles', 'Cargo slots', 'Slots', 'Dirty cash limit', 'Laundering speedup slots', 'Use', 'Fuse timer', 'Cycle length', 'Reuse delay'], MENOS = /^(Use|Fuse timer|Cycle length|Reuse delay)$/;
 // com quem comparar: { cols: [{ k, v, menos }], l: itens }
-export function grupo(x, { itens, ar }, futuro = /^$/) {
+export function grupo(x, { itens, ar }, futuro = /^$/, todos) {
   const par = (cols, l, s) => (l.length > 1 ? { cols, l: [...l].sort((a, b) => s(a) - s(b) || (a.sell || 0) - (b.sell || 0)) } : null), igual = l => l.filter(y => y === x || !futuro.test(y.name)), custa = { k: 'buy', v: y => y.buy, din: 1 }, vende = { k: 'sell', v: y => y.sell, din: 1 };
   const W = y => ar.weapons.find(w => w.slug === y.slug), A = y => ar.armor.find(a => a.id === y.icon);
   if (x.category === 'weapons') { if (!W(x)) return null; const m = y => ttk(W(y), 20).ms / 1000; return par([{ k: 'duel', v: m, menos: 1, seg: 1 }, { k: 'dmg', v: y => W(y).damage * W(y).pellets }, { k: 'rpm', v: y => Math.round(6e4 / W(y).cooldownMs) }, { k: 'mag', v: y => W(y).magazine }, custa], igual(itens.filter(y => y.type === x.type && mk(y.name) === mk(x.name) && W(y))), m); }
@@ -121,30 +121,44 @@ export function grupo(x, { itens, ar }, futuro = /^$/) {
   if (x.category === 'valuables' || x.category === 'drugs') {
     if (!x.sell || x.type === 'Casino Chip') return null;
     const l = itens.filter(y => y.type === x.type && y.sell).sort((a, b) => b.sell - a.sell), i = l.indexOf(x), de = Math.max(0, Math.min(i - 4, l.length - 9));
-    return par([{ k: 'sell', v: y => y.sell, din: 1, barra: 1 }, { k: 'perSlot', v: perCell, din: 1, barra: 1 }, { k: 'found', onde: 1, v: () => null }], l.slice(de, de + 9), y => -y.sell);
+    return par([{ k: 'sell', v: y => y.sell, din: 1, barra: 1 }, { k: 'perSlot', v: perCell, din: 1, barra: 1 }, { k: 'found', onde: 1, v: () => null }], todos ? l : l.slice(de, de + 9), y => -y.sell);
   }
   if (x.type === 'Key') return null;
   const l = itens.filter(y => y.category === x.category && y.type === x.type && (casa ? vizinho(y) : fam(y) === fam(x)));
   return par([custa, vende].filter(c => l.some(c.v)), l, y => y.sell || y.buy || 0);
 }
 
-export async function telaItem(K, slug) {
-  const { $, tela, e, t, num, dec, dia, espera, dados, ic, nome, din, tempo, faixaQtd, cat, estat, j, valor, soIcones, semTempo, vale, posto, cidade, trilha, RAR, ROM, FUTURO } = K;
-  const [it, hs, sh, mud, ar, rl, gu] = await espera(Promise.all([dados('items'), dados('heists').catch(() => ({ heists: [] })), dados('shipments').catch(() => ({ nodes: [] })), dados('price-changes').catch(() => []), dados('weapons').catch(() => ({ weapons: [], armor: [] })), dados('realm').catch(() => ({ districts: [], buildingTypes: {} })), guia()]));
-  const x = it.items.find(i => i.slug === slug); if (!x) return false;
-  const D = { itens: it.items, hs: hs.heists, nos: sh.nodes, ar }, R = liga(x, D), G = grupo(x, D, FUTURO), lug = posto(hs.heists);
-
-  /* peças */
-  const parte = (k, titulo, lado, corpo) => (corpo ? `<section class="it-parte" data-s="${k}"><div class="it-t"><h2>${titulo}</h2>${lado || ''}</div><div class="it-c">${corpo}</div></section>` : '');
-  const grande = (n, r, cl = '') => `<p class="it-n ${cl}"><b class="n">${n}</b>${r ? `<span>${r}</span>` : ''}</p>`;
-  const tab = (cab, l) => (l.length ? `<div class="quadro rola"><table>${cab ? `<thead><tr>${cab.map(c => `<th${c[1] ? ` class="${c[1]}"` : ''}>${c[0]}</th>`).join('')}</tr></thead>` : ''}<tbody>${l.map(y => `<tr${y.on ? ' class="meu"' : ''}>${y.map((v, i) => `<td${cab?.[i][1] ? ` class="${cab[i][1]}"` : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
-  const casa = h => `<a class="lug" href="#heists/${e(h.slug)}"><i class="n">${lug(h)}</i><b>${e(h.name)}</b></a>`;
+// só preço, ou quanto falta encher, não diz qual é melhor
+export const util = G => !!G && G.cols.some(c => !['buy', 'sell'].includes(c.k) && c.s !== 'Points needed to fill');
+const BANCADA = { 'Cargo Workbench': 'vCarga', 'Contraband Workbench': 'vContra', 'Grow Table': 'vPlanta', 'Industrial Freezer': 'vGelo' };
+// o que esta página e a de comparar dividem
+export function pecas({ t, num, dec, din, j, valor, estat, RAR, ROM }, itens) {
   // mesmo nome na mesma lista: o que muda na observação, a raridade ou o número do fim diferencia
   const sinal = (y, l) => {
     const ps = z => j(z.note).split(' · '), muda = z => ps(z).filter(p => l.some(w => !ps(w).includes(p))).join(' · '), un = f => l.every(f) && new Set(l.map(f)).size === l.length;
     const f = [z => mk(z.name), muda, z => j(RAR[z.rarity]), z => ROM[/-(\d)(-full)?$/.exec(z.slug)?.[1]]].find(un);
     return f ? f(y) : j(y.note || y.dif || mk(y.name) || ROM[y.tier] || y.name);
   };
+  const val = (y, k) => valor(st(y, k)).replace(/^(\+\d+),(\d)%$/, (_, a, b) => '+' + dec(+(a + '.' + b), 1) + '%');
+  // "Speedup" sozinho parece a aceleração do carro: diz o que a bancada faz mais rápido
+  const atr = (k, y) => (k === 'Speedup' ? t(BANCADA[encaixe(y, itens)?.l[0]?.name] || 'vMais') : estat(k));
+  const mostra = (c, v, y) => (v == null ? '–' : c.din ? din(v) : c.seg ? dec(v, 2) + 's' : c.pct ? num(v) + '%' : c.s ? val(y, c.s) : num(v));
+  return { sinal, val, atr, mostra };
+}
+
+export async function telaItem(K, slug) {
+  const { $, tela, e, t, num, dec, dia, espera, dados, ic, nome, din, tempo, faixaQtd, cat, estat, j, valor, soIcones, semTempo, vale, posto, cidade, trilha, RAR, ROM, FUTURO } = K;
+  const [it, hs, sh, mud, ar, rl, gu] = await espera(Promise.all([dados('items'), dados('heists').catch(() => ({ heists: [] })), dados('shipments').catch(() => ({ nodes: [] })), dados('price-changes').catch(() => []), dados('weapons').catch(() => ({ weapons: [], armor: [] })), dados('realm').catch(() => ({ districts: [], buildingTypes: {} })), guia()]));
+  const x = it.items.find(i => i.slug === slug); if (!x) return false;
+  const D = { itens: it.items, hs: hs.heists, nos: sh.nodes, ar }, R = liga(x, D), G = grupo(x, D, FUTURO), lug = posto(hs.heists), { sinal, val, atr: atrib, mostra } = pecas(K, it.items);
+  // arma tem comparador próprio
+  const contra = util(G) ? y => (x.category === 'weapons' ? '#guns/' : '#compare/') + e(x.slug) + '/' + e(y.slug) : null, viz = contra && (G.l[G.l.indexOf(x) + 1] || G.l[G.l.indexOf(x) - 1]);
+
+  /* peças */
+  const parte = (k, titulo, lado, corpo) => (corpo ? `<section class="it-parte" data-s="${k}"><div class="it-t"><h2>${titulo}</h2>${lado || ''}</div><div class="it-c">${corpo}</div></section>` : '');
+  const grande = (n, r, cl = '') => `<p class="it-n ${cl}"><b class="n">${n}</b>${r ? `<span>${r}</span>` : ''}</p>`;
+  const tab = (cab, l) => (l.length ? `<div class="quadro rola"><table>${cab ? `<thead><tr>${cab.map(c => `<th${c[1] ? ` class="${c[1]}"` : ''}>${c[0]}</th>`).join('')}</tr></thead>` : ''}<tbody>${l.map(y => `<tr${y.on ? ' class="meu"' : ''}>${y.map((v, i) => `<td${cab?.[i][1] ? ` class="${cab[i][1]}"` : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
+  const casa = h => `<a class="lug" href="#heists/${e(h.slug)}"><i class="n">${lug(h)}</i><b>${e(h.name)}</b></a>`;
   const rot = (y, l = []) => { const g = [...new Set([y, ...l])].filter(z => z.name === y.name); const d = g.length > 1 ? sinal(y, g) : j(y.dif); return e(y.name) + (d ? ` <span class="fraco">${d}</span>` : ''); };
   const chip = (y, mais = '', l) => `<a class="it-chip" href="#items/${e(y.slug)}">${ic(y.icon, y.rarity, 'mini')}<span><b>${rot(y, l)}</b>${mais ? `<small class="n">${mais}</small>` : ''}</span></a>`;
   const chips = h => `<div class="it-chips">${h.join('')}</div>`;
@@ -154,7 +168,6 @@ export async function telaItem(K, slug) {
   const acao = a => (a && t('a_' + a) !== 'a_' + a ? t('a_' + a) : '');
   const obra = k => { const b = rl.buildingTypes?.[k]; return b?.live ? b : null; };
   const bonus = (k, v) => `<a class="it-bonus" href="#map"><b class="n">${v}</b>${j(obra(k).name)}</a>`;
-  const val = (y, k) => valor(st(y, k)).replace(/^(\+\d+),(\d)%$/, (_, a, b) => '+' + dec(+(a + '.' + b), 1) + '%');
   // o número que interessa de cada melhoria; sem número, o preço
   const ganho = y => { const k = ['Defense points', 'Extra trunk rows', 'Extra cargo slots', 'Speedup'].find(k => st(y, k)); return k ? (k === 'Speedup' ? '' : '+') + val(y, k) : y.buy ? din(y.buy) : ''; };
 
@@ -170,7 +183,7 @@ export async function telaItem(K, slug) {
   const topo = `<div class="it-topo ${lado ? 'tem-lado' : ''}"><div class="it-img">${ic(x.icon, x.rarity, 'enorme')}</div><div class="it-diz"><h1>${nome(x)}</h1>${['weapons', 'vehicles'].includes(x.category) || !x.text ? '' : `<p class="desc">${j(x.text)}</p>`}
   ${irmaos.length > 1 && !muitos ? `<div class="niveis">${irmaos.map(i => `<a class="${i === x ? 'on' : ''}" href="#items/${e(i.slug)}">${ic(i.icon, i.rarity)}<span>${sinal(i, irmaos)}</span></a>`).join('')}</div>` : ''}
   <div class="fatos it-num">${fato(t('sell'), x.sell && din(x.sell), 'vende')}${fato(t('buy'), x.buy && din(x.buy))}${R.no ? fato(t('unlocks'), R.no.cam.cost ? din(R.no.cam.cost) : t('kStart')) : ''}</div>
-  <div class="fatos it-min">${fato(t('perSlot'), celula && celula !== x.sell && din(celula))}${fato(t('slots'), e(x.size))}${fato(t('stack'), x.stack > 1 && num(x.stack))}${fato(t('rarity'), RAR[x.rarity] && `<span class="t${+x.rarity}">${j(RAR[x.rarity])}</span>`)}${fato(t('type'), x.type && j(x.type))}${fato(t('iAmmo'), bala && `<a href="#items/${e(bala.slug)}">${ic(bala.icon, bala.rarity, 'mini')}${e(bala.name)}</a>`, 'bala')}</div></div>
+  <div class="fatos it-min">${fato(t('perSlot'), celula && celula !== x.sell && din(celula))}${fato(t('slots'), e(x.size))}${fato(t('stack'), x.stack > 1 && num(x.stack))}${fato(t('rarity'), RAR[x.rarity] && `<span class="t${+x.rarity}">${j(RAR[x.rarity])}</span>`)}${fato(t('type'), x.type && j(x.type))}${fato(t('iAmmo'), bala && `<a href="#items/${e(bala.slug)}">${ic(bala.icon, bala.rarity, 'mini')}${e(bala.name)}</a>`, 'bala')}</div>${viz ? `<div class="gu-elos it-cmp">${bt(contra(viz), t('iCmp'))}</div>` : ''}</div>
   ${lado ? `<div class="it-lado${x.stats.length + defesa.length < 3 ? ' um' : ''}">${lado}</div>` : ''}</div>`;
 
   /* partes */
@@ -224,10 +237,9 @@ export async function telaItem(K, slug) {
 
   if (G) {
     const mx = G.cols.map(c => { const l = G.l.map(c.v).filter(v => v > 0); return c.menos ? Math.min(...l) : Math.max(...l); });
-    const mostra = (c, v, y) => (v == null ? '–' : c.din ? din(v) : c.seg ? dec(v, 2) + 's' : c.pct ? num(v) + '%' : c.s ? val(y, c.s) : num(v));
     const cel = (c, y, i) => { if (c.onde) { const l = hs.heists.filter(h => [...h.guaranteed.items.map(g => g.item), ...h.possible].some(g => g.slug === y.slug)); return l.length ? `<span class="it-lugs">${l.slice(0, 5).map(h => `<a class="lug" href="#heists/${e(h.slug)}" title="${e(h.name)}"><i class="n">${lug(h)}</i></a>`).join('')}${l.length > 5 ? `<span class="n fraco">+${l.length - 5}</span>` : ''}</span>` : ''; } const v = c.v(y), barra = (!c.din || c.barra) && v > 0; return `<b class="n">${mostra(c, v, y)}</b>${barra ? `<i class="barra"><span style="width:${(c.menos ? mx[i] / v : v / mx[i]) * 100}%"></span></i>` : ''}`; };
     const cols = G.cols.filter(c => !c.onde || G.l.some(y => cel(c, y)));
-    P.push(parte('compara', t('iCmp'), `<p class="fraco">${j(x.type)}${mk(x.name) && x.category === 'weapons' ? ' ' + mk(x.name) : ''}</p>`, tab([[''], ...cols.map((c, i) => [c.s ? e(estat(c.s)) : t(c.k), c.onde || (i > 2 && i < cols.length - 1) ? 'opc' : ''])], G.l.map(y => Object.assign([chip(y, '', G.l), ...cols.map(c => cel(c, y, G.cols.indexOf(c)))], { on: y === x })))));
+    P.push(parte('compara', t('iCmp'), `<p class="fraco">${j(x.type)}${mk(x.name) && x.category === 'weapons' ? ' ' + mk(x.name) : ''}</p>`, tab([[''], ...cols.map((c, i) => [c.s ? e(atrib(c.s, x)) : t(c.k), c.onde || (i > 2 && i < cols.length - 1) ? 'opc' : '']), ...(contra ? [['', 'it-vs']] : [])], G.l.map(y => Object.assign([chip(y, '', G.l), ...cols.map(c => cel(c, y, G.cols.indexOf(c))), ...(contra ? [y === x ? '' : `<a href="${contra(y)}" aria-label="${t('iCmp')}: ${e(y.name)}">vs</a>`] : [])], { on: y === x })))));
   } else if (muitos) P.push(parte('compara', e(x.name), grande(num(irmaos.length)), chips(irmaos.map(i => `<a class="it-chip ${i === x ? 'on' : ''}" href="#items/${e(i.slug)}">${ic(i.icon, i.rarity, 'mini')}<span>${irmaos.filter(y => y.note === i.note).length > 1 && onde(i).length === 1 ? e(onde(i)[0].name) : sinal(i, [i])}</span></a>`))));
 
   // guia: o assunto que aponta para o item, para onde ele encaixa ou para o tipo dele
@@ -248,7 +260,7 @@ export async function telaItem(K, slug) {
     const n1 = s => (/^[×\d.,]+( s| rounds(\/min)?)?$/.test(s) ? parseFloat(s.replace(/[×,]/g, '')) : null), barra = ['weapons', 'vehicles'].includes(x.category), irm = todos.filter(i => i.category === x.category && (i === x || !FUTURO.test(i.name))), arma = i => ar.weapons.find(w => w.slug === i.slug);
     // escopeta: o dano é por chumbo e a recarga é por cartucho
     const conta = (i, k) => { const n = n1(String(i.stats.find(s => s[0] === k)?.[1] ?? '')), w = arma(i); return n && w ? n * (k === 'Damage' ? w.pellets : k === 'Reload' && w.perShell ? w.magazine : 1) : n; };
-    return `<div class="atr" style="--k:${x.stats.length % 4 ? Math.min(x.stats.length, 5) : 4}">${x.stats.map(([k, v]) => { const a = conta(x, k), ts = irm.map(i => conta(i, k)).filter(n => n > 0), w = arma(x), p = barra && a > 0 && Math.max(...ts) > Math.min(...ts) ? (/ s$/.test(v) ? Math.min(...ts) / a : a / Math.max(...ts)) * 100 : null; return `<div><p>${e(estat(k))}</p><b class="n">${valor(String(v).replace(/ rounds(\/min)?$/, ''))}${k === 'Damage' && w?.pellets > 1 ? ` × ${w.pellets}` : ''}${k === 'Reload' && w?.perShell ? ` <small>${t('perShell')}</small>` : ''}</b>${p == null ? '' : `<div class="barra"><span style="width:${p}%"></span></div>`}</div>`; }).join('')}${mais.join('')}</div>`;
+    return `<div class="atr" style="--k:${x.stats.length % 4 ? Math.min(x.stats.length, 5) : 4}">${x.stats.map(([k, v]) => { const a = conta(x, k), ts = irm.map(i => conta(i, k)).filter(n => n > 0), w = arma(x), p = barra && a > 0 && Math.max(...ts) > Math.min(...ts) ? (/ s$/.test(v) ? Math.min(...ts) / a : a / Math.max(...ts)) * 100 : null; return `<div><p>${e(atrib(k, x))}</p><b class="n">${valor(String(v).replace(/ rounds(\/min)?$/, ''))}${k === 'Damage' && w?.pellets > 1 ? ` × ${w.pellets}` : ''}${k === 'Reload' && w?.perShell ? ` <small>${t('perShell')}</small>` : ''}</b>${p == null ? '' : `<div class="barra"><span style="width:${p}%"></span></div>`}</div>`; }).join('')}${mais.join('')}</div>`;
   }
   // dano por distância e tiros para matar com cada colete
   function tiros(w) {

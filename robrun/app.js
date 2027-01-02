@@ -1,13 +1,15 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=26edae17';
-import { GL } from './icones.js?v=26edae17';
-import { TXT } from './texto.js?v=26edae17';
-import { pessoas } from './mira.js?v=26edae17';
-import { telaMira } from './tela-mira.js?v=26edae17';
-import { telaSens } from './tela-sens.js?v=26edae17';
-import { telaEntrada, CAPA } from './tela-entrada.js?v=26edae17';
-import { telaGuia, buscaGuia } from './tela-guia.js?v=26edae17';
-import { telaItem, levar, enche } from './tela-item.js?v=26edae17';
-import { mapa3d } from './mapa3d.js?v=26edae17';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=e15a10c5';
+import { GL } from './icones.js?v=e15a10c5';
+import { TXT } from './texto.js?v=e15a10c5';
+import { pessoas } from './mira.js?v=e15a10c5';
+import { telaMira } from './tela-mira.js?v=e15a10c5';
+import { telaSens } from './tela-sens.js?v=e15a10c5';
+import { telaEntrada, CAPA } from './tela-entrada.js?v=e15a10c5';
+import { telaGuia, buscaGuia } from './tela-guia.js?v=e15a10c5';
+import { telaItem, levar, enche } from './tela-item.js?v=e15a10c5';
+import { telaChaves } from './tela-chaves.js?v=e15a10c5';
+import { telaCompara } from './tela-compara.js?v=e15a10c5';
+import { mapa3d } from './mapa3d.js?v=e15a10c5';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
@@ -75,7 +77,7 @@ const lot = o => `<span class="lot o${o}"><i>${[0, 1, 2, 3].map(i => `<b class="
 const meu = () => guarda.le('server');
 const CALC = ['prison', 'laundry', 'raid', 'grow', 'sell', 'sens'];
 // o menu de cima leva à primeira página do grupo; as outras aparecem na faixa logo abaixo
-const MENUS = [['servers', ['servers', 'home', 'status']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['map', ['map']], ['heists', ['heists', 'bag']], ['guns', ['guns']], ['crosshair', ['crosshair', 'calc/sens']], ['tools', [...CALC.slice(0, 5).map(k => 'calc/' + k), 'unlocks', 'card']], ['guide', ['guide']]];
+const MENUS = [['servers', ['servers', 'home', 'status']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['map', ['map']], ['heists', ['heists', 'keys', 'bag']], ['guns', ['guns']], ['crosshair', ['crosshair', 'calc/sens']], ['tools', [...CALC.slice(0, 5).map(k => 'calc/' + k), 'unlocks', 'card']], ['guide', ['guide']]];
 const rotM = m => m.startsWith('type/') ? cat(m.slice(5), it0[m.slice(5)]) : m.startsWith('calc/') ? t('k_' + m.slice(5)) : m === 'items' ? t('allItems') : m === 'servers' ? t('allServers') : m === 'guns' ? t('duel') : t(m);
 
 function linhaServidor(s, agora) {
@@ -158,12 +160,14 @@ function frota(base) {
 }
 const comoPega = g => g.buy ? `<b class="n">${din(g.buy)}</b> <span class="fraco">${(g.purchase || []).map(p => p.map(x => (lang === 'en' ? e(x) : j(x).replace(/^tier /, t('level').toLowerCase() + '\u00a0'))).join(' · ')).join('<br>')}</span>` : g.barter ? `<span class="fila">${g.barter.parts.map(p => coisa(p, ` ×${num(p.qty || 1)}`)).join('')}${g.barter.cash ? `<b class="n">${din(g.barter.cash)}</b>` : ''}</span>` : '–';
 async function ficha(slug) {
-  const x = await telaItem({ ...KIT, ic, nome, din, tempo, faixaQtd, cat, estat, j, valor, soIcones, semTempo, vale, posto, cidade, trilha, RAR, ROM, FUTURO }, slug); if (!x) return items();
-  $('#sub .on')?.classList.remove('on'); $(`#sub a[href="#type/${x.category}"]`)?.classList.add('on'); rolaMenu();
+  const x = await telaItem(KITI, slug); if (!x) return items(); acende(x);
 }
+const acende = x => { $('#sub .on')?.classList.remove('on'); $(`#sub a[href="#type/${x.category}"]`)?.classList.add('on'); rolaMenu(); };
+const compare = async a => { const x = await telaCompara(KITI, a, location.hash.split('/')[2]); if (!x) return items(); acende(x); };
+const keys = () => telaChaves(KITI);
 async function guns(slug) {
   const w = await espera(dados('weapons')), ws = w.weapons.filter(x => !FUTURO.test(x.name)).sort((a, b) => a.name.localeCompare(b.name));
-  const f = { a: ws.some(x => x.slug === slug) ? slug : 'rc-5-56-mk1', b: 'jp-7-mk1', d: 20, c: 1, h: false };
+  const outra = location.hash.split('/')[2], f = { a: ws.some(x => x.slug === slug) ? slug : 'rc-5-56-mk1', b: ws.some(x => x.slug === outra) ? outra : 'jp-7-mk1', d: 20, c: 1, h: false };
   const op = s => ws.map(x => `<option value="${e(x.slug)}" ${x.slug === s ? 'selected' : ''}>${e(x.name)}</option>`).join('');
   tela.innerHTML = `${capa(1, `<h1>${t('duel')}</h1>`)}<div class="duelo" style="margin-top:18px"><section class="chapa" id="la"><select data-a="a" aria-label="${t('weapon')} 1">${op(f.a)}</select><div></div></section><span class="vs">vs</span><section class="chapa" id="lb"><select data-a="b" aria-label="${t('weapon')} 2">${op(f.b)}</select><div></div></section></div>
   <section class="chapa grade3" style="margin:20px 0"><label>${t('distance')} <b class="n" id="dist"></b><input type="range" min="0" max="120" value="${f.d}" data-a="d"></label><label>${t('armor')}<select data-a="c"><option value="0">${t('none')}</option>${w.armor.map((a, i) => `<option value="${i + 1}" ${i === 0 ? 'selected' : ''}>${e(a.name)}</option>`).join('')}</select></label><label class="linha"><input type="checkbox" data-a="h" style="width:20px;height:20px">${t('heads')}</label></section><p class="fraco">${t('est')}</p><div id="tab"></div>`;
@@ -176,18 +180,18 @@ async function guns(slug) {
     for (const [id, r, o, x] of [['#la', A, B, wa], ['#lb', B, A, wb]]) { $(id).classList.toggle('ganha', r.ms < o.ms); $(id + ' div').innerHTML = `${ic(x.icon, x.rarity, 'enorme')}<p class="grande" style="margin:22px 0 8px">${dec(r.ms / 1000, 2)}s</p><p class="fraco" style="margin:0">${r.shots} ${t('shots')}</p><div class="meds">${[['dmg', y => damageAt(y, f.d) * y.pellets], ['rpm', y => Math.round(6e4 / y.cooldownMs)], ['mag', y => y.magazine]].map(([k, v]) => `<span class="med"><span>${t(k)}</span><b class="n">${num(v(x))}</b><i class="barra"><span style="width:${(v(x) / Math.max(v(wa), v(wb))) * 100}%"></span></i></span>`).join('')}</div>`; }
     pt();
   };
-  tela.oninput = ev => { const k = ev.target.dataset.a; if (!k) return; f[k] = k === 'h' ? ev.target.checked : k === 'd' || k === 'c' ? +ev.target.value : ev.target.value; pinta(); };
+  tela.oninput = ev => { const k = ev.target.dataset.a; if (!k) return; f[k] = k === 'h' ? ev.target.checked : k === 'd' || k === 'c' ? +ev.target.value : ev.target.value; if (k === 'a' || k === 'b') history.replaceState(null, '', `#guns/${f.a}/${f.b}`); pinta(); };
   pinta();
 }
 const semTempo = x => x.spots.some(p => p.tools.length && p.unlockSec == null && !p.drill);
 async function heists(slug) {
   const [{ heists: h }, it] = await espera(Promise.all([dados('heists'), dados('items')])), x = slug && h.find(y => y.slug === slug);
   if (x) return roubo(x, h);
-  const f = { g: '', aba: 0, tipo: '', cam: false, m: guarda.le('mapa') === '2' ? '2' : '3' }, tem = new Set(lista('tenho')), onde = Object.fromEntries(it.items.map(i => [i.slug, i.note]));
+  const f = { g: slug === 'tenho' ? 't' : '', aba: 0, tipo: '', cam: false, m: guarda.le('mapa') === '2' ? '2' : '3' }, tem = new Set(lista('tenho')), onde = Object.fromEntries(it.items.map(i => [i.slug, i.note]));
   const todos = [...new Map(h.flatMap(levar).map(y => [y.slug, y])).values()].sort((a, b) => !!onde[a.slug] - !!onde[b.slug] || g_(onde[a.slug] || '').localeCompare(g_(onde[b.slug] || '')) || a.name.localeCompare(b.name));
   const usa = s => h.filter(y => levar(y).some(g => g.slug === s)), lado = s => (/^(left|right) · /.test(onde[s] || '') ? ' · ' + e(g_(onde[s]).split(' · ')[0]) : '');
   const falta1 = y => levar(y).filter(g => !tem.has(g.slug)).length;
-  tela.innerHTML = `${capa(0, `<h1>${t('heists')} <span class="fraco">${h.length}</span></h1>`)}<div class="filtros"><span class="grupo">${botoes('g', [['', t('all')], ['0', t('noGear')], ['t', t('ihave')]], '')}</span><select id="tipo" aria-label="${t('type')}"><option value="">${t('hAll')}</option>${[...new Set(h.map(y => y.type))].map(k => [k, t('h_' + k)]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n]) => `<option value="${e(k)}">${e(n)}</option>`).join('')}</select><button class="bt" id="cam" aria-pressed="false">${t('hCam')}</button><span class="grupo modo3">${botoes('m', [['2', '2D'], ['3', '3D']], f.m)}</span></div><div id="tenho" class="tenho" hidden></div><div id="palco" class="m3" hidden></div><div class="comapa"><div><div id="tab"></div><p class="fraco">${t('plus')}</p></div><div id="rota"></div></div>`;
+  tela.innerHTML = `${capa(0, `<h1>${t('heists')} <span class="fraco">${h.length}</span></h1>`)}<div class="filtros"><span class="grupo">${botoes('g', [['', t('all')], ['0', t('noGear')], ['t', t('ihave')]], f.g)}</span><select id="tipo" aria-label="${t('type')}"><option value="">${t('hAll')}</option>${[...new Set(h.map(y => y.type))].map(k => [k, t('h_' + k)]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n]) => `<option value="${e(k)}">${e(n)}</option>`).join('')}</select><button class="bt" id="cam" aria-pressed="false">${t('hCam')}</button><span class="grupo modo3">${botoes('m', [['2', '2D'], ['3', '3D']], f.m)}</span></div><div id="tenho" class="tenho" hidden></div><div id="palco" class="m3" hidden></div><div class="comapa"><div><div id="tab"></div><p class="fraco">${t('plus')}</p></div><div id="rota"></div></div>`;
   const P = new Set((slug === 'rota' ? CAPA.rota : lista('plano')).filter(k => h.some(y => y.slug === k)).slice(0, 8));
   // mapa 3D no alto da página; sem WebGL, com erro ou em 2D, fica o plano ao lado da lista
   let m3 = null; const passa = y => (f.g !== '0' || !levar(y).length) && (!f.tipo || y.type === f.tipo) && (!f.cam || y.security.cameras > 0), some = () => tela.querySelectorAll('#rota .pino').forEach(p => p.classList.toggle('fora', !passa(h.find(y => p.getAttribute('href') === '#heists/' + y.slug))));
@@ -335,6 +339,7 @@ const CALCS = {
 };
 // peças que as telas em arquivo próprio usam
 const KIT = { $, tela, e, t, num, dec, guarda, url, dia, espera, dados, coisa, rotM, capa, lang: () => lang };
+const KITI = { ...KIT, ic, nome, din, curto, tempo, faixaQtd, cat, estat, j, valor, soIcones, semTempo, vale, posto, cidade, trilha, lista, botoes, filtros, RAR, ROM, FUTURO };
 const crosshair = () => telaMira(KIT);
 const guide = qual => telaGuia(KIT, qual);
 async function calc(k) {
@@ -405,7 +410,7 @@ $('#busca').oninput = async ev => {
     ...it.items.filter(x => x.name.toLowerCase().includes(q)).slice(0, 8).map(x => [`#items/${x.slug}`, x.name, din(x.sell), x]),
     ...rl.districts.filter(x => x.name.toLowerCase().includes(q)).map(x => [`#map/${sl(x.name)}`, x.name, `${t('level')} ${x.tier}`]),
     ...hs.heists.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#heists/${x.slug}`, x.name, vale(x)])];
-  r.push(...MENUS.flatMap(([g, l]) => l.map(m => [`#${m}`, rotM(m), t(g)])).filter(x => (x[1] + (/sens$/.test(x[0]) ? ' sens dpi fov ads mouse' : x[0] === '#crosshair' ? ' crosshair tpc1' : '')).toLowerCase().includes(q)));
+  r.push(...MENUS.flatMap(([g, l]) => l.map(m => [`#${m}`, rotM(m), t(g)])).filter(x => (x[1] + (/sens$/.test(x[0]) ? ' sens dpi fov ads mouse' : x[0] === '#crosshair' ? ' crosshair tpc1' : x[0] === '#keys' ? ' key keycard lockpick chave llave' : '')).toLowerCase().includes(q)));
   r.push(...gu.map(x => [x[0], x[1], x[2] || t('guide')]));
   r.push(...pessoas(mi).filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => x.code || !/^https:/.test(x.url) ? [`#crosshair/${x.code || ''}`, x.name, t('crosshair')] : [x.url, x.name, x.platform]));
   cx.innerHTML = r.map(x => `<a href="${e(x[0])}" ${x[0][0] === '#' ? '' : 'target="_blank" rel="noopener"'}><span class="comfoto">${x[3] ? ic(x[3].icon, x[3].rarity, 'mini') : ''}${e(x[1])}</span><small class="n">${e(x[2])}</small></a>`).join('') || `<a>–</a>`; cx.hidden = false;
@@ -432,7 +437,7 @@ function about() {
   const a = (h, n, q) => `<tr><td><a href="${h}" target="_blank" rel="noopener"><b>${n}</b></a></td><td class="fraco">${q}</td></tr>`;
   tela.innerHTML = `<h1>${t('about')}</h1><section class="quadro"><div class="rola"><table><tbody>${a('https://metaforge.app/rob-run', 'MetaForge', t('servers') + ', ' + t('items').toLowerCase())}${a('https://robrunstatus.com/', 'ROB RUN Status', t('status') + ' · CC BY 4.0')}${a('https://store.steampowered.com/app/4262460/', 'Steam', t('playing'))}</tbody></table></div></section>`;
 }
-const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, crosshair, status, card, guide };
+const PAG = { about, home, servers, items, type, compare, map, guns, heists, keys, unlocks, bag, calc, crosshair, status, card, guide };
 // submenu do celular: a rolagem começa no começo de um item e o esmaecido aparece só do lado que tem mais
 const bordas = m => { m.classList.toggle('mais-e', m.scrollLeft > 1); m.classList.toggle('mais-d', m.scrollLeft + m.clientWidth < m.scrollWidth - 17); };
 const rolaMenu = () => {
@@ -458,8 +463,8 @@ async function rota() {
   if (!Object.hasOwn(PAG, pg) || (pg === 'type' && !Object.hasOwn(CATS, arg))) pg = 'home';
   const minha = ++vez; vivo = null; document.documentElement.lang = lang; tela.oninput = null;
   if (pg === 'calc' && !CALC.includes(arg)) arg = 'prison';
-  const aqui = pg === 'type' ? 'type/' + arg : pg === 'calc' ? 'calc/' + arg : pg, foco = document.activeElement?.closest('#sub a')?.getAttribute('href'), G = pg === 'home' ? null : MENUS.find(x => x[1].includes(aqui));
-  const elo = (m, ico) => `<a href="#${m}" class="${m === aqui ? 'on' : ''}" ${m === aqui ? 'aria-current="page"' : ''}>${ico ? `<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">${GL[m.replace(/^(type|calc)\//, '')]}</svg>` : ''}${e(rotM(m))}</a>`;
+  const aqui = pg === 'type' ? 'type/' + arg : pg === 'calc' ? 'calc/' + arg : pg === 'compare' ? 'items' : pg, foco = document.activeElement?.closest('#sub a')?.getAttribute('href'), G = pg === 'home' ? null : MENUS.find(x => x[1].includes(aqui));
+  const elo = (m, ico) => `<a href="#${m}" class="${m === aqui ? 'on' : ''}" ${m === aqui ? 'aria-current="page"' : ''}>${ico ? `<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">${GL[m === 'keys' ? 'keys-tools' : m.replace(/^(type|calc)\//, '')]}</svg>` : ''}${e(rotM(m))}</a>`;
   // no computador aparece só o nome do grupo; no celular a sanfona mostra também as páginas dele
   $('#menu').innerHTML = MENUS.map(([g, l]) => `<div><a href="#${l[0]}" class="${G?.[0] === g ? 'on' : ''}">${t(g)}</a>${l.length > 1 ? `<p>${l.map(m => elo(m, 1)).join('')}</p>` : ''}</div>`).join('');
   $('#sub').innerHTML = G?.[1].length > 1 ? G[1].map(m => elo(m)).join('') : ''; document.body.dataset.pg = pg;
