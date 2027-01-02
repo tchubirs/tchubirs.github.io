@@ -44,12 +44,13 @@ export async function telaEntrada(K) {
   const achaS = () => abertos(sv).find(x => x.k === meu()), paradas = CAPA.rota.map(k => hs.heists.find(x => x.slug === k)).filter(Boolean), inteira = paradas.length === CAPA.rota.length;
   const proxima = () => Object.entries(sv.next || {}).filter(x => x[1] > Date.now()).sort((a, b) => a[1] - b[1])[0];
 
+  const abre = n => `${t(n[0].startsWith('eu') ? 'eu' : 'na')} ${hora(n[1])}`;
   const servidor = () => `<h1>${e(s.n)}</h1><p class="onde"><span>${cod(s)}</span><button data-troca>${t('change')}</button><button data-link="${s.k}">${t('share')}</button></p>
     <p class="rot">${t('zera')} <b>${hora(wipeAt(s))}</b></p><div class="conta" data-conta="${wipeAt(s)}">${conta(wipeAt(s) - Date.now())}</div>
     <div class="semana">${[0, 1, 2, 3, 4, 5, 6].map(i => `<i><b style="width:${Math.max(0, Math.min(1, progress(s, Date.now()) * 7 - i)) * 100}%"></b></i>`).join('')}</div>
     <div class="linha">${K.AVISO ? `<button class="bt lima ${guarda.le('avisa') === '1' ? 'on' : ''}" data-avisa title="${t('kAlertTip')}">${t('kAlert')}</button>` : ''}<button class="bt ${K.AVISO ? '' : 'lima'}" data-cal="${s.k}">${t('calendar')}</button></div>`;
   const escolhe = () => { const n = proxima(); return `<h1>${t('home')}</h1>${meu() ? `<p class="sinal">${t('gone')}</p>` : ''}<div class="qual"><input id="qual" type="search" placeholder="${t('pickHint')}" aria-label="${t('pickHint')}" autocomplete="off" spellcheck="false"><table><tbody id="ops"></tbody></table></div>
-    ${n ? `<p class="rot">${t('next')} <b>${t(n[0].startsWith('eu') ? 'eu' : 'na')} ${hora(n[1])}</b></p><div class="conta" data-conta="${n[1]}">${conta(n[1] - Date.now())}</div>` : ''}`; };
+    ${n ? `<p class="rot">${t('next')} <b>${abre(n)}</b></p><div class="conta" data-conta="${n[1]}">${conta(n[1] - Date.now())}</div>` : ''}`; };
   const total = f => paradas.reduce((a, x) => a + f(x), 0), itens = [...new Map(paradas.flatMap(levar).map(y => [y.slug, y])).values()];
   const rota = () => !inteira ? '' : `<section class="rota"><h2>${t('kPlan')}</h2><p class="val">${curto(total(x => x.potential))}</p><p class="tem"><b>${tempo(total(x => x.openSeconds))}${paradas.some(semTempo) ? ' +' : ''}</b>${t('abrindo')}</p><span class="levar">${itens.map(y => `<a href="#items/${e(y.slug)}" title="${e(y.name)}">${ic(y.icon, y.rarity, 'amplo')}</a>`).join('')}</span><a class="bt" href="#heists/rota">${t('abrir')}</a></section>`;
   const cidade = () => {
@@ -85,5 +86,5 @@ export async function telaEntrada(K) {
   const vira = () => { if (!$('.entra')) return cel.removeEventListener('change', vira); $('.cidadeC').outerHTML = cidade(); anda(); cabe(); }; cel.addEventListener('change', vira);
   desenha(); document.fonts?.ready.then(() => { if ($('.entra')) jogadores(); });
   // chamada a cada 2 min: troca só os números; redesenha se o servidor abriu, zerou ou sumiu
-  return async () => { [sv, st, hs] = await busca(); if (achaS()?.k !== s?.k) return desenha(); const n = !s && proxima(), c = $('.entra .conta'); if (n && c) c.dataset.conta = n[1]; jogadores(); };
+  return async () => { [sv, st, hs] = await busca(); if (achaS()?.k !== s?.k) return desenha(); const n = !s && proxima(), c = $('.entra .conta'); if (n && c) { c.dataset.conta = n[1]; c.innerHTML = conta(n[1] - Date.now()); $('.entra .rot b').textContent = abre(n); } jogadores(); };
 }

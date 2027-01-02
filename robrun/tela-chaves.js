@@ -1,5 +1,5 @@
 // Chaves e ferramentas de roubo: onde arranjar e o que abre. Só entra o que um arquivo de data/ prova; sem fonte, traço.
-import { liga, levar, enche } from './tela-item.js?v=e15a10c5';
+import { liga, levar, enche } from './tela-item.js?v=ef5986e1';
 
 // nenhum roubo pede, mas abrem alguma coisa; a frase é a ficha do jogo encurtada
 const FORA = { lockpick: 'chLock', 'master-key': 'chMestra' };
@@ -26,7 +26,7 @@ export async function telaChaves(K) {
   const abre = ({ x, R, sala }) => {
     if (FORA[x.slug]) return t(FORA[x.slug]);
     const l = sala ? [['iDoor', 0], ['p_safe', sala.safes]] : R.pede.length > 1 ? R.pede[0].abre.map(([k]) => [k, 0]) : R.pede[0].abre;
-    return l.map(([k, n]) => `${t(k)}${n ? ` <b class="n it-q">×${num(n)}</b>` : ''}`).join(' <span class="fraco">›</span> ');
+    return l.map(([k, n]) => `${e(t(k))}${n ? ` <b class="n it-q">×${num(n)}</b>` : ''}`).join(' <span class="fraco">›</span> ');
   };
   const lugar = ({ x, R, sala }) => (sala ? j(x.note) : R.pede.length > 1 ? bolas(R.pede.map(y => y.h).sort((a, b) => lug(a) - lug(b)), 6) : R.pede.length ? casa(R.pede[0].h) : '–');
   const quanto = ({ R }) => { const l = R.pede.map(y => y.h).filter(certo).sort((a, b) => a.potential - b.potential); return !l.length ? '–' : l.length > 1 ? `${vale(l[0])} – ${vale(l.at(-1))}` : vale(l[0], 1); };

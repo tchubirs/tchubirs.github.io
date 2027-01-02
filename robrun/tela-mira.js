@@ -1,8 +1,8 @@
 // Tela da mira: editor, cena do jogo, código e galeria. K traz as peças de app.js.
-import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, raio, pessoas } from './mira.js?v=e15a10c5';
-import { PRESETS } from './presets.js?v=e15a10c5';
-import { JOGO_ } from './texto.js?v=e15a10c5';
-import { lingua, nomeLingua, bandLingua, bandPais, marca } from './bandeiras.js?v=e15a10c5';
+import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, raio, pessoas } from './mira.js?v=ef5986e1';
+import { PRESETS } from './presets.js?v=ef5986e1';
+import { JOGO_ } from './texto.js?v=ef5986e1';
+import { lingua, nomeLingua, bandLingua, bandPais, marca } from './bandeiras.js?v=ef5986e1';
 
 const FOTOS = [1, 6, 8, 0, 5, 3, 2];
 const FUNDOS = { claro: '#dfe3df', escuro: '#15181a' };
@@ -99,7 +99,7 @@ export async function telaMira(K) {
     const c = escreve(b); $('#codigo').textContent = c; $('[data-faz=volta]').disabled = !antes.length;
     todos('[data-usa]', x => x.parentElement.classList.toggle('on', x.dataset.usa === c));
   }
-  function guardaLink() { clearTimeout(espLink); espLink = setTimeout(() => { if (grande.isConnected && location.hash.startsWith('#crosshair')) history.replaceState(null, '', '#crosshair/' + escreve(b)); }, 300); }
+  function guardaLink() { clearTimeout(espLink); espLink = setTimeout(() => { if (grande.isConnected && location.hash.startsWith('#crosshair')) history.replaceState(history.state, '', '#crosshair/' + escreve(b)); }, 300); }
   function muda(novo, de = '', menos) {
     const a = escreve(b), c = escreve(novo); if (a === c) return controles(menos);
     if (!de || de !== ultimo || Date.now() - hora > 900) { antes.push(a); antes = antes.slice(-50); } ultimo = de; hora = Date.now();

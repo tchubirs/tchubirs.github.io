@@ -1,6 +1,6 @@
 // Comparar dois itens: #compare/<um>/<outro>. Grupo, números e nomes são os mesmos da tabela da página do item; arma vai para #guns.
-import { cells } from './calc.js?v=e15a10c5';
-import { grupo, util, nu, st, pecas } from './tela-item.js?v=e15a10c5';
+import { cells } from './calc.js?v=ef5986e1';
+import { grupo, util, nu, st, pecas } from './tela-item.js?v=ef5986e1';
 
 // atributos que não cabem na tabela da página do item
 const MAIS = ['Segments', 'Row upgrade slots', 'Cargo upgrade slots', 'Dirty cash limit', 'Laundering speedup slots', 'Use', 'Draw', 'After use', 'Reuse delay'], MENOS = /^(Use|Draw|After use|Reuse delay)$/;
@@ -36,7 +36,7 @@ export async function telaCompara(K, a, b) {
   const ops = (l, y) => [...l].sort((m, n) => m.name.localeCompare(n.name)).map(z => { const g = l.filter(w => w.name === z.name); return `<option value="${e(z.slug)}" ${z === y ? 'selected' : ''}>${e(z.name)}${g.length > 1 ? ' · ' + sinal(z, g) : ''}</option>`; }).join('');
   tela.innerHTML = `${trilha(['#items', t('items')], ['#type/' + e(x.category), e(cat(x.category, it.categories[x.category]))], ['', t('iCmp')])}<div class="linha entre"><h1>${t('iCmp')}</h1><button class="bt" id="copia">${t('share')}</button></div><div class="cmp"></div>`;
   const pinta = () => {
-    const { a, b, G } = P; history.replaceState(null, '', `#compare/${a.slug}/${b.slug}`);
+    const { a, b, G } = P; history.replaceState(history.state, '', `#compare/${a.slug}/${b.slug}`);
     const item = (y, k) => `<section class="cmp-i"><select data-l="${k}" aria-label="${t('item')} ${k === 'a' ? 1 : 2}">${ops(G.l, y)}</select><a href="#items/${e(y.slug)}" title="${e(y.name)}">${ic(y.icon, y.rarity, 'enorme')}</a></section>`;
     const lin = ({ c, v, melhor }) => {
       const mx = Math.max(...v.map(n => n || 0)) || 1, n = i => `<b class="n${melhor === i ? ' ganha' : ''}">${v[i] == null ? '–' : c.tam ? e([a, b][i].size) : mostra(c, v[i], [a, b][i])}</b>`, barra = i => `<i class="${melhor === i ? 'ganha' : ''}"><span style="width:${((v[i] || 0) / mx) * 100}%"></span></i>`;

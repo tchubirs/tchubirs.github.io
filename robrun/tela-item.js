@@ -1,5 +1,5 @@
 // Página do item. Cada parte só aparece quando um arquivo de data/ prova a ligação; K traz as peças de app.js.
-import { perCell, unlockPath, ttk, damageAt, RAID, FENCE } from './calc.js?v=e15a10c5';
+import { perCell, unlockPath, ttk, damageAt, RAID, FENCE } from './calc.js?v=ef5986e1';
 
 let cru;
 // mesmo endereço que a página do guia usa: vem junto com o site publicado
@@ -191,7 +191,7 @@ export async function telaItem(K, slug) {
   const P = [];
   const dentro = R.acha.some(y => y.dentro.length), leva = R.acha.some(y => levar(y.h).length);
   P.push(parte('acha', t('found'), lugares(R.acha.length), tab([[t('place')], [t('amount')], ...(dentro ? [[t('inside'), 'opc']] : []), ...(leva ? [[t('need'), 'opc']] : []), [t('upto'), 'dir']],
-    R.acha.sort((a, b) => lug(a.h) - lug(b.h)).map(({ h, q, dentro: d }) => [casa(h), q ? `<b class="n it-q">${x.slug === 'cash' ? q.map(din).join(' – ') : faixaQtd(...q)}</b>` : `<span class="fraco">${t('chance')}</span>`, ...(dentro ? [d.map(k => t('p_' + k)).join(', ')] : []), ...(leva ? [soIcones(levar(h)) || `<span class="fraco">${t('nothing')}</span>`] : []), `<b class="n sinal">${vale(h, 1)}</b>`]))));
+    R.acha.sort((a, b) => lug(a.h) - lug(b.h)).map(({ h, q, dentro: d }) => [casa(h), q ? `<b class="n it-q">${x.slug === 'cash' ? q.map(din).join(' – ') : faixaQtd(...q)}</b>` : `<span class="fraco">${t('chance')}</span>`, ...(dentro ? [e(d.map(k => t('p_' + k)).join(', '))] : []), ...(leva ? [soIcones(levar(h)) || `<span class="fraco">${t('nothing')}</span>`] : []), `<b class="n sinal">${vale(h, 1)}</b>`]))));
 
   // como conseguir: troca, encher a vazia ou produzir
   if (R.troca) {
@@ -203,7 +203,7 @@ export async function telaItem(K, slug) {
 
   const abre = R.pede.some(y => y.abre.length), seg = R.pede.some(y => y.seg);
   P.push(parte('pede', t('usedIn'), lugares(R.pede.length), tab([[t('place')], ...(abre ? [[t('iOpens')]] : []), ...(seg ? [[t('time'), 'opc']] : []), [t('best'), 'opc'], [t('upto'), 'dir']],
-    R.pede.sort((a, b) => lug(a.h) - lug(b.h)).map(y => [casa(y.h), ...(abre ? [y.abre.map(([k, n]) => `${t(k)}${n ? ` <b class="n it-q">×${num(n)}</b>` : ''}`).join(' <span class="fraco">›</span> ')] : []), ...(seg ? [y.seg ? `<span class="n">${tempo(y.seg)}</span>` : ''] : []), y.h.bestFind ? chip(y.h.bestFind, y.h.bestFind.sell ? din(y.h.bestFind.sell) : '') : '', `<b class="n sinal">${vale(y.h, 1)}</b>`]))));
+    R.pede.sort((a, b) => lug(a.h) - lug(b.h)).map(y => [casa(y.h), ...(abre ? [y.abre.map(([k, n]) => `${e(t(k))}${n ? ` <b class="n it-q">×${num(n)}</b>` : ''}`).join(' <span class="fraco">›</span> ')] : []), ...(seg ? [y.seg ? `<span class="n">${tempo(y.seg)}</span>` : ''] : []), y.h.bestFind ? chip(y.h.bestFind, y.h.bestFind.sell ? din(y.h.bestFind.sell) : '') : '', `<b class="n sinal">${vale(y.h, 1)}</b>`]))));
 
   if (R.enche) P.push(parte('enche', t('iFill'), `${R.enche.pontos ? grande(num(R.enche.pontos), t('iPts')) : ''}${acao(R.enche.acao) ? `<p class="fraco">${acao(R.enche.acao)}</p>` : ''}`, `<div class="cadeia">${passo('#items/' + e(x.slug), x.icon, x.rarity, sinal(x, [x, R.enche.x]), din(x.sell), 'on')}${passo('#items/' + e(R.enche.x.slug), R.enche.x.icon, R.enche.x.rarity, sinal(R.enche.x, [x, R.enche.x]), din(R.enche.x.sell))}</div>${R.enche.onde.length ? tab([[t('place')], [t(R.enche.que)], [t('upto'), 'dir']], R.enche.onde.sort((a, b) => b.n - a.n || lug(a.h) - lug(b.h)).map(y => [casa(y.h), `<b class="n it-q">×${num(y.n)}</b>`, `<b class="n sinal">${vale(y.h, 1)}</b>`])) : ''}`));
 
@@ -218,20 +218,20 @@ export async function telaItem(K, slug) {
 
   // invasão
   const decs = p => Object.entries(TIRA).map(([i, q]) => { const y = it.items.find(z => z.icon === i); return y ? `<a class="dec" href="#items/${e(y.slug)}">${ic(y.icon, y.rarity, 'mini')}<span><b>${e(y.name)}</b> <small class="t${+y.rarity}">${j(RAR[y.rarity])}</small></span><b class="n">${num(Math.ceil(p / q))}×</b><span class="n fraco">${tempo(Math.ceil(p / q) * DEC_S)}</span></a>` : ''; }).join('');
-  if (R.raid) P.push(parte('raid', t('k_raid'), `${grande((R.raid.vagas ? '' : '+') + num(R.raid.def), t('kDef').toLowerCase())}${R.raid.vagas && obra('bunker') ? bonus('bunker', '+' + obra('bunker').defensePoints) : ''}<div class="gu-elos">${bt('#calc/raid', t('k_raid'))}</div>`, `<p class="it-dica">${t(R.raid.vagas ? 'iBreak' : 'iCancel')}</p>${decs(R.raid.def)}`));
+  if (R.raid) P.push(parte('raid', t('k_raid'), `${grande((R.raid.vagas ? '' : '+') + num(R.raid.def), t('kDef').toLowerCase())}${R.raid.vagas && obra('bunker') ? bonus('bunker', '+' + e(obra('bunker').defensePoints)) : ''}<div class="gu-elos">${bt('#calc/raid', t('k_raid'))}</div>`, `<p class="it-dica">${t(R.raid.vagas ? 'iBreak' : 'iCancel')}</p>${decs(R.raid.def)}`));
   if (R.quebra) P.push(parte('raid', t('k_raid'), `${grande('−' + TIRA[x.icon], t('kDef').toLowerCase())}<p class="fraco">${t('iNoFuse')}</p><div class="gu-elos">${bt('#calc/raid', t('k_raid'))}</div>`, tab([[t('iBuild')], [t('kDef')], [t('iQty')], [t('time2'), 'dir']], R.quebra.sort((a, b) => a.d - b.d).map(y => [chip(y.x), `<span class="n">${num(y.d)}</span>`, `<b class="n it-q">${num(y.n)}×</b>`, `<span class="n">${tempo(y.s)}</span>`]))));
 
   // liberar: o que vem antes, a compra e o que abre depois
   if (R.no) {
     const { no, cam } = R.no, dele = n => it.items.find(i => i.icon === n.item && i.shipment), ps = cam.steps.map(dele).filter(Boolean), dp = R.no.abre.map(n => [n, dele(n)]).filter(y => y[1]), diz = y => e(y.replace(/^tier /, t('level').toLowerCase() + '\u00a0')).replace('price ×3 · Citizens only', t('iCiv'));
     P.push(parte('libera', `<a href="#unlocks/${e(no.id)}">${t('unlocks')}</a>`, `${grande(cam.cost ? din(cam.cost) : t('kStart'), anos ? `${num(anos)} ${t('years')}` : '', 'sinal')}${x.category === 'weapons' && obra('arms-factory')?.weaponDiscount ? bonus('arms-factory', `−${Math.round(obra('arms-factory').weaponDiscount * 100)}%`) : ''}`,
-      `<div class="cadeia">${cam.steps.map(n => passo('#unlocks/' + e(n.id), n.item, n.rarity, dele(n) ? rot(dele(n), ps) : e(n.name), (n.cost ? din(n.cost) : t('kStart')) + (n.years ? ` · ${num(n.years)} ${t('years')}` : ''), n === no ? 'on' : '')).join('')}${x.buy ? `<div class="fim"><p>${t('buy')}</p><b class="n">${din(x.buy)}</b><small>${R.compra.length ? R.compra.map(p => p.map(diz).join(' · ')).join('<br>') : no.tier ? `${t('kTier')} ${no.tier}` : ''}</small></div>` : ''}</div>
+      `<div class="cadeia">${cam.steps.map(n => passo('#unlocks/' + e(n.id), n.item, n.rarity, dele(n) ? rot(dele(n), ps) : e(n.name), (n.cost ? din(n.cost) : t('kStart')) + (n.years ? ` · ${num(n.years)} ${t('years')}` : ''), n === no ? 'on' : '')).join('')}${x.buy ? `<div class="fim"><p>${t('buy')}</p><b class="n">${din(x.buy)}</b><small>${R.compra.length ? R.compra.map(p => p.map(diz).join(' · ')).join('<br>') : no.tier ? `${t('kTier')} ${e(no.tier)}` : ''}</small></div>` : ''}</div>
       ${dp.length ? `<div class="it-dp"><p>${t('iThen')}</p><div class="it-chips">${dp.map(([n, y], _, l) => chip(y, din(n.cost), [x, ...l.map(z => z[1])])).join('')}</div></div>` : ''}`));
   }
-  if (R.nivel) P.push(parte('distrito', `${t('level')} ${R.nivel}`, '', tab([[t('iDistr')], [t('fence'), 'dir']], rl.districts.filter(d => d.tier === R.nivel).map(d => [`<a href="#map/${d.name.toLowerCase().replace(/ /g, '-')}"><b>${e(d.name)}</b></a>`, `<b class="n it-q">+${Math.round(d.fence * 100)}%</b>`]))));
+  if (R.nivel) P.push(parte('distrito', `${t('level')} ${R.nivel}`, '', tab([[t('iDistr')], [t('fence'), 'dir']], rl.districts.filter(d => d.tier === R.nivel).map(d => [`<a href="#map/${e(d.name.toLowerCase().replace(/ /g, '-'))}"><b>${e(d.name)}</b></a>`, `<b class="n it-q">+${Math.round(d.fence * 100)}%</b>`]))));
 
   const mks = x.category === 'weapons' && irmaos.length > 1 ? irmaos : [];
-  P.push(parte('versoes', t('kVers'), '', tab([[''], [t('buy')], [t('unlocks')], [t('dmg')], [t('mag')], [t('rpm')], [t('sell'), 'dir']], mks.map(i => { const w = ar.weapons.find(y => y.slug === i.slug), n = i.shipment && sh.nodes.find(y => y.item === i.icon), c = n && unlockPath(sh.nodes, n.id); return Object.assign([`<a href="#items/${e(i.slug)}"><b>${e(mk(i.name) || i.name)}</b></a>`, ...[din(i.buy), c ? din(c.cost) + (c.years ? ` · ${num(c.years)} ${t('years')}` : '') : '–', w ? w.damage + (w.pellets > 1 ? ` × ${w.pellets}` : '') : '–', w ? w.magazine : '–', w ? num(Math.round(6e4 / w.cooldownMs)) : '–', din(i.sell)].map(v => `<span class="n">${v}</span>`)], { on: i === x }); }))));
+  P.push(parte('versoes', t('kVers'), '', tab([[''], [t('buy')], [t('unlocks')], [t('dmg')], [t('mag')], [t('rpm')], [t('sell'), 'dir']], mks.map(i => { const w = ar.weapons.find(y => y.slug === i.slug), n = i.shipment && sh.nodes.find(y => y.item === i.icon), c = n && unlockPath(sh.nodes, n.id); return Object.assign([`<a href="#items/${e(i.slug)}"><b>${e(mk(i.name) || i.name)}</b></a>`, ...[din(i.buy), c ? din(c.cost) + (c.years ? ` · ${num(c.years)} ${t('years')}` : '') : '–', w ? e(w.damage) + (w.pellets > 1 ? ` × ${e(w.pellets)}` : '') : '–', w ? e(w.magazine) : '–', w ? num(Math.round(6e4 / w.cooldownMs)) : '–', din(i.sell)].map(v => `<span class="n">${v}</span>`)], { on: i === x }); }))));
 
   if (nomapa.length || atr) P.push(parte('venda', t('iSell'), cerca, venda));
 
@@ -257,10 +257,11 @@ export async function telaItem(K, slug) {
   // barra = comparado com o melhor da mesma categoria; em tempo, menor é melhor
   function atributos(x, todos, mais) {
     if (!x.stats.length && !mais.length) return '';
+    const sts = x.stats.filter(([k, v], i) => !x.stats.slice(0, i).some(([q, w]) => w === v && atrib(q, x) === atrib(k, x)));
     const n1 = s => (/^[×\d.,]+( s| rounds(\/min)?)?$/.test(s) ? parseFloat(s.replace(/[×,]/g, '')) : null), barra = ['weapons', 'vehicles'].includes(x.category), irm = todos.filter(i => i.category === x.category && (i === x || !FUTURO.test(i.name))), arma = i => ar.weapons.find(w => w.slug === i.slug);
     // escopeta: o dano é por chumbo e a recarga é por cartucho
     const conta = (i, k) => { const n = n1(String(i.stats.find(s => s[0] === k)?.[1] ?? '')), w = arma(i); return n && w ? n * (k === 'Damage' ? w.pellets : k === 'Reload' && w.perShell ? w.magazine : 1) : n; };
-    return `<div class="atr" style="--k:${x.stats.length % 4 ? Math.min(x.stats.length, 5) : 4}">${x.stats.map(([k, v]) => { const a = conta(x, k), ts = irm.map(i => conta(i, k)).filter(n => n > 0), w = arma(x), p = barra && a > 0 && Math.max(...ts) > Math.min(...ts) ? (/ s$/.test(v) ? Math.min(...ts) / a : a / Math.max(...ts)) * 100 : null; return `<div><p>${e(atrib(k, x))}</p><b class="n">${valor(String(v).replace(/ rounds(\/min)?$/, ''))}${k === 'Damage' && w?.pellets > 1 ? ` × ${w.pellets}` : ''}${k === 'Reload' && w?.perShell ? ` <small>${t('perShell')}</small>` : ''}</b>${p == null ? '' : `<div class="barra"><span style="width:${p}%"></span></div>`}</div>`; }).join('')}${mais.join('')}</div>`;
+    return `<div class="atr" style="--k:${sts.length % 4 ? Math.min(sts.length, 5) : 4}">${sts.map(([k, v]) => { const a = conta(x, k), ts = irm.map(i => conta(i, k)).filter(n => n > 0), w = arma(x), p = barra && a > 0 && Math.max(...ts) > Math.min(...ts) ? (/ s$/.test(v) ? Math.min(...ts) / a : a / Math.max(...ts)) * 100 : null; return `<div><p>${e(atrib(k, x))}</p><b class="n">${valor(String(v).replace(/ rounds(\/min)?$/, ''))}${k === 'Damage' && w?.pellets > 1 ? ` × ${e(w.pellets)}` : ''}${k === 'Reload' && w?.perShell ? ` <small>${t('perShell')}</small>` : ''}</b>${p == null ? '' : `<div class="barra"><span style="width:${p}%"></span></div>`}</div>`; }).join('')}${mais.join('')}</div>`;
   }
   // dano por distância e tiros para matar com cada colete
   function tiros(w) {

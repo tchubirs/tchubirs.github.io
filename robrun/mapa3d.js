@@ -156,6 +156,7 @@ export function mapa3d(el, { lugares, ficha, txt, falhou }) {
   const QC = () => [...C.J.o.slice(0, 2), -C.J.o[2], C.J.un], poe = (i, n, t, norm, passo, pos, div) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, norm, passo, pos); if (div) gl.vertexAttribDivisor(i, 1); };
   const todas = (so, u) => { gl.uniform4f(u.Q, ...QC()); gl.bindVertexArray(vaoC); const f = C.P.find(p => p.longe)?.i ?? C.n; gl.drawArrays(gl.TRIANGLES, 0, f); };
   const monta = c => {
+    for (const k in GLSL) usa(k); // erro aqui cai no catch lá embaixo e a página usa o mapa plano
     C = c; const lado = min(gl.getParameter(gl.MAX_TEXTURE_SIZE), L < 700 ? 2048 : 4096);
     vaoC = gl.createVertexArray(); gl.bindVertexArray(vaoC); tampao(c.V); gl.enableVertexAttribArray(0); gl.vertexAttribIPointer(0, 4, gl.SHORT, 8, 0); tampao(c.N); poe(1, 3, gl.BYTE, true, 4, 0);
     quadro = gl.createVertexArray(); gl.bindVertexArray(quadro); tampao(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])); poe(0, 2, gl.FLOAT, false, 0, 0);
