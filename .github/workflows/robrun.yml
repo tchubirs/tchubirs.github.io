@@ -32,11 +32,13 @@ jobs:
           idade=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
           echo "idade: $idade min"
           if [ "$idade" -lt 25 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then exit 0; fi
+          base=$(git rev-parse HEAD)
           node coletor.mjs
-          novo=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
-          test "$novo" -lt 10 || { echo "::error::servidores não atualizaram"; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data versoes/indice.json
           git commit --amend --reset-author -m "robrun: dados"
-          git push --force origin HEAD:robrun-dados
+          # se o PC mandou dado no meio, o dele vale
+          git push --force-with-lease=robrun-dados:$base origin HEAD:robrun-dados
+          novo=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
+          test "$novo" -lt 10 || { echo "::error::servidores não atualizaram"; exit 1; }
