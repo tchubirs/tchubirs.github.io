@@ -61,6 +61,20 @@ export function unlockPath(nodes, id) {
   return { steps: ordem, cost: ordem.reduce((a, n) => a + n.cost, 0), years: Math.max(0, ...ordem.map(n => n.years)) };
 }
 
+// soma de uma lista escolhida: cada item puxa o que vem antes, sem repetir; o que a pessoa já tem não conta
+export function soma(nodes, quero, tenho = new Set()) {
+  const l = nodes.filter(n => quero.has(n.id) && !tenho.has(n.id)), nivel = [0, 0, 0, 0];
+  l.forEach(n => { nivel[n.tier || 0] += n.cost; });
+  return { n: l.length, cost: l.reduce((a, x) => a + x.cost, 0), years: Math.max(0, ...l.map(x => x.years)), nivel };
+}
+// liga ou desliga um grupo: ligar traz o que vem antes, desligar tira o que depende dele
+export function marca(nodes, set, ids, liga) {
+  if (liga) ids.forEach(i => unlockPath(nodes, i).steps.forEach(n => set.add(n.id)));
+  else for (let f = [...ids]; f.length;) { const i = f.pop(); set.delete(i); nodes.forEach(n => { if (set.has(n.id) && n.requires.includes(i)) f.push(n.id); }); }
+  return set;
+}
+export function ramo(nodes, id) { const r = new Set([id]); for (let m = -1; m !== r.size;) { m = r.size; nodes.forEach(n => { if (n.requires.some(x => r.has(x))) r.add(n.id); }); } return [...r]; }
+
 // menor caminho passando por todos (até 8 paradas)
 export function ordem(l) {
   const d = (a, b) => Math.hypot(a.lng - b.lng, a.lat - b.lat); let melhor = [...l], m = Infinity;

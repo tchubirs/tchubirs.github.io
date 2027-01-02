@@ -1,4 +1,4 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, ordem, ics, jail, launder, grow, sens, GRAU, RAID, FENCE } from './calc.js';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, sens, GRAU, RAID, FENCE } from './calc.js';
 import { GL } from './icones.js';
 import { TXT } from './texto.js';
 
@@ -289,11 +289,29 @@ function roubo(x, h) {
 }
 async function unlocks(id) {
   const [s, its] = await espera(Promise.all([dados('shipments'), dados('items').catch(() => ({ items: [] }))])), nota = n => its.items.find(i => i.icon === n.item)?.note, f = { c: '' }, alvo = s.nodes.find(n => n.id === id), p = alvo && unlockPath(s.nodes, id), cam = new Set(p?.steps.map(x => x.id)), niv = n => { const fim = x => /_(\d)$/.exec(x.id)?.[1], irmaos = s.nodes.filter(x => x.name === n.name).map(fim), m = irmaos.length > 1 && new Set(irmaos).size === irmaos.length && [0, fim(n)]; return m && m[1] ? ` <span class="fraco">${ROM[m[1]] || m[1]}</span>` : irmaos.length > 1 && nota(n) ? ` <small>${j(nota(n))}</small>` : ''; };
-  tela.innerHTML = `${alvo ? trilha(['#unlocks', t('unlocks')], ['', e(alvo.name)]) + `<h1>${e(alvo.name)}</h1>` : capa(4, `<h1>${t('unlocks')}</h1><span class="sub">${t('unlockPrice')}</span>`)}${p ? `<section class="chapa" style="margin:18px 0 28px"><div class="linha" style="gap:48px"><div><p class="fraco" style="margin:0 0 4px">${t('total')}</p><span class="grande sinal">${din(p.cost)}</span></div><div><p class="fraco" style="margin:0 0 4px">${t('years')}</p><span class="grande">${num(p.years)}</span></div><div><p class="fraco" style="margin:0 0 4px">${t('steps')}</p><span class="grande">${p.steps.length}</span></div></div><ol class="passos">${p.steps.map(n => `<li><span class="comfoto">${ic(n.item, n.rarity, 'mini')}${e(n.name)}${niv(n)}</span><span class="n">${n.years ? `<span class="fraco">${n.years} ${t('years')} · </span>` : ''}${din(n.cost)}</span></li>`).join('')}</ol></section>` : ''}
+  tela.innerHTML = `${alvo ? trilha(['#unlocks', t('unlocks')], ['', e(alvo.name)]) + `<h1>${e(alvo.name)}</h1>` : capa(4, `<h1>${t('unlocks')}</h1>`)}${p ? `<section class="chapa" style="margin:18px 0 28px"><div class="linha" style="gap:48px"><div><p class="fraco" style="margin:0 0 4px">${t('total')}</p><span class="grande sinal">${din(p.cost)}</span></div><div><p class="fraco" style="margin:0 0 4px">${t('years')}</p><span class="grande">${num(p.years)}</span></div><div><p class="fraco" style="margin:0 0 4px">${t('steps')}</p><span class="grande">${p.steps.length}</span></div></div><ol class="passos">${p.steps.map(n => `<li><span class="comfoto">${ic(n.item, n.rarity, 'mini')}${e(n.name)}${niv(n)}</span><span class="n">${n.years ? `<span class="fraco">${n.years} ${t('years')} · </span>` : ''}${din(n.cost)}</span></li>`).join('')}</ol></section>` : '<div class="pacotes"></div><div class="bolsa" id="conta"></div>'}
   <div class="filtros"><span class="grupo">${botoes('c', [['', t('all')], ...s.categories.map(c => [e(c.id), e(cat(c.id.replace('custom_node_', 's_'), c.label))])], '')}</span></div>
-  ${s.categories.map(c => `<section class="ramo" data-c="${e(c.id)}"><h2 style="margin:26px 0 12px">${e(cat(c.id.replace('custom_node_', 's_'), c.label))}</h2><div class="nos">${s.nodes.filter(n => n.category === c.id).sort((a, b) => a.tier - b.tier || a.cost - b.cost).map(n => `<button class="cartao ${n.id === id ? 'on' : cam.has(n.id) ? 'cam' : ''}" data-no="${e(n.id)}">${ic(n.item, n.rarity, 'topo')}<span class="tx"><b>${e(n.name)}</b>${niv(n)}</span><b class="preco n">${curto(n.cost)}</b></button>`).join('')}</div></section>`).join('')}`;
+  ${s.categories.map(c => `<section class="ramo" data-c="${e(c.id)}"><h2 style="margin:26px 0 12px">${e(cat(c.id.replace('custom_node_', 's_'), c.label))}</h2><div class="nos">${s.nodes.filter(n => n.category === c.id).sort((a, b) => a.tier - b.tier || a.cost - b.cost).map(n => `<button class="cartao ${n.id === id ? 'on' : cam.has(n.id) ? 'cam' : ''}" ${id ? 'data-no' : 'aria-pressed="false" data-quer'}="${e(n.id)}">${ic(n.item, n.rarity, 'topo')}<span class="tx"><b>${e(n.name)}</b>${niv(n)}</span><b class="preco n">${curto(n.cost)}</b></button>`).join('')}</div></section>`).join('')}`;
   filtros($('.filtros'), f, () => tela.querySelectorAll('.ramo').forEach(x => { x.hidden = !!f.c && x.dataset.c !== f.c; }));
-  if (id) scrollTo(0, 0);
+  if (p) return scrollTo(0, 0);
+  // pacotes prontos + escolha livre; fica guardado no navegador
+  const N = s.nodes, existe = new Set(N.map(n => n.id)), abre = k => new Set(lista(k).filter(x => existe.has(x))), quero = abre('quero'), tenho = abre('jatenho'); let modo = quero;
+  const nivel = k => N.filter(n => (n.tier || 0) === k).map(n => n.id), PAC = [[t('kStart'), nivel(0)], ...[1, 2, 3].map(k => [t('kTier') + ' ' + k, nivel(k)]), ...[['narco_farm_1', 'kWeed'], ['meth_lab_1', 'kLab']].filter(x => existe.has(x[0])).map(x => [t(x[1]), ramo(N, x[0])]), ...s.categories.filter(c => !/farm/.test(c.id)).map(c => [e(cat(c.id.replace('custom_node_', 's_'), c.label)), N.filter(n => n.category === c.id).map(n => n.id)]), [t('kAll'), N.map(n => n.id)]];
+  const pinta = () => {
+    guarda.poe('quero', JSON.stringify([...quero])); guarda.poe('jatenho', JSON.stringify([...tenho])); const r = soma(N, quero, tenho), foco = document.activeElement?.dataset, volta = foco?.pac != null ? `[data-pac="${foco.pac}"]` : foco?.modo != null ? `[data-modo="${foco.modo}"]` : '';
+    $('.pacotes').innerHTML = PAC.map(([n, l], i) => `<button data-pac="${i}" aria-pressed="${l.every(x => modo.has(x))}"><span>${n}</span><b class="n">${curto(soma(N, new Set(l)).cost)}</b></button>`).join('');
+    $('#conta').innerHTML = `<div><p>${t('total')}</p><b class="n sinal">${din(r.cost)}</b></div><div><p>${t('years')}</p><b class="n">${num(r.years)}</b></div><div><p>${t('steps')}</p><b class="n">${r.n}</b></div><div class="partes">${r.nivel.map((v, k) => v ? `<span>${k ? t('kTier') + ' ' + k : t('kStart')} <b class="n">${curto(v)}</b></span>` : '').join('')}</div><span class="grupo"><button class="bt ${modo === quero ? 'on' : ''}" data-modo="q">${t('kWant')}</button><button class="bt ${modo === tenho ? 'on' : ''}" data-modo="t">${t('kHave')}</button></span><button class="bt" data-zera ${quero.size + tenho.size ? '' : 'disabled'}>${t('clear')}</button>`;
+    tela.querySelectorAll('[data-quer]').forEach(b => { const i = b.dataset.quer; b.setAttribute('aria-pressed', modo.has(i)); b.classList.toggle('on', quero.has(i) && !tenho.has(i)); b.classList.toggle('ja', tenho.has(i)); });
+    if (volta) $(volta)?.focus();
+  };
+  tela.querySelectorAll('.pacotes,#conta,.ramo').forEach(x => x.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-pac],[data-quer],[data-modo],[data-zera]'); if (!b) return; const d = b.dataset;
+    if (d.modo) modo = d.modo === 't' ? tenho : quero;
+    else if ('zera' in d) { quero.clear(); tenho.clear(); modo = quero; }
+    else { const l = d.pac ? PAC[d.pac][1] : [d.quer]; marca(N, modo, l, !l.every(y => modo.has(y))); }
+    pinta();
+  }));
+  pinta();
 }
 async function bag() {
   const todos = (await espera(dados('items'))).items, it = todos.filter(x => x.category === 'valuables' && perCell(x) && x.type !== 'Cash' && x.type !== 'Casino Chip').sort((a, b) => perCell(b) - perCell(a));
@@ -345,7 +363,7 @@ const NIV5 = [1, 2, 3, 4, 5].map(n => [n, String(n)]);
 const CALCS = {
   prison: () => ({
     s: { cash: 0, pesq: 0, carga: 0, bens: 0 },
-    ent: s => campo('cash', t('kCash'), s.cash) + campo('pesq', t('unlocks'), s.pesq) + campo('carga', t('kCargo'), s.carga) + campo('bens', t('kGoods') + ' <small>40%</small>', s.bens),
+    ent: s => campo('cash', t('kCash'), s.cash) + campo('pesq', t('kShip'), s.pesq) + campo('carga', t('kCargo'), s.carga) + campo('bens', t('kGoods') + ' <small>40%</small>', s.bens),
     sai: s => { const r = jail(s.cash + s.pesq + s.carga, s.bens); return res(t('years'), num(r.years) + ' <small>/ 40</small>', 'topo') + '<div class="barra"><span style="width:' + r.years / 40 * 100 + '%"></span></div>' + res(t('kCounts'), din(r.total)) + (r.years < 40 ? res(t('kNext'), din(r.next)) : ''); } }),
   laundry: por => ({
     s: { v: 1000000, casa: 1, c1: 0, c2: 0, c3: 0 }, teto: s => s.casa === 1 ? 1 : 3, soma: ['c1', 'c2', 'c3'], max: { v: s => s.casa === 1 ? 5e6 : 5e7 },
