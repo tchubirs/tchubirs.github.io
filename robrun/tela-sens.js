@@ -1,6 +1,6 @@
 // Tela da sensibilidade. As contas ficam em calc.js; K traz as peças de app.js.
-import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=f14ac8ea';
-import { le, escreve, pessoas } from './mira.js?v=f14ac8ea';
+import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=1a3311e7';
+import { le, escreve, pessoas } from './mira.js?v=1a3311e7';
 
 const ASPECTOS = { '16:9': 16 / 9, '16:10': 1.6, '21:9': 64 / 27, '32:9': 32 / 9, '4:3': 4 / 3 };
 const MODOS = ['igual', 'lento', 'volta', 'tela'], PONTOS = [0, 50, 100];
@@ -52,12 +52,14 @@ export async function telaSens(K) {
     <h2>${t('sAim')}</h2><div class="modos">${MODOS.map(m => `<button data-o="modo" data-v2="${m}" aria-pressed="${s.modo === m}"><b>${t('sM_' + m)}</b><small>${t('sD_' + m + (m === 'volta' && s.jogo === 'rr' ? 'RR' : ''))}</small></button>`).join('')}</div>${mirando()}
     <h2>${t('sMon')}</h2><div class="trio">${bloco(t('sAspect'), ops('asp', [...Object.keys(ASPECTOS).map(a => [a, a]), ['livre', t('sFree')]]) + (s.asp === 'livre' ? `<span class="livre"><input data-n="aw" inputmode="decimal" value="${virg(s.aw)}" aria-label="${t('sAspect')} 1">:<input data-n="ah" inputmode="decimal" value="${virg(s.ah)}" aria-label="${t('sAspect')} 2"></span>` : ''))}${campo('fovRR', t('sFov') + ' °', { vazio: '?', dica: t('sFovH') })}</div>`;
   };
+  // mousepad em escala: a largura da caixa vale PAD cm
+  const PAD = 45, mesa = cm => { const l = [['General', cm[0]], ['ADS', cm[1]]].filter(x => x[1] > 0); return l.length ? `<figure class="pad"><div>${l.map(([n, v]) => `<p><span>${n}</span><b class="n">${dec(v, 1)} cm</b>${v > PAD ? `<em class="n">${dec(v / PAD, 1)}×</em>` : ''}</p><i style="width:${Math.min(100, v / PAD * 100).toFixed(2)}%"></i>`).join('')}</div><figcaption class="n">${t('sPad')} ${PAD} cm</figcaption></figure>` : ''; };
   const sai = () => {
     const r = conta(s), q = [r.general, r.ads].map(x => (x == null ? null : { ...encaixa(x), exato: x })), cheio = q.filter(Boolean), cm = q.map(x => x && volta(x.v * GRAU, r.dpi));
     const par = (n, f, cl = '') => `<tr class="${cl}"><th>${n}</th>${q.map((x, i) => `<td class="n">${x ? f(x, i) : '–'}</td>`).join('')}</tr>`, erroDe = x => (Math.abs(x.erro) < .05 ? '0%' : (x.erro > 0 ? '+' : '−') + dec(Math.abs(x.erro), 1) + '%');
     const alta = cheio.some(x => x.fora && x.exato > 1), baixa = cheio.some(x => x.baixo), ruim = alta || baixa, d = ruim && outraDpi(cheio.map(x => x.exato), r.dpi), borda = i => (r.fovH == null ? null : i === 0 ? r.fovH / 2 : s.modo === 'tela' && r.zoom ? Math.atan(Math.tan(r.fovH * Math.PI / 360) / r.zoom) * 180 / Math.PI : null);
-    $('#sai').innerHTML = `<div class="duas">${q.map((x, i) => `<div><p>${i ? 'ADS' : 'General'}</p><b class="n">${x ? dec(x.v, 2) : '–'}</b><p>${x ? `<b class="n">${dec(cm[i], 1)}</b> ${t('sCm')}` : ''}</p></div>`).join('')}</div>
-    ${ruim ? `<div class="aviso"><span class="sinal">${[alta && t('sTop'), baixa && t('sMin')].filter(Boolean).join(' ')}</span>${d ? `<button class="bt" data-dpi="${d}">${t('sUse').replace('{d}', num(d))}</button>` : ''}</div>` : ''}${s.modo === 'tela' && r.general && r.ads == null && (s.medida === 'fov' || (s.zoom && s.ponto)) ? `<p class="sinal">${t('sFill')}</p>` : ''}
+    $('#sai').innerHTML = `<div class="duas">${q.map((x, i) => `<div><p>${i ? 'ADS' : 'General'}</p><b class="n">${x ? dec(x.v, 2) : '–'}</b><p>${x ? `<b class="n">${dec(cm[i], 1)}</b> ${t('sCm')}` : ''}</p></div>`).join('')}</div>${mesa(cm)}
+    ${ruim ?`<div class="aviso"><span class="sinal">${[alta && t('sTop'), baixa && t('sMin')].filter(Boolean).join(' ')}</span>${d ? `<button class="bt" data-dpi="${d}">${t('sUse').replace('{d}', num(d))}</button>` : ''}</div>` : ''}${s.modo === 'tela' && r.general && r.ads == null && (s.medida === 'fov' || (s.zoom && s.ponto)) ? `<p class="sinal">${t('sFill')}</p>` : ''}
     <table class="contas"><thead><tr><th></th><th>General</th><th>ADS</th></tr></thead><tbody>${par(t('sHalf'), (x, i) => dec(cm[i] / 2, 1) + ' cm')}${r.fovH ? par(t('sToEdge'), (x, i) => (borda(i) ? dec(cm[i] * borda(i) / 360, 1) + ' cm' : '–')) : ''}${par('eDPI', x => num(Math.round(x.v * r.dpi * 10) / 10))}${par(t('sErr'), erroDe)}</tbody></table>
     <table class="contas"><thead><tr><th>${t('sMult')}</th><th>General</th><th>ADS</th></tr></thead><tbody>${par('Horizontal', x => dec(x.fora ? 1 : x.mult, 2))}${par('Vertical', x => dec((x.fora ? 1 : x.mult) * (s.vert || 100) / 100, 2))}</tbody></table>${r.fovH ? `<p class="fraco">${t('sHfov')} <b class="n">${dec(r.fovH, 1)}°</b></p>` : ''}`;
     guarda.poe('sens', JSON.stringify(s));

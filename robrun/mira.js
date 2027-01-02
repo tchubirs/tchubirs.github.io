@@ -11,8 +11,9 @@ export const CAMPOS = {
 };
 // chave: [byte, bit]
 export const CHAVES = { temPonto: [0, 2], temCont: [0, 4], muda: [0, 8], dinamica: [0, 16], anda: [11, 1], atira: [11, 2], corre: [11, 4], dispersao: [11, 8] };
-// tons aproximados: o do jogo não foi medido
-export const CORES = ['#ffffff', '#9dff2e', '#ffe52e', '#ff6157', '#ff9b21', '#25efff', '#ff45ee', '#4a7dff', '#22c04a', '#ee1c1c'];
+// tons medidos na tela de mira do jogo (vídeo do dono, 02/01/2027); a marca de acerto usa outro azul
+export const CORES = ['#ede8e3', '#c3f930', '#fec93b', '#fe4748', '#fe9535', '#74fdd9', '#e374fd', '#00a5eb', '#68f735', '#e73031'];
+export const AZUL_ACERTO = '#2a55e4';
 const cor = i => CORES[i] || CORES[0];
 
 const soma = b => b.slice(0, 20).reduce((h, x) => (h * 31 + x) & 255, 1);
@@ -66,7 +67,7 @@ export function desenho(b, { abre = 0, alvo = '', some = false, acerto = '', for
     if (forma === 3) { const w = Math.min(L, 2 * (g + h)); [0, 90, 180, 270].forEach(a => linha(-w / 2, g, w, a)); }
     else ({ 1: [0, 180], 4: [90, 210, 330], 5: [0, 90, 180] }[forma] || [0, 90, 180, 270]).forEach(a => linha(g, -h / 2, L, a));
   }
-  const marca = acerto ? `<g stroke="${cor(v(acerto))}" stroke-width="1.6" opacity="${f(v('acertoO') * forca)}">${[45, 135, 225, 315].map(a => `<path d="M9 0h8" transform="rotate(${a})"/>`).join('')}</g>` : '';
+  const marca = acerto ? `<g stroke="${v(acerto) === 7 ? AZUL_ACERTO : cor(v(acerto))}" stroke-width="1.6" opacity="${f(v('acertoO') * forca)}">${[45, 135, 225, 315].map(a => `<path d="M9 0h8" transform="rotate(${a})"/>`).join('')}</g>` : '';
   return `${some ? '' : `<g transform="rotate(${v('rot') % 360})">${borda ? `<g fill="#000" opacity="${f(v('contO'))}">${borda}</g>` : ''}<g fill="${c}" opacity="${f(v('op'))}">${cheio}</g></g>`}${v('temPonto') ? `${t ? `<circle r="${f(D + t / 2)}" fill="none" stroke="#000" stroke-width="${f(t)}" opacity="${f(v('contO'))}"/>` : ''}<circle r="${f(D)}" fill="${cp}" opacity="${f(v('pontoO'))}"/>` : ''}${marca}`;
 }
 // até onde a mira vai, do centro para fora

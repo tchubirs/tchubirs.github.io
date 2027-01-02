@@ -1,13 +1,17 @@
 // Tela da mira: editor, prévia, código e galerias. K traz as peças de app.js.
-import { PADRAO, CAMPOS, CORES, le, escreve, pega, poe, monta, desenho, figura, pessoas } from './mira.js?v=f14ac8ea';
-import { PRESETS } from './presets.js?v=f14ac8ea';
-import { JOGO_ } from './texto.js?v=f14ac8ea';
+import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, pessoas } from './mira.js?v=1a3311e7';
+import { PRESETS } from './presets.js?v=1a3311e7';
+import { JOGO_ } from './texto.js?v=1a3311e7';
 
 const FOTOS = [1, 6, 8, 0, 5, 3, 2];
 const FUNDOS = { claro: '#dfe3df', escuro: '#15181a' };
 const ESTADOS = [['parado', 'mStill'], ['anda', 'mMove'], ['atira', 'mShoot'], ['corre', 'mSprint'], ['inimigo', 'mFoe'], ['aliado', 'mAlly']];
 const MAX = 60;
-const vistas = { estado: 'parado', fundo: '1', zoom: 4 };
+const vistas = { estado: 'parado', fundo: '1', zoom: 4, filtro: '' };
+// forma para o filtro da galeria: 'p' = só ponto; '' = não desenha nada
+const tipo = c => { const b = le(c).b, f = pega(b, 'forma'); return f && !pega(b, 'comp') ? (pega(b, 'temPonto') ? 'p' : '') : String(f); };
+// sem a área de transferência nova (navegador antigo ou bloqueado), copia pelo jeito antigo
+const copiar = async s => { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } };
 // só miras com código válido voltam do navegador
 export const minhas = cru => { let l = []; try { l = JSON.parse(cru); } catch {} return (Array.isArray(l) ? l : []).filter(x => x && typeof x.n === 'string' && le(x.c).b).slice(0, MAX).map(x => ({ n: x.n.slice(0, 24), c: escreve(le(x.c).b) })); };
 
@@ -21,14 +25,16 @@ export async function telaMira(K) {
   const rot = k => en ? JOGO_[k] : `${t('m_' + k)} <small>${JOGO_[k]}</small>`, casas = k => ({ 1: 0, 10: 1, 100: 2 })[CAMPOS[k][1]], txt = k => dec(pega(b, k), casas(k));
   const barra = k => { const [, d, mn, mx] = CAMPOS[k]; return `<div class="mi-l"><span>${rot(k)}</span><input type="range" data-m="${k}" min="${mn}" max="${mx}" step="${1 / d}" aria-label="${JOGO_[k]}"><input class="n" data-mn="${k}" inputmode="decimal" autocomplete="off" aria-label="${JOGO_[k]}"></div>`; };
   const liga = k => `<button class="mi-l mi-t" data-mt="${k}"><span>${rot(k)}</span><i></i></button>`;
-  const cores = (k, r) => `<div class="mi-l"><span>${t(r)}</span><div class="cores">${CORES.map((c, i) => `<button data-mc="${k}" data-i="${i}" style="--c:${c}" title="${t('mc' + i)}" aria-label="${t(r)}: ${t('mc' + i)}"></button>`).join('')}</div></div>`;
+  const cores = (k, r) => `<div class="mi-l"><span>${t(r)}</span><div class="cores">${CORES.map((c, i) => `<button data-mc="${k}" data-i="${i}" style="--c:${i === 7 && /acerto/i.test(k) ? AZUL_ACERTO : c}" title="${t('mc' + i)}" aria-label="${t(r)}: ${t('mc' + i)}"></button>`).join('')}</div></div>`;
   const mostra = i => monta({ forma: i, comp: 7, gros: 2, vao: 5, temPonto: 0, temCont: 0, op: 1 });
-  const cartao = (c, n, pe = '', cl = '') => `<div class="mi-c ${cl}"><button data-usa="${c}">${figura(le(c).b)}<span>${e(n)}</span></button>${pe}</div>`;
+  const cartao = (c, n, pe = '', cl = '') => `<div class="mi-c ${cl}" data-tipo="${tipo(c)}"><button data-usa="${c}">${figura(le(c).b)}<span>${e(n)}</span></button>${pe}</div>`;
+  const filtros = [['p', t('fDot'), monta({ forma: 2, comp: 0, temPonto: 1, ponto: 7, temCont: 0 })], ...[0, 1, 2, 3, 4, 5].map(i => [String(i), t('f' + i), mostra(i)])];
+  const visto = gente.map(x => x.checked).filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).sort().pop();
 
   tela.innerHTML = `<div class="linha entre"><h1>${t('crosshair')}</h1><a class="bt" href="#calc/sens">${t('k_sens')}</a></div>
   <div class="mira"><div class="mi-v">
-    <div class="palcos"><div class="palco" id="grande"><small></small><div></div></div><div class="palco" id="real"><small>${t('mReal')}</small><div></div></div></div>
-    <div class="mi-op"><span class="grupo" id="estados">${ESTADOS.map(([v, r]) => `<button class="bt" data-estado="${v}">${t(r)}</button>`).join('')}</span><span class="grupo" id="zooms">${[2, 4, 8].map(z => `<button class="bt n" data-zoom="${z}">${z}×</button>`).join('')}</span>
+    <div class="palcos"><div class="palco" id="grande"><small></small><span class="grupo" id="zooms">${[2, 4, 8].map(z => `<button class="bt n" data-zoom="${z}">${z}×</button>`).join('')}</span><div></div></div><div class="palco" id="real"><small>${t('mReal')}</small><div></div></div></div>
+    <div class="mi-op"><span class="grupo" id="estados">${ESTADOS.map(([v, r]) => `<button class="bt" data-estado="${v}">${t(r)}</button>`).join('')}</span>
       <span class="fundos">${Object.entries(FUNDOS).map(([k, c]) => `<button data-fundo="${k}" style="background:${c}" aria-label="${t('mBack')}: ${t(k === 'claro' ? 'mLight' : 'mDark')}"></button>`).join('')}${FOTOS.map((n, i) => `<button data-fundo="${n}" style="background-image:url(img/steam/mini/${n}.jpg)" aria-label="${t('mBack')}: ${t('mPhoto')} ${i + 1}"></button>`).join('')}</span></div>
     <p class="fraco peqn" id="avisoM"></p>
     <section class="chapa mi-cod"><p>${t('mCode')}</p><output class="n" id="codigo"></output><div class="linha"><button class="bt on" data-faz="copia">${t('mCopy')}</button><button class="bt" data-faz="link">${t('share')}</button><button class="bt" data-faz="volta">${t('mUndo')}</button></div>
@@ -40,13 +46,14 @@ export async function telaMira(K) {
     ${cores('cor', 'mColor')}${['comp', 'gros', 'vao'].map(barra).join('')}
     <div class="mi-g">${liga('temPonto')}${barra('ponto')}${cores('corPonto', 'mDotColor')}</div><div class="mi-g">${liga('temCont')}${barra('contG')}</div>
     <details><summary>${t('mMore1')}</summary>${['rot', 'op', 'pontoO', 'contO'].map(barra).join('')}</details>
-    <details><summary>${t('mMore3')}</summary><p class="fraco peqn">${t('mNotYet')}</p><div class="mi-l"><span>${rot('dinamica')}</span><span class="grupo"><button class="bt" data-modo="0">Static</button><button class="bt" data-modo="1">Dynamic</button></span></div>${['anda', 'atira', 'corre', 'dispersao'].map(liga).join('')}</details>
-    <details><summary>${t('mMore2')}</summary><p class="fraco peqn">${t('mNotYet')} ${t('mTones')}</p>${liga('muda')}${cores('inimigo', 'mFoe')}${cores('aliado', 'mAlly')}${barra('acertoO')}${cores('corAcerto', 'mHit')}${cores('inimigoAcerto', 'mHitFoe')}${cores('aliadoAcerto', 'mHitAlly')}</details>
+    <details><summary>${t('mMore3')}</summary><div class="mi-l"><span>${rot('dinamica')}</span><span class="grupo"><button class="bt" data-modo="0">Static</button><button class="bt" data-modo="1">Dynamic</button></span></div>${['anda', 'atira', 'corre', 'dispersao'].map(liga).join('')}</details>
+    <details><summary>${t('mMore2')}</summary><p class="fraco peqn">${t('mNotYet')}</p>${liga('muda')}${cores('inimigo', 'mFoe')}${cores('aliado', 'mAlly')}${barra('acertoO')}${cores('corAcerto', 'mHit')}${cores('inimigoAcerto', 'mHitFoe')}${cores('aliadoAcerto', 'mHitAlly')}</details>
   </section></div>
   <section class="quadro"><h2>${t('mInGame')}</h2><ol class="jogo3"><li><b>${t('mS1')}</b>Esc › Settings › Crosshair › Crosshair Presets</li><li><b>${t('mS2')}</b>${t('mS2b')}</li><li><b>${t('mS3')}</b>${t('mS3b')}</li><li><b>${t('mS4')}</b>Restore Crosshair Defaults</li></ol></section>
   <div id="minhas"></div>
-  ${gente.length ? `<section class="quadro"><h2>${t('mStreamers')} <span class="fraco">${gente.length}</span></h2><div class="miras">${gente.map(x => cartao(escreve(le(x.code).b), x.name, `<p><a href="${url(x.source)}" target="_blank" rel="noopener">${t('mSource')}</a><span class="n">${/^\d{4}-\d\d-\d\d$/.test(x.checked) ? dia(x.checked + 'T12:00') : ''}</span></p>`)).join('')}</div></section>` : ''}
-  <section class="quadro"><h2>${t('mOurs')} <span class="fraco">${PRESETS.length}</span></h2><div class="miras">${PRESETS.map(([n, o]) => cartao(escreve(monta(o)), n)).join('')}</div></section>
+  <div id="filtro" role="group" aria-label="${t('mShape')}">${filtros.map(([k, n, m]) => `<button data-filtro="${k}" title="${n}" aria-label="${n}">${figura(m, 60, 60)}</button>`).join('')}</div>
+  ${gente.length ? `<section class="quadro" data-gal><h2>${t('mStreamers')} <span class="fraco">${gente.length}</span>${visto ? ` <small class="fraco n" id="visto">${dia(visto + 'T12:00')}</small>` : ''}</h2><div class="miras">${gente.map(x => cartao(escreve(le(x.code).b), x.name, `<p><a href="${url(x.source)}" target="_blank" rel="noopener">${t('mSource')}</a></p>`)).join('')}</div></section>` : ''}
+  <section class="quadro" data-gal><h2>${t('mOurs')} <span class="fraco">${PRESETS.length}</span></h2><div class="miras">${PRESETS.map(([n, o]) => cartao(escreve(monta(o)), n)).join('')}</div></section>
   <section class="quadro"><h2>${t('mOfficial')}</h2><div class="miras">${cartao(PADRAO, 'ROB RUN')}</div></section>`;
 
   const grande = $('#grande'), real = $('#real'), ed = $('#ed'), erro = $('#erroM'), parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,8 +110,13 @@ export async function telaMira(K) {
     for (const k of ['estado', 'fundo']) if (d[k]) { vistas[k] = d[k]; palco(); }
     if (d.zoom) { vistas.zoom = +d.zoom; palco(); }
     if (d.faz === 'volta' && antes.length) { b = le(antes.pop()).b; ultimo = ''; guarda.poe('mira', escreve(b)); guardaLink(); controles(); palco(); }
-    if (d.faz === 'copia' || d.faz === 'link') { const c = escreve(b); if (await navigator.clipboard.writeText(d.faz === 'copia' ? c : `${location.origin}${location.pathname}#crosshair/${c}`).then(() => true, () => false)) { x.textContent = t('copied'); clearTimeout(x.volta); x.volta = setTimeout(() => { x.textContent = t(d.faz === 'copia' ? 'mCopy' : 'share'); }, 1500); } else getSelection().selectAllChildren($('#codigo')); }
+    if (d.faz === 'copia' || d.faz === 'link') { const c = escreve(b); if (await copiar(d.faz === 'copia' ? c : `${location.origin}${location.pathname}#crosshair/${c}`)) { x.textContent = t('copied'); clearTimeout(x.volta); x.volta = setTimeout(() => { x.textContent = t(d.faz === 'copia' ? 'mCopy' : 'share'); }, 1500); } else getSelection().selectAllChildren($('#codigo')); }
   };
+  function filtra() {
+    tela.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x.dataset.filtro === vistas.filtro));
+    tela.querySelectorAll('[data-gal]').forEach(g => { let n = 0; g.querySelectorAll('.mi-c').forEach(c => { c.hidden = !!vistas.filtro && c.dataset.tipo !== vistas.filtro; n += !c.hidden; }); g.querySelector('h2 span').textContent = n; g.hidden = !n; });
+  }
+  $('#filtro').onclick = ev => { const x = ev.target.closest('button'); if (!x) return; vistas.filtro = vistas.filtro === x.dataset.filtro ? '' : x.dataset.filtro; filtra(); };
   tela.querySelectorAll('.quadro .miras,#minhas').forEach(g => {
     g.onclick = ev => {
       const x = ev.target.closest('button'); if (!x) return; const d = x.dataset;
@@ -114,6 +126,6 @@ export async function telaMira(K) {
     g.onchange = ev => { const i = ev.target.dataset.nome; if (i) { const y = lista[i], n = ev.target.value.trim().slice(0, 24); grava(l => { const i = mesma(l, y); if (i >= 0 && n) l[i].n = n; }); } };
   });
   new ResizeObserver(() => { if (grande.isConnected) quadro(); }).observe(grande);
-  galeria(); palco();
+  galeria(); filtra(); palco();
   if (link && !link.b) { $('#colar').value = noLink.slice(0, 80); diz(link); }
 }

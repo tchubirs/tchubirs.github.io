@@ -1,9 +1,10 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=f14ac8ea';
-import { GL } from './icones.js?v=f14ac8ea';
-import { TXT } from './texto.js?v=f14ac8ea';
-import { pessoas } from './mira.js?v=f14ac8ea';
-import { telaMira } from './tela-mira.js?v=f14ac8ea';
-import { telaSens } from './tela-sens.js?v=f14ac8ea';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=1a3311e7';
+import { GL } from './icones.js?v=1a3311e7';
+import { TXT } from './texto.js?v=1a3311e7';
+import { pessoas } from './mira.js?v=1a3311e7';
+import { telaMira } from './tela-mira.js?v=1a3311e7';
+import { telaSens } from './tela-sens.js?v=1a3311e7';
+import { mapa3d } from './mapa3d.js?v=1a3311e7';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
@@ -74,7 +75,7 @@ const CALC = ['prison', 'laundry', 'raid', 'grow', 'sell', 'sens'];
 const MENUS = [['servers', ['home', 'servers']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['world', ['map', 'heists', 'bag', 'unlocks', 'guns']], ['tools', [...CALC.map(k => 'calc/' + k), 'crosshair', 'status', 'card']]];
 
 function linhaServidor(s, agora) {
-  return `<tr data-v="${s.k}" class="${s.k === meu() ? 'meu' : ''}"><td><b>${e(s.n)}</b> <span class="fraco n">${s.id}</span></td><td class="n" style="white-space:nowrap">${falta(wipeAt(s) - agora)}</td><td>${lot(s.o)}</td></tr>`;
+  return `<tr data-v="${s.k}" class="${s.k === meu() ? 'meu' : ''}"><td><b>${e(s.n)}</b> <span class="fraco n">${cod(s)}</span></td><td class="n" style="white-space:nowrap">${falta(wipeAt(s) - agora)}</td><td>${lot(s.o)}</td></tr>`;
 }
 function escolher(sv) {
   tela.innerHTML = `<div class="abre"><section class="escolhe" style="--foto:url(img/steam/5.jpg)"><h1>${t('home')}</h1><input id="qual" type="search" placeholder="${t('pickHint')}" autocomplete="off"><table><tbody id="ops"></tbody></table></section><div class="portas">${[['heists', 0, 'heists'], ['type/weapons', 1, 'guns'], ['map', 9, 'map'], ['bag', 3, 'bag']].map(([h, n, k]) => `<a href="#${h}" style="--foto:url(img/steam/${n}.jpg)">${t(k)}</a>`).join('')}</div></div>`;
@@ -83,6 +84,8 @@ function escolher(sv) {
   q.oninput = pinta; if (matchMedia('(min-width:900px)').matches) q.focus();
 }
 // aceita também o nome que o jogo mostra: "us-0 5846", "EU-03884"
+// do jeito que o jogo escreve no menu: US-0 5846
+const cod = s => { const n = String(s.id).padStart(5, '0'); return (s.r === 'eu' ? 'EU-' : 'US-') + n.slice(0, -4) + ' ' + n.slice(-4); };
 const acha = (l, q) => { q = q.trim().toLowerCase(); const j = /^(us|na|eu)[-\s]?\d*[-\s]+0*(\d+)$/.exec(q), r = j && (j[1] === 'eu' ? 'eu' : 'na'); return !q ? [] : j ? l.filter(s => s.r === r && String(s.id).startsWith(j[2])) : l.filter(s => String(s.id).startsWith(q) || s.n.toLowerCase().includes(q)); };
 const abertos = sv => { const g = Date.now(); return sv.servers.filter(s => s.t <= g && wipeAt(s) > g); };
 const proximo = sv => { const l = Object.values(sv.next).filter(x => x > Date.now()); return l.length ? falta(Math.min(...l) - Date.now()) : '–'; };
@@ -102,7 +105,7 @@ const blocoNovas = (st, q = 8) => `<section class="chapa"><h2 style="margin-bott
 const mini = (titulo, l) => `<section class="chapa"><h2 style="margin-bottom:8px">${titulo}</h2><table><tbody>${l.map(s => linhaServidor(s, Date.now())).join('')}</tbody></table></section>`;
 const conta = ms => { const x = left(ms); return x.d ? `${x.d}<small>${t('d')}</small>${x.h}<small>${t('h')}</small>` : `${x.h}<small>${t('h')}</small>${String(x.m).padStart(2, '0')}<small>${t('m')}</small>`; };
 const acoes = s => `<div class="linha"><button class="bt" data-cal="${s.k}">${t('calendar')}</button><button class="bt" data-link="${s.k}">${t('share')}</button><button class="bt ${guarda.le('avisa') === '1' ? 'on' : ''}" data-avisa ${AVISO ? '' : 'hidden'} title="${t('kAlertTip')}">${t('kAlert')}</button><button class="bt" data-troca>${t('change')}</button></div>`;
-const rotulo = s => `<h1>${e(s.n)} <span class="fraco n">${s.id}</span></h1><span class="fraco">${t(s.r)} · ${t(s.v ? 'seasoned' : 'fresh')}</span>${lot(s.o)}`;
+const rotulo = s => `<h1>${e(s.n)} <span class="fraco n">${cod(s)}</span></h1><span class="fraco">${t(s.r)} · ${t(s.v ? 'seasoned' : 'fresh')}</span>${lot(s.o)}`;
 
 // início: o servidor da pessoa, as categorias e o que mais vale
 async function home() {
@@ -248,16 +251,23 @@ const semTempo = x => x.spots.some(p => p.tools.length && p.unlockSec == null &&
 async function heists(slug) {
   const [{ heists: h }, it] = await espera(Promise.all([dados('heists'), dados('items')])), x = slug && h.find(y => y.slug === slug);
   if (x) return roubo(x, h);
-  const f = { g: '', aba: 0 }, tem = new Set(lista('tenho')), onde = Object.fromEntries(it.items.map(i => [i.slug, i.note]));
+  const f = { g: '', aba: 0, tipo: '', cam: false, m: guarda.le('mapa') === '2' ? '2' : '3' }, tem = new Set(lista('tenho')), onde = Object.fromEntries(it.items.map(i => [i.slug, i.note]));
   const todos = [...new Map(h.flatMap(levar).map(y => [y.slug, y])).values()].sort((a, b) => !!onde[a.slug] - !!onde[b.slug] || g_(onde[a.slug] || '').localeCompare(g_(onde[b.slug] || '')) || a.name.localeCompare(b.name));
   const usa = s => h.filter(y => levar(y).some(g => g.slug === s)), lado = s => (/^(left|right) · /.test(onde[s] || '') ? ' · ' + e(g_(onde[s]).split(' · ')[0]) : '');
   const falta1 = y => levar(y).filter(g => !tem.has(g.slug)).length;
-  tela.innerHTML = `${capa(0, `<h1>${t('heists')} <span class="fraco">${h.length}</span></h1>`)}<div class="filtros"><span class="grupo">${botoes('g', [['', t('all')], ['0', t('noGear')], ['t', t('ihave')]], '')}</span></div><div id="tenho" class="tenho" hidden></div><div class="comapa"><div><div id="tab"></div><p class="fraco">${t('plus')}</p></div><div id="rota"></div></div>`;
+  tela.innerHTML = `${capa(0, `<h1>${t('heists')} <span class="fraco">${h.length}</span></h1>`)}<div class="filtros"><span class="grupo">${botoes('g', [['', t('all')], ['0', t('noGear')], ['t', t('ihave')]], '')}</span><select id="tipo" aria-label="${t('type')}"><option value="">${t('hAll')}</option>${[...new Set(h.map(y => y.type))].map(k => [k, t('h_' + k)]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n]) => `<option value="${e(k)}">${e(n)}</option>`).join('')}</select><button class="bt" id="cam" aria-pressed="false">${t('hCam')}</button><span class="grupo modo3">${botoes('m', [['2', '2D'], ['3', '3D']], f.m)}</span></div><div id="tenho" class="tenho" hidden></div><div id="palco" class="m3" hidden></div><div class="comapa"><div><div id="tab"></div><p class="fraco">${t('plus')}</p></div><div id="rota"></div></div>`;
   const P = new Set(lista('plano').filter(k => h.some(y => y.slug === k)).slice(0, 8));
-  const trajeto = () => { const l = ordem(h.filter(y => P.has(y.slug))), g = [...new Map(l.flatMap(levar).map(y => [y.slug, y])).values()]; $('#rota').innerHTML = cidade(h, null, l) + (l.length ? `<section class="chapa plano"><div class="linha entre"><h2>${t('kPlan')}</h2><button class="bt" data-zera>${t('clear')}</button></div><div class="fatos"><div><p>${t('upto')}</p><b class="n sinal">${curto(l.reduce((a, y) => a + y.potential, 0))}${l.some(y => y.guaranteed.unpriced?.length) ? ' +' : ''}</b></div><div><p>${t('time')}</p><b class="n">${tempo(l.reduce((a, y) => a + y.openSeconds, 0))}${l.some(semTempo) ? ' +' : ''}</b></div></div><ol>${l.map((y, i) => `<li><a href="#heists/${e(y.slug)}" class="lug"><i class="n">${i + 1}</i><b>${e(y.name)}</b></a><button data-plano="${e(y.slug)}" aria-label="− ${e(y.name)}">−</button></li>`).join('')}</ol>${g.length ? `<p class="fraco">${t('need')}</p><span class="fila">${g.map(y => { const n = l.filter(z => levar(z).some(q => q.slug === y.slug)).length; return `<a href="#items/${e(y.slug)}" title="${e(y.name)}" class="qtd">${ic(y.icon, y.rarity, 'mini')}${n > 1 ? `<b class="n">${n}+</b>` : ''}</a>`; }).join('')}</span>` : ''}</section><button class="bt on verota" data-verota>${t('kPlan')} <b class="n">${l.length}</b></button>` : ''); };
+  // mapa 3D no alto da página; sem WebGL, com erro ou em 2D, fica o plano ao lado da lista
+  let m3 = null; const passa = y => (f.g !== '0' || !levar(y).length) && (!f.tipo || y.type === f.tipo) && (!f.cam || y.security.cameras > 0), some = () => tela.querySelectorAll('#rota .pino').forEach(p => p.classList.toggle('fora', !passa(h.find(y => p.getAttribute('href') === '#heists/' + y.slug))));
+  const ficha = k => { const y = h.find(z => z.slug === k), no = P.has(k); return `<a class="lug" href="#heists/${e(k)}"><i class="n">${nu(y)}</i><b>${e(y.name)}</b></a><div class="fatos"><div><p>${t('upto')}</p><b class="n sinal">${curto(y.potential)}${y.guaranteed.unpriced?.length ? ' +' : ''}</b></div><div><p>${t('time')}</p><b class="n">${tempo(y.openSeconds)}${semTempo(y) ? ' +' : ''}</b></div>${y.security.cameras ? `<div><p>${t('cams')}</p><b class="n">${y.security.cameras}</b></div>` : ''}</div>${levar(y).length ? soIcones(levar(y)) : `<span class="fraco">${t('noGear')}</span>`}<div class="linha"><a class="bt on" href="#heists/${e(k)}">${t('hOpen')}</a><button class="bt" data-plano="${e(k)}" aria-pressed="${no}" ${P.size > 7 && !no ? 'disabled' : ''}>${no ? '−' : '+'} ${t('kPlan')}</button></div>`; };
+  const mapa = () => {
+    if (f.m === '2') { m3?.fim(); m3 = null; } else if (!m3) m3 = mapa3d($('#palco'), { ficha, falhou: () => { m3 = null; f.m = '2'; $('.modo3')?.remove(); mapa(); }, txt: { mais: t('hIn'), menos: t('hOut'), centro: t('hCenter'), cheia: t('hFull'), fecha: t('hClose'), roda: t('hWheel') }, lugares: h.map(y => ({ slug: y.slug, name: y.name, type: y.type, lat: y.lat, lng: y.lng, n: nu(y), valor: curto(y.potential) })) });
+    if (f.m === '3' && !m3) { f.m = '2'; $('.modo3').remove(); } $('#palco').hidden = !m3; $('.comapa').classList.toggle('d3', !!m3); (m3 ? $('#palco') : $('.comapa')).append($('#rota')); trajeto(); m3?.filtra(new Set(h.filter(passa).map(y => y.slug)));
+  };
+  const trajeto = () => { const l = ordem(h.filter(y => P.has(y.slug))), g = [...new Map(l.flatMap(levar).map(y => [y.slug, y])).values()]; $('#rota').innerHTML = (m3 ? '' : cidade(h, null, l)) + (l.length ? `<section class="chapa plano"><div class="linha entre"><h2>${t('kPlan')}</h2><button class="bt" data-zera>${t('clear')}</button></div><div class="fatos"><div><p>${t('upto')}</p><b class="n sinal">${curto(l.reduce((a, y) => a + y.potential, 0))}${l.some(y => y.guaranteed.unpriced?.length) ? ' +' : ''}</b></div><div><p>${t('time')}</p><b class="n">${tempo(l.reduce((a, y) => a + y.openSeconds, 0))}${l.some(semTempo) ? ' +' : ''}</b></div></div><ol>${l.map((y, i) => `<li><a href="#heists/${e(y.slug)}" class="lug"><i class="n">${i + 1}</i><b>${e(y.name)}</b></a><button data-plano="${e(y.slug)}" aria-label="− ${e(y.name)}">−</button></li>`).join('')}</ol>${g.length ? `<p class="fraco">${t('need')}</p><span class="fila">${g.map(y => { const n = l.filter(z => levar(z).some(q => q.slug === y.slug)).length; return `<a href="#items/${e(y.slug)}" title="${e(y.name)}" class="qtd">${ic(y.icon, y.rarity, 'mini')}${n > 1 ? `<b class="n">${n}+</b>` : ''}</a>`; }).join('')}</span>` : ''}</section><button class="bt on verota" data-verota>${t('kPlan')} <b class="n">${l.length}</b></button>` : ''); m3?.plano(l.map(y => y.slug)); some(); };
   const muda = ev => { if (ev.target.closest('[data-verota]')) return $('.plano').scrollIntoView({ block: 'start' }); const z = ev.target.closest('[data-zera]'), k = ev.target.closest('[data-plano]')?.dataset.plano; if (!z && !k) return; if (z) P.clear(); else if (P.has(k)) P.delete(k); else if (P.size < 8) P.add(k); guarda.poe('plano', JSON.stringify([...P])); $('#tab').querySelectorAll('[data-plano]').forEach(b => { b.setAttribute('aria-pressed', P.has(b.dataset.plano)); b.disabled = P.size > 7 && !P.has(b.dataset.plano); }); const fora = ev.target.closest('#rota'); trajeto(); if (fora) ($('.plano li button') || $('#tab .poe')).focus({ preventScroll: true }); };
-  $('#tab').addEventListener('click', muda); $('#rota').onclick = muda; trajeto();
-  $('#tab').onmouseover = ev => { const k = ev.target.closest('tr')?.querySelector('a')?.getAttribute('href'); tela.querySelectorAll('.pino').forEach(p => p.classList.toggle('on', p.getAttribute('href') === k)); };
+  $('#tab').addEventListener('click', muda); $('#rota').onclick = muda; $('#palco').onclick = ev => { if (!ev.target.closest('#rota')) muda(ev); };
+  $('#tab').onmouseover = ev => { const k = ev.target.closest('tr')?.querySelector('a')?.getAttribute('href'); m3?.realca(k?.slice(8)); tela.querySelectorAll('.pino').forEach(p => p.classList.toggle('on', p.getAttribute('href') === k)); };
   const nu = posto(h), col = () => [{ t: t('place'), v: y => y.name, h: y => `<a href="#heists/${e(y.slug)}" class="lug"><i class="n">${nu(y)}</i><span><b>${e(y.name)}</b><small class="cel">${tempo(y.openSeconds)}${semTempo(y) ? ' +' : ''}</small></span></a>` },
     f.g === 't' ? { t: t('need'), v: y => falta1(y) * 1e9 - y.potential, h: y => (levar(y).length ? `<span class="fila">${levar(y).map(g => `<a href="#items/${e(g.slug)}" title="${e(g.name)}" class="${tem.has(g.slug) ? '' : 'sem-ele'}">${ic(g.icon, g.rarity, 'mini')}</a>`).join('')}</span>` : `<span class="fraco">${t('nothing')}</span>`) } : { t: t('need'), v: y => levar(y).length, h: y => (levar(y).length ? soIcones(levar(y)) : `<span class="fraco">${t('nothing')}</span>`) },
     { t: t('upto'), v: y => y.potential, h: y => `<b class="n sinal">${curto(y.potential)}${y.guaranteed.unpriced?.length ? ' +' : ''}</b>` }, { t: t('time'), v: y => y.openSeconds + semTempo(y) * 1e6, h: y => tempo(y.openSeconds) + (semTempo(y) ? ' +' : ''), cl: 'n opc' },
@@ -266,10 +276,12 @@ async function heists(slug) {
   const pinta = () => {
     const meus = f.g === 't', cx = $('#tenho'); cx.hidden = !meus;
     if (meus) { const gr = [[t('tools'), y => !onde[y.slug]], ...[...new Set(todos.filter(y => onde[y.slug]).map(y => y.name))].sort().map(n => [e(n), y => onde[y.slug] && y.name === n])]; cx.innerHTML = `<p class="grupo">${gr.map(([n, q], i) => { const l = todos.filter(q), k = l.filter(y => tem.has(y.slug)).length; return `<button class="bt ${i === f.aba ? 'on' : ''}" data-aba="${i}" aria-expanded="${i === f.aba}">${n} <span class="n ${k ? 'sinal' : 'fraco'}">${k}/${l.length}</span></button>`; }).join('')}</p>` + gr.map(([, q], i) => `<div ${i === f.aba ? '' : 'hidden'}>${todos.filter(q).map(y => `<button data-tem="${e(y.slug)}" aria-pressed="${tem.has(y.slug)}">${ic(y.icon, y.rarity, 'mini')}<span>${onde[y.slug] ? e(usa(y.slug).map(k => k.name).join(', ')) + lado(y.slug) : e(y.name)}</span></button>`).join('')}</div>`).join(''); }
-    tabela($('#tab'), col(), () => h.filter(y => f.g !== '0' || !levar(y).length), meus ? { c: 1, s: 1 } : { c: 2, s: -1 }, 60, meus && { de: falta1, nome: t('missing') });
+    tabela($('#tab'), col(), () => h.filter(passa), meus ? { c: 1, s: 1 } : { c: 2, s: -1 }, 60, meus && { de: falta1, nome: t('missing') }); m3?.filtra(new Set(h.filter(passa).map(y => y.slug))); some();
   };
   $('#tenho').onclick = ev => { const a = ev.target.closest('[data-aba]')?.dataset.aba; if (a) { f.aba = +a; pinta(); $(`[data-aba="${a}"]`).focus(); return; } const b = ev.target.closest('[data-tem]'); if (!b) return; const s = b.dataset.tem; tem.has(s) ? tem.delete(s) : tem.add(s); guarda.poe('tenho', JSON.stringify([...tem])); pinta(); $(`[data-tem="${s}"]`)?.focus(); };
-  filtros($('.filtros'), f, pinta); pinta();
+  let era = f.m; filtros($('.filtros'), f, () => { if (f.m !== era) { guarda.poe('mapa', f.m); mapa(); era = f.m; } else pinta(); });
+  $('#tipo').onchange = ev => { f.tipo = ev.target.value; pinta(); }; $('#cam').onclick = ev => { f.cam = !f.cam; ev.target.setAttribute('aria-pressed', f.cam); ev.target.classList.toggle('on', f.cam); pinta(); };
+  mapa(); pinta();
 }
 // 1 = o que mais vale; o mesmo número aparece na lista e no mapa
 const posto = h => { const o = [...h].sort((a, b) => b.potential - a.potential); return x => o.indexOf(x) + 1; };
@@ -418,11 +430,23 @@ async function card() {
   if (cru) try { const [n, i, s, l] = cru.split('~').map(decodeURIComponent); de = limpa({ n, i, s, l }); } catch {}
   if (!de?.n) { de = null; try { c = { ...c, ...JSON.parse(guarda.le('cartao') || '{}') }; } catch {} } c = de || limpa(c);
   const idi = l => new Intl.DisplayNames([lang], { type: 'language' }).of(l), L = abertos(sv).sort((a, b) => a.n.localeCompare(b.n));
-  const desenha = () => { const s = sv.servers.find(x => x.k === c.s); $('#cartao').innerHTML = '<p class="nick">' + e(c.n || '–') + '<span>' + (c.i ? '#' + c.i : '') + '</span></p><div class="fatos">' + (s ? '<div><p>' + t('server') + '</p><b>' + e(s.n) + ' <span class="fraco n">' + s.id + '</span></b></div><div><p>' + t('wipesIn') + '</p><b class="n">' + falta(wipeAt(s) - Date.now()) + '</b></div>' : '') + (c.l ? '<div><p>' + t('kLang') + '</p><b>' + e(idi(c.l)) + '</b></div>' : '') + '</div><div class="linha" style="margin-top:24px"><button class="bt on" data-nick>' + t('kCopy') + '</button>' + LINKCARD + '</div>'; };
+  const nomeS = s => (s ? s.n + ' ' + cod(s) : ''); const desenha = () => { const s = sv.servers.find(x => x.k === c.s); $('#cartao').innerHTML = '<p class="nick">' + e(c.n || '–') + '<span>' + (c.i ? '#' + c.i : '') + '</span></p><div class="fatos">' + (s ? '<div><p>' + t('server') + '</p><b>' + e(s.n) + ' <span class="fraco n">' + cod(s) + '</span></b></div><div><p>' + t('wipesIn') + '</p><b class="n">' + falta(wipeAt(s) - Date.now()) + '</b></div>' : '') + (c.l ? '<div><p>' + t('kLang') + '</p><b>' + e(idi(c.l)) + '</b></div>' : '') + '</div><div class="linha" style="margin-top:24px"><button class="bt on" data-nick>' + t('kCopy') + '</button>' + LINKCARD + '</div>'; };
   const LINKCARD = '<button class="bt" data-lcard>' + t('share') + '</button>';
-  tela.innerHTML = '<h1>' + t('card') + '</h1><div class="calc">' + (de ? '' : '<section class="chapa" id="ent"><label class="campo"><span>' + t('kNick') + '</span><input data-c="n" maxlength="24" autocomplete="off" value="' + e(c.n) + '"></label><label class="campo"><span>' + t('kNum') + '</span><input data-c="i" inputmode="numeric" maxlength="8" autocomplete="off" value="' + e(c.i) + '"></label><label class="campo"><span>' + t('server') + '</span><select data-c="s"><option value="">–</option>' + L.map(s => '<option value="' + s.k + '" ' + (s.k === c.s ? 'selected' : '') + '>' + e(s.n) + ' ' + s.id + '</option>').join('') + '</select></label><label class="campo"><span>' + t('kLang') + '</span><select data-c="l">' + LING.map(l => '<option value="' + l + '" ' + (l === c.l ? 'selected' : '') + '>' + e(idi(l)) + '</option>').join('') + '</select></label></section>') + '<section class="chapa foto cart" style="--foto:url(img/steam/5.jpg)" id="cartao"></section></div>';
+  tela.innerHTML = '<h1>' + t('card') + '</h1><div class="calc">' + (de ? '' : '<section class="chapa" id="ent"><label class="campo"><span>' + t('kNick') + '</span><input data-c="n" maxlength="24" autocomplete="off" value="' + e(c.n) + '"></label><label class="campo"><span>' + t('kNum') + '</span><input data-c="i" inputmode="numeric" maxlength="8" autocomplete="off" value="' + e(c.i) + '"></label><label class="campo"><span>' + t('server') + '</span><input id="qserv" type="search" autocomplete="off" placeholder="US-0 5846" value="' + e(nomeS(L.find(s => s.k === c.s))) + '"></label><div class="achados" id="sserv"></div><label class="campo"><span>' + t('kLang') + '</span><select data-c="l">' + LING.map(l => '<option value="' + l + '" ' + (l === c.l ? 'selected' : '') + '>' + e(idi(l)) + '</option>').join('') + '</select></label></section>') + '<section class="chapa foto cart" style="--foto:url(img/steam/5.jpg)" id="cartao"></section></div>';
   desenha();
-  if (!de) $('#ent').oninput = ev => { const k = ev.target.dataset.c; if (!k) return; c = limpa({ ...c, [k]: ev.target.value }); guarda.poe('cartao', JSON.stringify(c)); desenha(); };
+  const muda = x => { c = limpa({ ...c, ...x }); guarda.poe('cartao', JSON.stringify(c)); desenha(); };
+  if (!de) {
+    // o jogo mostra "US-0 5846"; número inteiro com um servidor só já escolhe sozinho
+    const q = $('#qserv'), lista = $('#sserv'), poeS = s => { q.value = nomeS(s); lista.innerHTML = ''; muda({ s: s.k }); };
+    q.onfocus = () => q.select();
+    $('#ent').oninput = ev => {
+      const k = ev.target.dataset.c; if (k) return muda({ [k]: ev.target.value });
+      const a = acha(L, q.value), certo = a.filter(s => q.value.trim().endsWith(String(s.id)));
+      if (certo.length === 1 && a.length === 1) return poeS(a[0]);
+      muda({ s: '' }); lista.innerHTML = a.slice(0, 6).map(s => `<button class="bt" type="button" data-serv="${s.k}"><b>${e(s.n)}</b> <span class="n fraco">${cod(s)}</span></button>`).join('') || (/\d{3}|[a-z]{3}/i.test(q.value) ? `<p class="fraco">${t('noServ')}</p>` : '');
+    };
+    lista.onclick = ev => { const b = ev.target.closest('[data-serv]'); if (b) poeS(L.find(s => s.k === b.dataset.serv)); };
+  }
   $('#cartao').onclick = async ev => { const b = ev.target.closest('button'); if (!b || !c.n) return; const v = 'nick' in b.dataset ? c.n + (c.i ? '#' + c.i : '') : location.origin + location.pathname + '#card/' + [c.n, c.i, c.s, c.l].map(x => encodeURIComponent(x).replace(/~/g, '%7E')).join('~'); if (await navigator.clipboard.writeText(v).then(() => true, () => false)) b.textContent = t('copied'); };
 }
 // no Android o navegador não deixa a página avisar sozinha: lá o botão nem aparece
@@ -431,7 +455,7 @@ const AVISO = 'Notification' in window && !/Android/i.test(navigator.userAgent);
 async function avisa() {
   if (guarda.le('avisa') !== '1' || !AVISO || Notification.permission !== 'granted') return;
   const [sv, st] = await Promise.all([dados('servers'), dados('state')]), s = sv.servers.find(x => x.k === meu()), f = s ? wipeAt(s) - Date.now() : 0;
-  if (f > 0 && f <= 3600e3 && guarda.le('avisou') !== s.k + s.t) { guarda.poe('avisou', s.k + s.t); new Notification(s.n + ' ' + s.id, { body: t('wipesIn') + ' ' + falta(f) }); }
+  if (f > 0 && f <= 3600e3 && guarda.le('avisou') !== s.k + s.t) { guarda.poe('avisou', s.k + s.t); new Notification(s.n + ' ' + cod(s), { body: t('wipesIn') + ' ' + falta(f) }); }
   const a = st.status?.label, v = guarda.le('estado'); if (a) { if (v && v !== a) new Notification('ROB RUN', { body: a }); guarda.poe('estado', a); }
 }
 
@@ -441,7 +465,7 @@ $('#busca').oninput = async ev => {
   if (q.length < 2) { cx.hidden = true; return; }
   const [mi, rl, sv, it, hs] = await Promise.all([dados('crosshairs').catch(() => ({})), dados('realm').catch(() => ({ districts: [] })), dados('servers').catch(() => ({ servers: [] })), dados('items').catch(() => ({ items: [] })), dados('heists').catch(() => ({ heists: [] }))]);
   if (ev.target.value.trim().toLowerCase() !== q) return;
-  const r = [...acha(abertos(sv), q).slice(0, 5).map(s => [`#s/${s.k}`, `${s.n} ${s.id}`, falta(wipeAt(s) - Date.now())]),
+  const r = [...acha(abertos(sv), q).slice(0, 5).map(s => [`#s/${s.k}`, `${s.n} ${cod(s)}`, falta(wipeAt(s) - Date.now())]),
     ...it.items.filter(x => x.name.toLowerCase().includes(q)).slice(0, 8).map(x => [`#items/${x.slug}`, x.name, din(x.sell), x]),
     ...rl.districts.filter(x => x.name.toLowerCase().includes(q)).map(x => [`#map/${sl(x.name)}`, x.name, `${t('level')} ${x.tier}`]),
     ...hs.heists.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#heists/${x.slug}`, x.name, curto(x.potential)])];
@@ -472,7 +496,21 @@ function about() {
   tela.innerHTML = `<h1>${t('about')}</h1><section class="quadro"><div class="rola"><table><tbody>${a('https://metaforge.app/rob-run', 'MetaForge', t('servers') + ', ' + t('items').toLowerCase())}${a('https://robrunstatus.com/', 'ROB RUN Status', t('status') + ' · CC BY 4.0')}${a('https://store.steampowered.com/app/4262460/', 'Steam', t('playing'))}</tbody></table></div></section>`;
 }
 const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, crosshair, status, card };
-const rolaMenu = () => { const on = $('#menu .on'), m = on?.parentElement; if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - 20; };
+// submenu do celular: a rolagem começa no começo de um item e o esmaecido aparece só do lado que tem mais
+const bordas = m => { m.classList.toggle('mais-e', m.scrollLeft > 1); m.classList.toggle('mais-d', m.scrollLeft + m.clientWidth < m.scrollWidth - 1); };
+const rolaMenu = () => {
+  const on = $('#menu .on'), m = on?.parentElement; if (!on) return;
+  m.style.paddingRight = '';
+  if (m.scrollWidth > m.clientWidth) {
+    const ini = a => a.getBoundingClientRect().left - m.getBoundingClientRect().left + m.scrollLeft, l = [...m.children], fim = ini(on) + on.offsetWidth, sobra = on === l.at(-1) ? 0 : 44;
+    // 11 = folga interna do item
+    const x = fim <= m.clientWidth - sobra ? 0 : ini(l.find(a => fim - ini(a) + 11 <= m.clientWidth - sobra) || on) - 11;
+    const falta = x - (m.scrollWidth - m.clientWidth); if (falta > 0) m.style.paddingRight = falta + 'px';
+    m.scrollLeft = x;
+  }
+  bordas(m);
+};
+$('#menu').addEventListener('scroll', ev => bordas(ev.target), true);
 async function rota() {
   let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
   let [pg, arg] = h.split('/');
