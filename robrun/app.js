@@ -78,7 +78,8 @@ function escolher(sv) {
   const pinta = () => { const a = acha(sv.servers, q.value).slice(0, 8); $('#ops').innerHTML = q.value ? a.map(s => linhaServidor(s, Date.now())).join('') : ''; };
   q.oninput = pinta; if (matchMedia('(min-width:900px)').matches) q.focus();
 }
-const acha = (l, q) => { q = q.trim().toLowerCase(); return q ? l.filter(s => String(s.id).startsWith(q) || s.n.toLowerCase().includes(q)) : []; };
+// aceita também o nome que o jogo mostra: "us-0 5846", "EU-03884"
+const acha = (l, q) => { q = q.trim().toLowerCase(); const j = /^(us|na|eu)[-\s]?\d*[-\s]+0*(\d+)$/.exec(q), r = j && (j[1] === 'eu' ? 'eu' : 'na'); return !q ? [] : j ? l.filter(s => s.r === r && String(s.id).startsWith(j[2])) : l.filter(s => String(s.id).startsWith(q) || s.n.toLowerCase().includes(q)); };
 const abertos = sv => { const g = Date.now(); return sv.servers.filter(s => s.t <= g && wipeAt(s) > g); };
 const proximo = sv => { const l = Object.values(sv.next).filter(x => x > Date.now()); return l.length ? falta(Math.min(...l) - Date.now()) : '–'; };
 
@@ -460,7 +461,12 @@ document.addEventListener('click', async ev => {
     a.href = URL.createObjectURL(new Blob([ics(s, `${location.origin}${location.pathname}#s/${s.k}`)], { type: 'text/calendar' })); a.download = `wipe-${s.id}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
 });
-const PAG = { home, servers, items, type, map, guns, heists, unlocks, bag, calc, status, card };
+// as fontes pedem crédito com link; fica só nesta página
+function about() {
+  const a = (h, n, q) => `<tr><td><a href="${h}" target="_blank" rel="noopener"><b>${n}</b></a></td><td class="fraco">${q}</td></tr>`;
+  tela.innerHTML = `<h1>${t('about')}</h1><section class="quadro"><div class="rola"><table><tbody>${a('https://metaforge.app/rob-run', 'MetaForge', t('servers') + ', ' + t('items').toLowerCase())}${a('https://robrunstatus.com/', 'ROB RUN Status', t('status') + ' · CC BY 4.0')}${a('https://store.steampowered.com/app/4262460/', 'Steam', t('playing'))}</tbody></table></div></section>`;
+}
+const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, status, card };
 const rolaMenu = () => { const on = $('#menu .on'), m = on?.parentElement; if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - 20; };
 async function rota() {
   let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
@@ -478,7 +484,7 @@ async function rota() {
 async function rodape() {
   dados('state').then(st => { $('#agora').innerHTML = `<b class="n">${agoraJoga(st)}</b> ${t('playing')}`; }, () => {});
   const sv = await dados('servers').catch(() => null), vel = sv ? Math.round((Date.now() - sv.at) / 6e4) : 0;
-  $('#rodape').innerHTML = `<span>${t('fan')}</span><span>${t('credit')} <a href="https://metaforge.app/rob-run" target="_blank" rel="noopener">MetaForge</a>, <a href="https://robrunstatus.com/" target="_blank" rel="noopener">ROB RUN Status</a> (CC BY 4.0), Steam</span>${vel > 90 ? `<span class="sinal">${t('stale').replace('{m}', num(vel))}</span>` : ''}`;
+  $('#rodape').innerHTML = `<span>${t('fan')}</span><a href="#about">${t('about')}</a>${vel > 90 ? `<span class="sinal">${t('stale').replace('{m}', num(vel))}</span>` : ''}`;
 }
 $('#idioma').value = lang; $('#idioma').onchange = ev => { lang = ev.target.value; guarda.poe('lang', lang); rota(); };
 addEventListener('hashchange', rota);
