@@ -1,0 +1,265 @@
+{
+  "at": 1798858046997,
+  "list": [
+    {
+      "name": "Tfue",
+      "code": "TPC1-DloAFBEeAgAQZGQHAAABAQNkAANn",
+      "source": "https://fossabot.com/tfue/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.37,
+      "dpi": 400
+    },
+    {
+      "name": "scoped",
+      "code": "TPC1-DmQvEAYeAgUNZGQHBQABAQNkBQNn",
+      "source": "https://nightbot.tv/t/scoped/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "jcorko_",
+      "code": "TPC1-H2QAKxUrAwcKKGQAA14DAQNkAgPA",
+      "source": "https://nightbot.tv/t/jcorko_/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "Rekinss",
+      "code": "TPC1-DmQAKRMpAgAKKGQAAAABAQNkAAMS",
+      "source": "https://streamelements.com/rekinss/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "slumbo_",
+      "code": "TPC1-HloAFBEjAwUMZGQHBQABAQNkCQO2",
+      "source": "https://nightbot.tv/t/slumbo_/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.16,
+      "ads": 0.13,
+      "dpi": 1600
+    },
+    {
+      "name": "toonyx",
+      "code": "TPC1-GmQzFQUjAgUKZGQABQABAQNkAAMD",
+      "source": "https://nightbot.tv/t/toonyx/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.3,
+      "ads": 0.2
+    },
+    {
+      "name": "Nisqyy",
+      "code": "TPC1-CGRBDwYKAgYKKGQHCAABAQNkAwPN",
+      "source": "https://nightbot.tv/t/nisqyy/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "ProdigyAcess",
+      "code": "TPC1-DGRGDQUeAgEKKGQHAAABAQNkAAM9",
+      "source": "https://nightbot.tv/t/prodigyacess/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.26,
+      "dpi": 400
+    },
+    {
+      "name": "Nemereth",
+      "code": "TPC1-CGQ8FAUKAggKKGQHCAABCAhkAANf",
+      "source": "https://nightbot.tv/t/nemereth/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.26,
+      "ads": 0.18,
+      "dpi": 800
+    },
+    {
+      "name": "Dezignful",
+      "code": "TPC1-DmQACgUOAggRZGQECAABAQlkCAn3",
+      "source": "https://nightbot.tv/t/dezignful/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.33,
+      "ads": 0.33,
+      "dpi": 800
+    },
+    {
+      "name": "ratinho12pt",
+      "code": "TPC1-HmQACgVQAgAKKGQHAAABAQNZAANU",
+      "source": "https://nightbot.tv/t/ratinho12pt/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "thelorr",
+      "code": "TPC1-DmQwDwUiBQMRZGQGBQABAQNMAwOq",
+      "source": "https://streamelements.com/thelorr/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "zxr1337n",
+      "code": "TPC1-CmSMCgUUAAUGZGQHAAABAQNGAANU",
+      "source": "https://nightbot.tv/t/zxr1337n/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.37,
+      "dpi": 800
+    },
+    {
+      "name": "Mojo1337s",
+      "code": "TPC1-DlovEAUeAgEKKGQHAQABAQNkAQOp",
+      "source": "https://nightbot.tv/t/mojo1337s/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "FlowzinhoTV",
+      "code": "TPC1-DGQoFAUKAgUKZGQHBQABAQNkAAMp",
+      "source": "https://streamelements.com/flowzinhotv/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.12,
+      "ads": 0.12,
+      "dpi": 1600
+    },
+    {
+      "name": "CoconutB",
+      "source": "https://streamelements.com/coconutb/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.33,
+      "ads": 0.15,
+      "dpi": 400
+    },
+    {
+      "name": "last_nova",
+      "code": "TPC1-FGQSDAUeAgASZGQAAAAFBQlkAAlU",
+      "source": "https://streamelements.com/last_nova/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.18,
+      "ads": 0.18,
+      "dpi": 800
+    },
+    {
+      "name": "wydsycho",
+      "code": "TPC1-GmQzFQUjAgUKZGQABQABAQNkAAMD",
+      "source": "https://streamelements.com/wydsycho/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.25,
+      "ads": 0.2,
+      "dpi": 800
+    },
+    {
+      "name": "P3T3REK",
+      "code": "TPC1-DmQACgUMAgAKZGQHAQABAQNkAAOG",
+      "source": "https://streamelements.com/p3t3rek/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.3,
+      "ads": 0.2,
+      "dpi": 1000
+    },
+    {
+      "name": "Cory",
+      "code": "TPC1-DmQACgUUAgAKZGQHAAABAQNkAwMM",
+      "source": "https://fossabot.com/cory/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "chowh1",
+      "code": "TPC1-DmQAFBseAgkFZGQHCAABAQNkCQMq",
+      "source": "https://nightbot.tv/t/chowh1/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "Lifestomper",
+      "code": "TPC1-DGQmDQUeBQgMZGQFCAABAQNhAANu",
+      "source": "https://nightbot.tv/t/lifestomper/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "ESKc",
+      "code": "TPC1-DGQYCgUbAgENZGQHAAABAQZkAQN6",
+      "source": "https://nightbot.tv/t/eskc/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.32,
+      "dpi": 800
+    },
+    {
+      "name": "Kyzen_",
+      "code": "TPC1-DmQADQUeAgAFCmQHAAABAQNkAAOH",
+      "source": "https://nightbot.tv/t/kyzen_/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02",
+      "general": 0.25,
+      "ads": 0.1,
+      "dpi": 800
+    },
+    {
+      "name": "twiks",
+      "code": "TPC1-DloAFBEeAgAUZGQHAAABAQNkCQP6",
+      "source": "https://nightbot.tv/t/twiks/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "SnuffyFluffy",
+      "code": "TPC1-Hlo7ChAYAgAKKGQGAAABAQNkAAOW",
+      "source": "https://nightbot.tv/t/snuffyfluffy/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "N0VAISj",
+      "code": "TPC1-DmQ7CgUKAgUKKGQHAAABAQNkBQMu",
+      "source": "https://nightbot.tv/t/n0vaisj/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "cocaoo_",
+      "code": "TPC1-FGQ5EAUeAgYKKGQAAAABAQNkAAMj",
+      "source": "https://streamelements.com/cocaoo_/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "Yuraahh",
+      "code": "TPC1-DmQACgUoAQAKZGQHAAABAQNkCQM7",
+      "source": "https://nightbot.tv/t/yuraahh/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "Dantefdd",
+      "code": "TPC1-HmQoDQUbAgUKZGQABQAICANkBQOV",
+      "source": "https://nightbot.tv/t/dantefdd/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "Meiofrangodaboy",
+      "code": "TPC1-DmQAFAUfAQAFCmQHBgABAQNkAANq",
+      "source": "https://streamelements.com/meiofrangodaboy/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    },
+    {
+      "name": "ezbompany",
+      "code": "TPC1-DmQACgkgAgMKKGQDAwABAQNkAAMX",
+      "source": "https://nightbot.tv/t/ezbompany/commands",
+      "sourceType": "chat command",
+      "checked": "2027-01-02"
+    }
+  ]
+}

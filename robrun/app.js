@@ -1,6 +1,8 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, sens, GRAU, RAID, FENCE } from './calc.js';
-import { GL } from './icones.js';
-import { TXT } from './texto.js';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=2e2f363a';
+import { GL } from './icones.js?v=2e2f363a';
+import { TXT } from './texto.js?v=2e2f363a';
+import { telaMira } from './tela-mira.js?v=2e2f363a';
+import { telaSens } from './tela-sens.js?v=2e2f363a';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
@@ -67,7 +69,7 @@ const lot = o => `<span class="lot o${o}"><i>${[0, 1, 2, 3].map(i => `<b class="
 const sem = s => `<div class="sem"><span style="width:${progress(s, Date.now()) * 100}%"></span></div>`;
 const meu = () => guarda.le('server');
 const CALC = ['prison', 'laundry', 'raid', 'grow', 'sell', 'sens'];
-const MENUS = [['servers', ['home', 'servers']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['world', ['map', 'heists', 'bag', 'unlocks', 'guns']], ['tools', [...CALC.map(k => 'calc/' + k), 'status', 'card']]];
+const MENUS = [['servers', ['home', 'servers']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['world', ['map', 'heists', 'bag', 'unlocks', 'guns']], ['tools', [...CALC.map(k => 'calc/' + k), 'crosshair', 'status', 'card']]];
 
 function linhaServidor(s, agora) {
   return `<tr data-v="${s.k}" class="${s.k === meu() ? 'meu' : ''}"><td><b>${e(s.n)}</b> <span class="fraco n">${s.id}</span></td><td class="n" style="white-space:nowrap">${falta(wipeAt(s) - agora)}</td><td>${lot(s.o)}</td></tr>`;
@@ -381,12 +383,12 @@ const CALCS = {
   sell: () => ({
     s: { v: 100000 }, ent: s => campo('v', t('kBase'), s.v),
     sai: s => '<div class="niv5">' + FENCE.map((b, i) => '<div><span>' + t('kNot') + ' ' + (i + 1) + '</span><small class="n">+' + Math.round(b * 100) + '%</small><b class="n">' + din(s.v * (1 + b)) + '</b></div>').join('') + '</div>' }),
-  sens: () => ({
-    s: { jogo: 'rust', v: 0.4, fov: 90, dpi: 800 },
-    ent: s => opcoes('jogo', t('kFrom'), [['rust', 'Rust'], ['cs2', 'CS2'], ['valorant', 'Valorant'], ['apex', 'Apex']], s.jogo) + campo('v', t('kSens'), s.v, 1) + (s.jogo === 'rust' ? campo('fov', 'FOV', s.fov) : '') + campo('dpi', 'DPI', s.dpi),
-    sai: s => { const r = sens(s.jogo, s.v, s.fov), c = Math.min(1, Math.max(.1, r)), ok = s.v > 0 && s.dpi > 0 && (s.jogo !== 'rust' || s.fov > 0), fora = ok && (r < .095 || r >= 1.005); return res('ROB RUN · General', ok ? dec(c, 2) : '–', 'topo') + (fora ? '<p class="sinal">' + t('kOut') + '</p>' : '') + res(t('kTurn'), ok ? dec(914.4 / (s.dpi * c * GRAU), 1) + ' cm' : '–'); } }),
 };
+// peças que as telas em arquivo próprio usam
+const KIT = { $, tela, e, t, num, dec, guarda, url, dia, espera, dados, lang: () => lang };
+const crosshair = () => telaMira(KIT);
 async function calc(k) {
+  if (k === 'sens') return telaSens(KIT);
   const it = (await espera(dados('items'))).items, C = CALCS[k]((i, r) => it.find(x => x.icon === i && (!r || x.rarity === r)) || { name: i, icon: i }), s = C.s;
   tela.innerHTML = '<h1>' + t('k_' + k) + '</h1><div class="calc"><section class="chapa" id="ent"></section><section class="chapa" id="sai"></section></div>' + (t('kn_' + k) === 'kn_' + k ? '' : '<p class="fraco">' + t('kn_' + k) + '</p>');
   const ent = () => { $('#ent').innerHTML = C.ent(s); }, sai = () => { $('#sai').innerHTML = C.sai(s); }; ent(); sai();
@@ -435,13 +437,14 @@ async function avisa() {
 $('#busca').oninput = async ev => {
   const q = ev.target.value.trim().toLowerCase(), cx = $('#achados');
   if (q.length < 2) { cx.hidden = true; return; }
-  const [rl, sv, it, hs] = await Promise.all([dados('realm').catch(() => ({ districts: [] })), dados('servers').catch(() => ({ servers: [] })), dados('items').catch(() => ({ items: [] })), dados('heists').catch(() => ({ heists: [] }))]);
+  const [mi, rl, sv, it, hs] = await Promise.all([dados('crosshairs').catch(() => ({})), dados('realm').catch(() => ({ districts: [] })), dados('servers').catch(() => ({ servers: [] })), dados('items').catch(() => ({ items: [] })), dados('heists').catch(() => ({ heists: [] }))]);
   if (ev.target.value.trim().toLowerCase() !== q) return;
   const r = [...acha(abertos(sv), q).slice(0, 5).map(s => [`#s/${s.k}`, `${s.n} ${s.id}`, falta(wipeAt(s) - Date.now())]),
     ...it.items.filter(x => x.name.toLowerCase().includes(q)).slice(0, 8).map(x => [`#items/${x.slug}`, x.name, din(x.sell), x]),
     ...rl.districts.filter(x => x.name.toLowerCase().includes(q)).map(x => [`#map/${sl(x.name)}`, x.name, `${t('level')} ${x.tier}`]),
     ...hs.heists.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#heists/${x.slug}`, x.name, curto(x.potential)])];
-  r.push(...MENUS[3][1].map(m => [`#${m}`, t(m.startsWith('calc/') ? 'k_' + m.slice(5) : m), t('tools')]).filter(x => x[1].toLowerCase().includes(q)));
+  r.push(...MENUS[3][1].map(m => [`#${m}`, t(m.startsWith('calc/') ? 'k_' + m.slice(5) : m), t('tools')]).filter(x => (x[1] + (/sens$/.test(x[0]) ? ' sens dpi fov ads mouse' : x[0] === '#crosshair' ? ' crosshair tpc1' : '')).toLowerCase().includes(q)));
+  r.push(...(mi.list || []).filter(x => x.code && String(x.name).toLowerCase().includes(q)).slice(0, 4).map(x => [`#crosshair/${x.code}`, x.name, t('crosshair')]));
   cx.innerHTML = r.map(x => `<a href="${e(x[0])}"><span class="comfoto">${x[3] ? ic(x[3].icon, x[3].rarity, 'mini') : ''}${e(x[1])}</span><small class="n">${e(x[2])}</small></a>`).join('') || `<a>–</a>`; cx.hidden = false;
 };
 addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); $('#busca').focus(); } if (ev.key === 'Enter' && ev.target.matches('th[data-o],tr[data-v]')) ev.target.click(); if (ev.key === '/' && !/INPUT|SELECT/.test(ev.target.tagName)) { ev.preventDefault(); $('#busca').focus(); } });
@@ -466,7 +469,7 @@ function about() {
   const a = (h, n, q) => `<tr><td><a href="${h}" target="_blank" rel="noopener"><b>${n}</b></a></td><td class="fraco">${q}</td></tr>`;
   tela.innerHTML = `<h1>${t('about')}</h1><section class="quadro"><div class="rola"><table><tbody>${a('https://metaforge.app/rob-run', 'MetaForge', t('servers') + ', ' + t('items').toLowerCase())}${a('https://robrunstatus.com/', 'ROB RUN Status', t('status') + ' · CC BY 4.0')}${a('https://store.steampowered.com/app/4262460/', 'Steam', t('playing'))}</tbody></table></div></section>`;
 }
-const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, status, card };
+const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, crosshair, status, card };
 const rolaMenu = () => { const on = $('#menu .on'), m = on?.parentElement; if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - 20; };
 async function rota() {
   let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch {}

@@ -110,6 +110,29 @@ export const grow = (plantas, { fan, pump, uv }) => (1 - (fan ? .12 : 0) - (pump
 export const FENCE = [0, .1, .2, .35, .5];
 // [defesa sem fusível, espaços de fusível]
 export const RAID = { home_1: [5, 9], home_2: [15, 27], car_garage_1: [4, 6], car_garage_2: [6, 12], workshop_building_1: [5, 9], storage_building_1: [10, 15], narco_farm_1: [5, 9], meth_lab_1: [3, 6], wall_2: [2, 3], wall_3: [5, 6], wall_4: [10, 9] };
-// graus por contagem do mouse com o controle em 1,00
-export const GRAU = .1031;
-export const sens = (jogo, v, fov) => v * ({ cs2: .022, apex: .022, valorant: .07, rust: .0015 * fov }[jogo]) / GRAU;
+/* sensibilidade: tudo em graus por contagem do mouse */
+// ROB RUN com o controle em 1,00 (0,0018 radiano)
+export const GRAU = .0018 * 180 / Math.PI;
+// g: graus por contagem com a sens em 1; v: valor de exemplo; mira: como o jogo faz a sens mirando (só onde a conta é conhecida)
+export const JOGOS = {
+  rust: { n: 'Rust', g: .0015, v: .4, fov: 90 }, cs2: { n: 'CS2', g: .022, v: 1.25, mira: 'cs2' }, valorant: { n: 'Valorant', g: .07, v: .4, mira: 'valorant' }, apex: { n: 'Apex', g: .022, v: 1.3 },
+  ow2: { n: 'Overwatch 2', g: .0066, v: 4, mira: 'ow2' }, fortnite: { n: 'Fortnite', g: .005555, v: 5, pct: 1 }, cod: { n: 'Call of Duty', g: .0066, v: 4 }, r6: { n: 'R6 Siege', g: .00572958, v: 5 }, rivals: { n: 'Marvel Rivals', g: .0175, v: 1.6 },
+  tarkov: { n: 'Tarkov', g: .125, v: .22 }, arc: { n: 'ARC Raiders', g: .001361, v: 20 }, finals: { n: 'THE FINALS', g: .001, v: 28 }, delta: { n: 'Delta Force', g: .01, v: 2.8 }, deadlock: { n: 'Deadlock', g: .044, v: .65 }, hunt: { n: 'Hunt: Showdown', g: .042972, v: .65 }, destiny: { n: 'Destiny 2', g: .0066, v: 4 }, halo: { n: 'Halo Infinite', g: .0225, v: 1.3 }, tf2: { n: 'TF2', g: .022, v: 1.3 },
+};
+export const grau = (jogo, v, fov) => v * JOGOS[jogo].g * (JOGOS[jogo].fov ? fov : 1);
+export const sens = (jogo, v, fov) => grau(jogo, v, fov) / GRAU;
+// mirando: CS2 = quadril × ratio × FOV do zoom / 90; Valorant = quadril × multiplicador / zoom; Overwatch = quadril × %
+export const grauMira = { cs2: (g, r, z) => g * r * z / 90, valorant: (g, r, z) => g * r / z, ow2: (g, r) => g * r / 100 };
+export const volta = (graus, dpi) => 914.4 / (dpi * graus);
+// fração da velocidade do quadril para o alvo andar igual na tela; ponto 0 = centro, 1 = borda. fovV e aspecto só contam fora do centro
+const rad = Math.PI / 180;
+export const meiaTela = (fovV, aspecto) => Math.atan(Math.tan(fovV * rad / 2) * aspecto) / rad;
+export const zoomDe = (fov, fovMira) => Math.tan(fov * rad / 2) / Math.tan(fovMira * rad / 2);
+export function naTela(zoom, ponto = 0, fovV = 0, aspecto = 1) {
+  if (!ponto) return 1 / zoom;
+  const h = ponto * Math.tan(fovV * rad / 2) * aspecto; return Math.atan(h / zoom) / Math.atan(h);
+}
+// o controle do jogo anda de 0,01 em 0,01 até 1; mult é o que corrige o resto
+export function encaixa(exato) { const v = Math.min(1, Math.max(.01, Math.round(exato * 100) / 100)); return { v, erro: (v / exato - 1) * 100, mult: exato / v, fora: exato >= 1.005 || exato < .005 }; }
+// DPI mais perto da atual em que todos os valores cabem com folga no controle
+export function outraDpi(exatos, dpi) { const d = [400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4800, 6400, 8000, 12800, 16000].filter(x => exatos.every(v => { const n = v * dpi / x; return n >= .05 && n <= 1; })); return d.sort((a, b) => Math.abs(Math.log(a / dpi)) - Math.abs(Math.log(b / dpi)))[0] ?? null; }
