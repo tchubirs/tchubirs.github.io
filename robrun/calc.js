@@ -132,7 +132,8 @@ export function naTela(zoom, ponto = 0, fovV = 0, aspecto = 1) {
   if (!ponto) return 1 / zoom;
   const h = ponto * Math.tan(fovV * rad / 2) * aspecto; return Math.atan(h / zoom) / Math.atan(h);
 }
-// o controle do jogo anda de 0,01 em 0,01 até 1; mult é o que corrige o resto
-export function encaixa(exato) { const v = Math.min(1, Math.max(.01, Math.round(exato * 100) / 100)); return { v, erro: (v / exato - 1) * 100, mult: exato / v, fora: exato >= 1.005 || exato < .005 }; }
+// o controle do jogo anda de 0,01 em 0,01 até 1; mult é o que corrige o resto.
+// baixo: uma fonte diz que o mínimo é 0,10, outra 0; ninguém conferiu no jogo
+export function encaixa(exato) { const v = Math.min(1, Math.max(.01, Math.round(exato * 100) / 100)); return { v, erro: (v / exato - 1) * 100, mult: exato / v, fora: exato >= 1.005 || exato < .005, baixo: v < .1 }; }
 // DPI mais perto da atual em que todos os valores cabem com folga no controle
-export function outraDpi(exatos, dpi) { const d = [400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4800, 6400, 8000, 12800, 16000].filter(x => exatos.every(v => { const n = v * dpi / x; return n >= .05 && n <= 1; })); return d.sort((a, b) => Math.abs(Math.log(a / dpi)) - Math.abs(Math.log(b / dpi)))[0] ?? null; }
+export function outraDpi(exatos, dpi) { const d = [400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4800, 6400, 8000, 12800, 16000].filter(x => exatos.every(v => { const n = v * dpi / x; return Math.round(n * 100) >= 10 && n <= 1; })); return d.sort((a, b) => Math.abs(Math.log(a / dpi)) - Math.abs(Math.log(b / dpi)))[0] ?? null; }

@@ -1,8 +1,9 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=2e2f363a';
-import { GL } from './icones.js?v=2e2f363a';
-import { TXT } from './texto.js?v=2e2f363a';
-import { telaMira } from './tela-mira.js?v=2e2f363a';
-import { telaSens } from './tela-sens.js?v=2e2f363a';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=f14ac8ea';
+import { GL } from './icones.js?v=f14ac8ea';
+import { TXT } from './texto.js?v=f14ac8ea';
+import { pessoas } from './mira.js?v=f14ac8ea';
+import { telaMira } from './tela-mira.js?v=f14ac8ea';
+import { telaSens } from './tela-sens.js?v=f14ac8ea';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
@@ -28,8 +29,9 @@ const nome = x => { const n = x.note || x.dif || (x.tier && !/Mk\d/.test(x.name)
 // achados por fãs nos arquivos do jogo, não confirmados pela Kefir (fontes-publicas.md)
 const FUTURO = /^(PDW90|LM 249|Mansion$|Yacht Key)/;
 
-// ícone do jogo; a linha de baixo é a raridade
-const ic = (i, r, cl = '') => `<span class="ic r${+r || 1} ${cl}">${/^[\w-]+$/.test(i || '') ? `<img src="img/items/${i}.webp" alt="" loading="lazy">` : ''}</span>`;
+// ícone do jogo; a linha de baixo é a raridade. "enorme" e "amplo" usam a versão grande (pasta g); se ela faltar, a normal
+addEventListener('error', ev => { const x = ev.target; if (x.tagName === 'IMG' && x.src.includes('/items/g/')) x.src = x.src.replace('/items/g/', '/items/'); }, true);
+const ic = (i, r, cl = '') => `<span class="ic r${+r || 1} ${cl}">${/^[\w-]+$/.test(i || '') ? `<img src="img/items/${/enorme|amplo/.test(cl) ? 'g/' : ''}${i}.webp" alt="" loading="lazy">` : ''}</span>`;
 const CATS = {"weapons":["rc556_m1",4],"ammo-grenades":["frag_grenade_1",5],"armor-bags":["vest5_m1",6],"medicine":["injector_2",5],"keys-tools":["room_key_3",4],"drugs":["drugs_6",5],"valuables":["egg_faberge_1",6],"vehicles":["buletti_soltempra",6],"car-upgrades":["car_turbocharger_2",5],"base":["home_2",4]};
 const it0 = {"weapons":"Weapons","ammo-grenades":"Ammo & Grenades","armor-bags":"Armor & Bags","medicine":"Medicine","keys-tools":"Keys & Tools","drugs":"Drugs","valuables":"Valuables","vehicles":"Vehicles","car-upgrades":"Car Upgrades","base":"Base Building"};
 const trilha = (...p) => `<p class="trilha">${p.map(([h, n]) => (h ? `<a href="${h}">${n}</a>` : `<span>${n}</span>`)).join('<i>/</i>')}</p>`;
@@ -171,7 +173,7 @@ function frota(base) {
   const v = (x, k) => { const s = x.stats.find(y => y[0] === k); return s ? parseFloat(s[1]) : null; }, col = ['Top speed', 'Acceleration', 'Handling', 'Inventory rows', 'Cargo slots'];
   const mx = Object.fromEntries(col.map(k => [k, Math.max(...base.map(x => v(x, k) || 0))]));
   $('.filtros').remove(); $('#tab').style.marginTop = '18px';
-  $('#tab').innerHTML = `<div class="frota">${[...base].sort((a, b) => a.buy - b.buy).map(x => `<a class="cartao" href="#items/${e(x.slug)}">${ic(x.icon, x.rarity, 'topo')}<span class="cab"><b>${e(x.name)}</b><span><small>${t('buy')}</small> <b class="n sinal">${curto(x.buy)}</b></span></span><span class="meds">${col.map(k => `<span class="med"><span>${e(estat(k))}</span><b class="n">${v(x, k) ?? '–'}</b><i class="barra"><span style="width:${((v(x, k) || 0) / mx[k]) * 100}%"></span></i></span>`).join('')}<span class="med"><span>${t('sell')}</span><b class="n">${x.sell ? curto(x.sell) : '–'}</b></span></span></a>`).join('')}</div>`;
+  $('#tab').innerHTML = `<div class="frota">${[...base].sort((a, b) => a.buy - b.buy).map(x => `<a class="cartao" href="#items/${e(x.slug)}">${ic(x.icon, x.rarity, 'topo amplo')}<span class="cab"><b>${e(x.name)}</b><span><small>${t('buy')}</small> <b class="n sinal">${curto(x.buy)}</b></span></span><span class="meds">${col.map(k => `<span class="med"><span>${e(estat(k))}</span><b class="n">${v(x, k) ?? '–'}</b><i class="barra"><span style="width:${((v(x, k) || 0) / mx[k]) * 100}%"></span></i></span>`).join('')}<span class="med"><span>${t('sell')}</span><b class="n">${x.sell ? curto(x.sell) : '–'}</b></span></span></a>`).join('')}</div>`;
 }
 const comoPega = g => g.buy ? `<b class="n">${din(g.buy)}</b> <span class="fraco">${(g.purchase || []).map(p => p.map(x => (lang === 'en' ? e(x) : j(x).replace(/^tier /, t('level').toLowerCase() + '\u00a0'))).join(' · ')).join('<br>')}</span>` : g.barter ? `<span class="fila">${g.barter.parts.map(p => coisa(p, ` ×${num(p.qty || 1)}`)).join('')}${g.barter.cash ? `<b class="n">${din(g.barter.cash)}</b>` : ''}</span>` : '–';
 // barra = comparado com o melhor da mesma categoria; em tempo, menor é melhor
@@ -286,7 +288,7 @@ function roubo(x, h) {
   const fato = (k, v) => `<div><p>${k}</p><b class="n">${v}</b></div>`;
   tela.innerHTML = `${trilha(['#heists', t('heists')], ['', e(x.name)])}<div class="comapa fixo"><div><h1>${e(x.name)}</h1><div class="desc"></div>
   <div class="fatos">${fato(t('upto'), `<span class="sinal">${curto(x.potential)}${x.guaranteed.unpriced?.length ? ' +' : ''}</span>`)}${x.guaranteed.cash[1] ? fato(t('cash'), `${curto(x.guaranteed.cash[0])} – ${curto(x.guaranteed.cash[1])}`) : ''}${fato(t('time'), tempo(x.openSeconds) + (semTempo(x) ? ' +' : ''))}${x.security.cameras ? fato(t('cams'), x.security.cameras) : ''}</div>
-  <section class="quadro"><h2>${t('loot')}</h2><div class="cartoes ${x.guaranteed.items.length + x.possible.length > 8 ? 'peq' : x.guaranteed.items.length + x.possible.length > 4 ? 'meio' : 'poucos'}">${[...x.guaranteed.items.map(i => [i.item, i.sell, faixaQtd(...i.qty) + '×']), ...x.possible.filter(i => !x.guaranteed.items.some(y => y.item.slug === i.slug)).map(i => [i, i.sell, t('chance')])].map(([i, v, q]) => `<a class="cartao" href="#items/${e(i.slug)}">${ic(i.icon, i.rarity, 'topo')}<span class="tx"><b>${e(i.name)}</b><small>${q}</small></span><b class="preco n">${v ? din(v) : '–'}</b></a>`).join('')}</div></section>
+  <section class="quadro"><h2>${t('loot')}</h2><div class="cartoes ${x.guaranteed.items.length + x.possible.length > 8 ? 'peq' : x.guaranteed.items.length + x.possible.length > 4 ? 'meio' : 'poucos'}">${[...x.guaranteed.items.map(i => [i.item, i.sell, faixaQtd(...i.qty) + '×']), ...x.possible.filter(i => !x.guaranteed.items.some(y => y.item.slug === i.slug)).map(i => [i, i.sell, t('chance')])].map(([i, v, q]) => `<a class="cartao" href="#items/${e(i.slug)}">${ic(i.icon, i.rarity, x.guaranteed.items.length + x.possible.length > 4 ? 'topo' : 'topo amplo')}<span class="tx"><b>${e(i.name)}</b><small>${q}</small></span><b class="preco n">${v ? din(v) : '–'}</b></a>`).join('')}</div></section>
   <div class="esq">${quadro(t('need'), levar(x).map(g => [coisa(g), `<span class="fraco porque">${g.role === 'key' ? j(g.why || '') : ''}</span>`, ...(levar(x).some(y => comoPega(y) !== '–') ? [comoPega(g).replace(/^–$/, '')] : [])]), [t('item'), '', ...(levar(x).some(y => comoPega(y) !== '–') ? [t('get')] : [])])}</div>${quadro(t('inside'), x.spots.filter(temInfo).map(p => [`<b>${e(t('p_' + p.type))}</b> <span class="fraco n">×${e(p.count)}</span>`, [...p.keys, ...p.tools, ...(p.drill ? [p.drill.item] : [])].map(g => coisa(g)).join('') || '', `<span class="n">${p.drill ? tempo(p.drill.sec) : p.unlockSec != null ? tempo(p.unlockSec) : '–'}</span>`]), ['', t('need'), t('time')])}${x.spots.some(temInfo) ? '' : `<section class="quadro"><h2>${t('inside')}</h2></section>`}<div class="lugares">${x.spots.filter(p => !temInfo(p)).map(p => `<span>${e(t('p_' + p.type))} <b class="n">×${e(p.count)}</b></span>`).join('')}</div></div><div>${cidade(h, x)}<section class="quadro"><h2>${t('near')}</h2><div class="perto">${pertos(h, x).map(y => `<div class="chapa"><a class="lug" href="#heists/${e(y.slug)}"><i class="n">${posto(h)(y)}</i><b>${e(y.name)}</b></a><div class="linha entre"><b class="n sinal">${curto(y.potential)}</b><span class="n fraco">${tempo(y.openSeconds)}${semTempo(y) ? ' +' : ''}</span></div>${levar(y).length ? soIcones(levar(y)) : `<span class="fraco">${t('noGear')}</span>`}</div>`).join('')}</div></section></div></div>`;
   scrollTo(0, 0);
 }
@@ -444,7 +446,7 @@ $('#busca').oninput = async ev => {
     ...rl.districts.filter(x => x.name.toLowerCase().includes(q)).map(x => [`#map/${sl(x.name)}`, x.name, `${t('level')} ${x.tier}`]),
     ...hs.heists.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#heists/${x.slug}`, x.name, curto(x.potential)])];
   r.push(...MENUS[3][1].map(m => [`#${m}`, t(m.startsWith('calc/') ? 'k_' + m.slice(5) : m), t('tools')]).filter(x => (x[1] + (/sens$/.test(x[0]) ? ' sens dpi fov ads mouse' : x[0] === '#crosshair' ? ' crosshair tpc1' : '')).toLowerCase().includes(q)));
-  r.push(...(mi.list || []).filter(x => x.code && String(x.name).toLowerCase().includes(q)).slice(0, 4).map(x => [`#crosshair/${x.code}`, x.name, t('crosshair')]));
+  r.push(...pessoas(mi).filter(x => x.code && x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#crosshair/${x.code}`, x.name, t('crosshair')]));
   cx.innerHTML = r.map(x => `<a href="${e(x[0])}"><span class="comfoto">${x[3] ? ic(x[3].icon, x[3].rarity, 'mini') : ''}${e(x[1])}</span><small class="n">${e(x[2])}</small></a>`).join('') || `<a>–</a>`; cx.hidden = false;
 };
 addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); $('#busca').focus(); } if (ev.key === 'Enter' && ev.target.matches('th[data-o],tr[data-v]')) ev.target.click(); if (ev.key === '/' && !/INPUT|SELECT/.test(ev.target.tagName)) { ev.preventDefault(); $('#busca').focus(); } });

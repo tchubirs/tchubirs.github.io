@@ -32,6 +32,9 @@ export function le(texto) {
   return b[20] === soma(b) ? { b: b.slice(0, 20) } : { erro: 'soma' };
 }
 
+// lista de streamers do arquivo de dados: item nulo ou sem nome fica de fora
+export const pessoas = d => (Array.isArray(d?.list) ? d.list : []).filter(x => x && typeof x.name === 'string' && x.name.trim());
+
 export function pega(b, k) {
   if (CHAVES[k]) return !!(b[CHAVES[k][0]] & CHAVES[k][1]);
   return k === 'rot' ? b[13] + (b[0] & 1) * 256 : b[CAMPOS[k][0]] / CAMPOS[k][1];
