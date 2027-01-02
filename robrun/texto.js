@@ -81,7 +81,7 @@ for (const l in ROUBO) Object.assign(TXT[l], ROUBO[l]);
 
 // cabeçalho, entrada e galeria de miras
 const VISUAL = {
-en:{vFind:'Search',zera:'Wipes',abrindo:'opening',abrir:'Open',gAll:'Streamers',gUsed:'Most used',gFama:'Famous',gNome:'Name',gLike:'similar',gNada:'Nothing here.',gSeg:'followers',gMais:'More settings',gCopia:'Copy',gLink:'Link',gAjuda:'In the game',gFoe:'Enemy',gAlly:'Ally'},
-pt:{vFind:'Buscar',zera:'Zera',abrindo:'abrindo',abrir:'Abrir',gAll:'Streamers',gUsed:'Mais usadas',gFama:'Famosos',gNome:'Nome',gLike:'parecida',gNada:'Nada aqui.',gSeg:'seguidores',gMais:'Mais ajustes',gCopia:'Copiar',gLink:'Link',gAjuda:'No jogo',gFoe:'Inimigo',gAlly:'Aliado'},
-es:{vFind:'Buscar',zera:'Wipe',abrindo:'abriendo',abrir:'Abrir',gAll:'Streamers',gUsed:'Más usadas',gFama:'Famosos',gNome:'Nombre',gLike:'parecida',gNada:'Nada aquí.',gSeg:'seguidores',gMais:'Más ajustes',gCopia:'Copiar',gLink:'Enlace',gAjuda:'En el juego',gFoe:'Enemigo',gAlly:'Aliado'}};
+en:{guide:'Guide',vFind:'Search',zera:'Wipes',abrindo:'opening',abrir:'Open',gAll:'Streamers',gUsed:'Most used',gFama:'Famous',gNome:'Name',gLike:'similar',gNada:'Nothing here.',gSeg:'followers',gMais:'More settings',gCopia:'Copy',gLink:'Link',gAjuda:'In the game',gFoe:'Enemy',gAlly:'Ally'},
+pt:{guide:'Guia',vFind:'Buscar',zera:'Zera',abrindo:'abrindo',abrir:'Abrir',gAll:'Streamers',gUsed:'Mais usadas',gFama:'Famosos',gNome:'Nome',gLike:'parecida',gNada:'Nada aqui.',gSeg:'seguidores',gMais:'Mais ajustes',gCopia:'Copiar',gLink:'Link',gAjuda:'No jogo',gFoe:'Inimigo',gAlly:'Aliado'},
+es:{guide:'Guía',vFind:'Buscar',zera:'Wipe',abrindo:'abriendo',abrir:'Abrir',gAll:'Streamers',gUsed:'Más usadas',gFama:'Famosos',gNome:'Nombre',gLike:'parecida',gNada:'Nada aquí.',gSeg:'seguidores',gMais:'Más ajustes',gCopia:'Copiar',gLink:'Enlace',gAjuda:'En el juego',gFoe:'Enemigo',gAlly:'Aliado'}};
 for (const l in VISUAL) Object.assign(TXT[l], VISUAL[l]);

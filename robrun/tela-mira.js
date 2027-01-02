@@ -1,8 +1,8 @@
 // Tela da mira: editor, cena do jogo, código e galeria. K traz as peças de app.js.
-import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, raio, pessoas } from './mira.js?v=a0903cc4';
-import { PRESETS } from './presets.js?v=a0903cc4';
-import { JOGO_ } from './texto.js?v=a0903cc4';
-import { lingua, nomeLingua, bandLingua, bandPais, marca } from './bandeiras.js?v=a0903cc4';
+import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, raio, pessoas } from './mira.js?v=c690deda';
+import { PRESETS } from './presets.js?v=c690deda';
+import { JOGO_ } from './texto.js?v=c690deda';
+import { lingua, nomeLingua, bandLingua, bandPais, marca } from './bandeiras.js?v=c690deda';
 
 const FOTOS = [1, 6, 8, 0, 5, 3, 2];
 const FUNDOS = { claro: '#dfe3df', escuro: '#15181a' };

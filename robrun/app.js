@@ -1,11 +1,12 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=a0903cc4';
-import { GL } from './icones.js?v=a0903cc4';
-import { TXT } from './texto.js?v=a0903cc4';
-import { pessoas } from './mira.js?v=a0903cc4';
-import { telaMira } from './tela-mira.js?v=a0903cc4';
-import { telaSens } from './tela-sens.js?v=a0903cc4';
-import { telaEntrada, CAPA } from './tela-entrada.js?v=a0903cc4';
-import { mapa3d } from './mapa3d.js?v=a0903cc4';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=c690deda';
+import { GL } from './icones.js?v=c690deda';
+import { TXT } from './texto.js?v=c690deda';
+import { pessoas } from './mira.js?v=c690deda';
+import { telaMira } from './tela-mira.js?v=c690deda';
+import { telaSens } from './tela-sens.js?v=c690deda';
+import { telaEntrada, CAPA } from './tela-entrada.js?v=c690deda';
+import { telaGuia, buscaGuia } from './tela-guia.js?v=c690deda';
+import { mapa3d } from './mapa3d.js?v=c690deda';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
@@ -73,7 +74,7 @@ const lot = o => `<span class="lot o${o}"><i>${[0, 1, 2, 3].map(i => `<b class="
 const meu = () => guarda.le('server');
 const CALC = ['prison', 'laundry', 'raid', 'grow', 'sell', 'sens'];
 // o menu de cima leva à primeira página do grupo; as outras aparecem na faixa logo abaixo
-const MENUS = [['servers', ['servers', 'home', 'status']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['map', ['map']], ['heists', ['heists', 'bag']], ['guns', ['guns']], ['crosshair', ['crosshair', 'calc/sens']], ['tools', [...CALC.slice(0, 5).map(k => 'calc/' + k), 'unlocks', 'card']]];
+const MENUS = [['servers', ['servers', 'home', 'status']], ['items', ['items', ...Object.keys(CATS).map(k => 'type/' + k)]], ['map', ['map']], ['heists', ['heists', 'bag']], ['guns', ['guns']], ['crosshair', ['crosshair', 'calc/sens']], ['tools', [...CALC.slice(0, 5).map(k => 'calc/' + k), 'unlocks', 'card']], ['guide', ['guide']]];
 const rotM = m => m.startsWith('type/') ? cat(m.slice(5), it0[m.slice(5)]) : m.startsWith('calc/') ? t('k_' + m.slice(5)) : m === 'items' ? t('allItems') : m === 'servers' ? t('allServers') : m === 'guns' ? t('duel') : t(m);
 
 function linhaServidor(s, agora) {
@@ -377,8 +378,9 @@ const CALCS = {
     sai: s => '<div class="niv5">' + FENCE.map((b, i) => '<div><span>' + t('kNot') + ' ' + (i + 1) + '</span><small class="n">+' + Math.round(b * 100) + '%</small><b class="n">' + din(s.v * (1 + b)) + '</b></div>').join('') + '</div>' }),
 };
 // peças que as telas em arquivo próprio usam
-const KIT = { $, tela, e, t, num, dec, guarda, url, dia, espera, dados, lang: () => lang };
+const KIT = { $, tela, e, t, num, dec, guarda, url, dia, espera, dados, coisa, rotM, capa, lang: () => lang };
 const crosshair = () => telaMira(KIT);
+const guide = qual => telaGuia(KIT, qual);
 async function calc(k) {
   if (k === 'sens') return telaSens(KIT);
   const it = (await espera(dados('items'))).items, C = CALCS[k]((i, r) => it.find(x => x.icon === i && (!r || x.rarity === r)) || { name: i, icon: i }), s = C.s;
@@ -441,13 +443,14 @@ async function avisa() {
 $('#busca').oninput = async ev => {
   const q = ev.target.value.trim().toLowerCase(), cx = $('#achados');
   if (q.length < 2) { cx.hidden = true; return; }
-  const [mi, rl, sv, it, hs] = await Promise.all([dados('crosshairs').catch(() => ({})), dados('realm').catch(() => ({ districts: [] })), dados('servers').catch(() => ({ servers: [] })), dados('items').catch(() => ({ items: [] })), dados('heists').catch(() => ({ heists: [] }))]);
+  const [gu, mi, rl, sv, it, hs] = await Promise.all([buscaGuia(q, lang).catch(() => []), dados('crosshairs').catch(() => ({})), dados('realm').catch(() => ({ districts: [] })), dados('servers').catch(() => ({ servers: [] })), dados('items').catch(() => ({ items: [] })), dados('heists').catch(() => ({ heists: [] }))]);
   if (ev.target.value.trim().toLowerCase() !== q) return;
   const r = [...acha(abertos(sv), q).slice(0, 5).map(s => [`#s/${s.k}`, `${s.n} ${cod(s)}`, falta(wipeAt(s) - Date.now())]),
     ...it.items.filter(x => x.name.toLowerCase().includes(q)).slice(0, 8).map(x => [`#items/${x.slug}`, x.name, din(x.sell), x]),
     ...rl.districts.filter(x => x.name.toLowerCase().includes(q)).map(x => [`#map/${sl(x.name)}`, x.name, `${t('level')} ${x.tier}`]),
     ...hs.heists.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => [`#heists/${x.slug}`, x.name, vale(x)])];
   r.push(...MENUS.flatMap(([g, l]) => l.map(m => [`#${m}`, rotM(m), t(g)])).filter(x => (x[1] + (/sens$/.test(x[0]) ? ' sens dpi fov ads mouse' : x[0] === '#crosshair' ? ' crosshair tpc1' : '')).toLowerCase().includes(q)));
+  r.push(...gu.map(x => [x[0], x[1], x[2] || t('guide')]));
   r.push(...pessoas(mi).filter(x => x.name.toLowerCase().includes(q)).slice(0, 4).map(x => x.code || !/^https:/.test(x.url) ? [`#crosshair/${x.code || ''}`, x.name, t('crosshair')] : [x.url, x.name, x.platform]));
   cx.innerHTML = r.map(x => `<a href="${e(x[0])}" ${x[0][0] === '#' ? '' : 'target="_blank" rel="noopener"'}><span class="comfoto">${x[3] ? ic(x[3].icon, x[3].rarity, 'mini') : ''}${e(x[1])}</span><small class="n">${e(x[2])}</small></a>`).join('') || `<a>–</a>`; cx.hidden = false;
 };
@@ -473,7 +476,7 @@ function about() {
   const a = (h, n, q) => `<tr><td><a href="${h}" target="_blank" rel="noopener"><b>${n}</b></a></td><td class="fraco">${q}</td></tr>`;
   tela.innerHTML = `<h1>${t('about')}</h1><section class="quadro"><div class="rola"><table><tbody>${a('https://metaforge.app/rob-run', 'MetaForge', t('servers') + ', ' + t('items').toLowerCase())}${a('https://robrunstatus.com/', 'ROB RUN Status', t('status') + ' · CC BY 4.0')}${a('https://store.steampowered.com/app/4262460/', 'Steam', t('playing'))}</tbody></table></div></section>`;
 }
-const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, crosshair, status, card };
+const PAG = { about, home, servers, items, type, map, guns, heists, unlocks, bag, calc, crosshair, status, card, guide };
 // submenu do celular: a rolagem começa no começo de um item e o esmaecido aparece só do lado que tem mais
 const bordas = m => { m.classList.toggle('mais-e', m.scrollLeft > 1); m.classList.toggle('mais-d', m.scrollLeft + m.clientWidth < m.scrollWidth - 17); };
 const rolaMenu = () => {
