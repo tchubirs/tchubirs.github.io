@@ -39,6 +39,6 @@ jobs:
           git add public/data versoes/indice.json
           git commit --amend --reset-author -m "robrun: dados"
           # se o PC mandou dado no meio, o dele vale
-          git push --force-with-lease=robrun-dados:$base origin HEAD:robrun-dados
+          git push --force-with-lease=robrun-dados:$base origin HEAD:robrun-dados || { git fetch -q --depth 1 origin robrun-dados; test "$(git rev-parse FETCH_HEAD)" != "$base"; git reset -q --hard FETCH_HEAD; }
           novo=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
           test "$novo" -lt 10 || { echo "::error::servidores não atualizaram"; exit 1; }
