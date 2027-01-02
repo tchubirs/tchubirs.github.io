@@ -1,10 +1,10 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=1a3311e7';
-import { GL } from './icones.js?v=1a3311e7';
-import { TXT } from './texto.js?v=1a3311e7';
-import { pessoas } from './mira.js?v=1a3311e7';
-import { telaMira } from './tela-mira.js?v=1a3311e7';
-import { telaSens } from './tela-sens.js?v=1a3311e7';
-import { mapa3d } from './mapa3d.js?v=1a3311e7';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=a52cba93';
+import { GL } from './icones.js?v=a52cba93';
+import { TXT } from './texto.js?v=a52cba93';
+import { pessoas } from './mira.js?v=a52cba93';
+import { telaMira } from './tela-mira.js?v=a52cba93';
+import { telaSens } from './tela-sens.js?v=a52cba93';
+import { mapa3d } from './mapa3d.js?v=a52cba93';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');

@@ -1,7 +1,7 @@
 // Tela da mira: editor, prévia, código e galerias. K traz as peças de app.js.
-import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, pessoas } from './mira.js?v=1a3311e7';
-import { PRESETS } from './presets.js?v=1a3311e7';
-import { JOGO_ } from './texto.js?v=1a3311e7';
+import { PADRAO, CAMPOS, CORES, AZUL_ACERTO, le, escreve, pega, poe, monta, desenho, figura, pessoas } from './mira.js?v=a52cba93';
+import { PRESETS } from './presets.js?v=a52cba93';
+import { JOGO_ } from './texto.js?v=a52cba93';
 
 const FOTOS = [1, 6, 8, 0, 5, 3, 2];
 const FUNDOS = { claro: '#dfe3df', escuro: '#15181a' };
@@ -22,7 +22,7 @@ export async function telaMira(K) {
   const noLink = (() => { try { return decodeURIComponent(/^#crosshair(?:\/|--)(.+)/.exec(location.hash)?.[1] || '').trim(); } catch { return '?'; } })(), link = noLink ? le(noLink) : null;
   let b = link?.b || le(guarda.le('mira')).b || le(PADRAO).b, lista = minhas(guarda.le('miras')), antes = [], ultimo = '', hora = 0, espLink = 0;
 
-  const rot = k => en ? JOGO_[k] : `${t('m_' + k)} <small>${JOGO_[k]}</small>`, casas = k => ({ 1: 0, 10: 1, 100: 2 })[CAMPOS[k][1]], txt = k => dec(pega(b, k), casas(k));
+  const rot = k => en ? JOGO_[k] : `<span title="${JOGO_[k]}">${t('m_' + k)}</span>`, casas = k => ({ 1: 0, 10: 1, 100: 2 })[CAMPOS[k][1]], txt = k => dec(pega(b, k), casas(k));
   const barra = k => { const [, d, mn, mx] = CAMPOS[k]; return `<div class="mi-l"><span>${rot(k)}</span><input type="range" data-m="${k}" min="${mn}" max="${mx}" step="${1 / d}" aria-label="${JOGO_[k]}"><input class="n" data-mn="${k}" inputmode="decimal" autocomplete="off" aria-label="${JOGO_[k]}"></div>`; };
   const liga = k => `<button class="mi-l mi-t" data-mt="${k}"><span>${rot(k)}</span><i></i></button>`;
   const cores = (k, r) => `<div class="mi-l"><span>${t(r)}</span><div class="cores">${CORES.map((c, i) => `<button data-mc="${k}" data-i="${i}" style="--c:${i === 7 && /acerto/i.test(k) ? AZUL_ACERTO : c}" title="${t('mc' + i)}" aria-label="${t(r)}: ${t('mc' + i)}"></button>`).join('')}</div></div>`;
