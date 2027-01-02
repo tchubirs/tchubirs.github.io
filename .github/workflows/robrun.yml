@@ -1,0 +1,42 @@
+# Atualiza os dados do site /robrun/ no ramo robrun-dados (um commit só, sem encher o histórico).
+# O PC manda a cada 10 min quando está ligado; aqui só entra se o dado estiver velho.
+name: robrun
+
+on:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/robrun.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robrun
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: robrun-dados
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Coletar, se o dado estiver velho
+        run: |
+          idade=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
+          echo "idade: $idade min"
+          if [ "$idade" -lt 25 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then exit 0; fi
+          node coletor.mjs
+          novo=$(node -p "Math.round((Date.now() - JSON.parse(fs.readFileSync('public/data/servers.json')).at) / 6e4)")
+          test "$novo" -lt 10 || { echo "::error::servidores não atualizaram"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data versoes/indice.json
+          git commit --amend --reset-author -m "robrun: dados"
+          git push --force origin HEAD:robrun-dados

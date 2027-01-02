@@ -1,0 +1,101 @@
+// Contas do site, separadas da tela para poderem ser testadas (teste.mjs).
+export const WEEK = 7 * 864e5;
+
+export const wipeAt = s => s.t + WEEK;
+export const progress = (s, now) => Math.min(1, Math.max(0, (now - s.t) / WEEK));
+
+export function left(ms) {
+  if (ms <= 0) return { d: 0, h: 0, m: 0, over: true };
+  const m = Math.floor(ms / 6e4);
+  return { d: Math.floor(m / 1440), h: Math.floor(m / 60) % 24, m: m % 60, over: false };
+}
+
+// dano cheio até fullRange; depois cada intervalo é [comprimento, dano]
+export function damageAt(w, dist) {
+  if (dist <= w.fullRange) return w.damage;
+  let fim = w.fullRange, d = w.damage;
+  for (const [comp, dano] of w.intervals) { d = dano; fim += comp; if (dist <= fim) return d; }
+  return d;
+}
+
+// Estimativa: 100 de vida; o colete absorve primeiro; todo tiro acerta.
+export function ttk(w, dist, armor, head = false) {
+  const tiro = damageAt(w, dist) * (w.pellets || 1) * (head ? w.head : 1);
+  let vida = 100, colete = armor?.capacity || 0, tiros = 0;
+  const res = armor?.resist || 0;
+  while (vida > 0 && tiros < 500) {
+    tiros++;
+    let d = tiro;
+    if (colete > 0) { d *= 1 - res; const usa = Math.min(colete, d); colete -= usa; d -= usa; }
+    vida -= d;
+  }
+  // cartucho por cartucho: depois do pente, põe um e atira
+  if (w.perShell) {
+    const extra = Math.max(0, tiros - w.magazine);
+    return { shots: tiros, ms: (tiros - 1 - extra) * w.cooldownMs + extra * Math.max(w.reloadMs, w.cooldownMs), reloads: extra };
+  }
+  const recargas = Math.floor((tiros - 1) / w.magazine);
+  return { shots: tiros, ms: (tiros - 1 - recargas) * w.cooldownMs + recargas * w.reloadMs, reloads: recargas };
+}
+
+export function cells(size) {
+  const m = /^(\d+)\s*×\s*(\d+)$/.exec(size || '');
+  return m ? m[1] * m[2] : null;
+}
+// quanto vale um quadradinho da bolsa cheio desse item
+export function perCell(item) {
+  const c = cells(item.size);
+  return c && item.sell ? (item.sell * (item.stack || 1)) / c : null;
+}
+
+// tudo que precisa ser comprado antes de chegar num nó, sem repetir
+export function unlockPath(nodes, id) {
+  const m = new Map(nodes.map(n => [n.id, n]));
+  const ordem = [], visto = new Set();
+  (function anda(i) {
+    if (visto.has(i) || !m.has(i)) return;
+    visto.add(i);
+    m.get(i).requires.forEach(anda);
+    ordem.push(m.get(i));
+  })(id);
+  return { steps: ordem, cost: ordem.reduce((a, n) => a + n.cost, 0), years: Math.max(0, ...ordem.map(n => n.years)) };
+}
+
+// menor caminho passando por todos (até 8 paradas)
+export function ordem(l) {
+  const d = (a, b) => Math.hypot(a.lng - b.lng, a.lat - b.lat); let melhor = [...l], m = Infinity;
+  (function anda(f, r, s) { if (s >= m) return; if (!r.length) { m = s; melhor = f; return; } r.forEach((x, i) => anda([...f, x], r.filter((_, k) => k !== i), s + (f.length ? d(f.at(-1), x) : 0))); })([], l, 0);
+  return melhor;
+}
+
+export function ics(s, url) {
+  const f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const w = wipeAt(s);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//fan site//wipe//EN', 'BEGIN:VEVENT',
+    `UID:${s.k}-${s.t}@wipe`, `DTSTAMP:${f(Date.now())}`, `DTSTART:${f(w)}`, `DTEND:${f(w + 18e5)}`,
+    `SUMMARY:Wipe: ${s.n} ${s.id}`, `DESCRIPTION:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Wipe in 24 hours', 'TRIGGER:-P1D', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Wipe in 1 hour', 'TRIGGER:-PT1H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+// pena: cada $500 mil inteiros tomados na Federal Raid = 1 ano, até 40; o que foi comprado conta 40%
+export function jail(cheio, bens) {
+  const total = cheio + bens * .4, years = Math.min(40, Math.floor(total / 5e5));
+  return { total, years, next: (Math.floor(total / 5e5) + 1) * 5e5 - total };
+}
+// lavagem: $54 mil/h; o bônus por volume cai conforme o dinheiro na mesa diminui. Resultado em horas
+const VOL = [[0, 0], [25e4, .15], [5e5, .25], [1e6, .35], [25e5, .5], [5e6, .7], [1e7, 1]];
+export function launder(v, bonus = 0) {
+  let h = 0;
+  for (let i = VOL.length - 1; i >= 0; i--) if (v > VOL[i][0]) { h += (v - VOL[i][0]) / (54e3 * (1 + VOL[i][1] + bonus)); v = VOL[i][0]; }
+  return h;
+}
+// plantação: 60 min menos a soma das melhorias, mais 5 s por planta para colher. Em horas
+export const grow = (plantas, { fan, pump, uv }) => (1 - (fan ? .12 : 0) - (pump ? .14 : 0) - (uv ? .24 : 0)) + plantas * 5 / 3600;
+export const FENCE = [0, .1, .2, .35, .5];
+// [defesa sem fusível, espaços de fusível]
+export const RAID = { home_1: [5, 9], home_2: [15, 27], car_garage_1: [4, 6], car_garage_2: [6, 12], workshop_building_1: [5, 9], storage_building_1: [10, 15], narco_farm_1: [5, 9], meth_lab_1: [3, 6], wall_2: [2, 3], wall_3: [5, 6], wall_4: [10, 9] };
+// graus por contagem do mouse com o controle em 1,00
+export const GRAU = .1031;
+export const sens = (jogo, v, fov) => v * ({ cs2: .022, apex: .022, valorant: .07, rust: .0015 * fov }[jogo]) / GRAU;
