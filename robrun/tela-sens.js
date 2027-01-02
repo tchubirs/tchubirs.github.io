@@ -1,6 +1,6 @@
 // Tela da sensibilidade. As contas ficam em calc.js; K traz as peças de app.js.
-import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=412ae084';
-import { le, escreve, pessoas } from './mira.js?v=412ae084';
+import { GRAU, JOGOS, grau, grauMira, volta, meiaTela, zoomDe, naTela, encaixa, outraDpi } from './calc.js?v=86082861';
+import { le, escreve, pessoas } from './mira.js?v=86082861';
 
 const ASPECTOS = { '16:9': 16 / 9, '16:10': 1.6, '21:9': 64 / 27, '32:9': 32 / 9, '4:3': 4 / 3 };
 const MODOS = ['igual', 'lento', 'volta', 'tela'], PONTOS = [0, 50, 100];
@@ -65,7 +65,7 @@ export async function telaSens(K) {
     guarda.poe('sens', JSON.stringify(s));
   };
   const cm = x => volta(x * GRAU, 1), codigo = x => { const r = le(x.code); return r.b ? `<a href="#crosshair/${escreve(r.b)}">${t('mGo')}</a>` : ''; };
-  tela.innerHTML = `<div class="linha entre"><h1>${t('k_sens')}</h1><a class="bt" href="#crosshair">${t('crosshair')}</a></div><div class="calc sens"><section class="chapa" id="ent"></section><section class="chapa" id="sai"></section></div><p class="fraco peqn">${t('sFoot')}</p>
+  tela.innerHTML = `<h1>${t('k_sens')}</h1><div class="calc sens"><section class="chapa" id="ent"></section><section class="chapa" id="sai"></section></div><p class="fraco peqn">${t('sFoot')}</p>
   ${gente.length ? `<section class="quadro"><h2>${t('sStream')} <span class="fraco">${gente.length}</span></h2><div class="rola"><table class="gente"><thead><tr><th></th><th>DPI</th><th>General</th><th>ADS</th><th>${t('sCm')}</th><th></th><th></th><th></th></tr></thead><tbody>${gente.sort((a, b) => a.name.localeCompare(b.name)).map(x => { const d = x.dpi > 0 && x.dpi < 1e5 ? x.dpi : 0, a = x.ads > 0 && x.ads <= 1 ? x.ads : 0; return `<tr><td><b>${e(x.name)}</b></td><td class="n">${d ? num(d) : '–'}</td><td class="n">${dec(x.general, 2)}</td><td class="n">${a ? dec(a, 2) : '–'}</td><td class="n">${d ? dec(cm(x.general) / d, 1) + (a ? ' · ' + dec(cm(a) / d, 1) : '') : '–'}</td><td>${codigo(x)}</td><td class="n fraco">${/^\d{4}-\d\d-\d\d$/.test(x.checked) ? dia(x.checked + 'T12:00') : ''}</td><td><a class="fraco" href="${url(x.source)}" target="_blank" rel="noopener">${t('mSource')}</a></td></tr>`; }).join('')}</tbody></table></div></section>` : ''}`;
   entra(); sai();
   $('#ent').oninput = ev => { const i = ev.target, k = i.dataset.n; if (!k) return; const v = numero(i.value, k === 'dpi' || k === 'dpi2'); if (k === 'v') s.v[s.jogo] = v; else s[k] = v; if (k === 'pct') $('#pct').textContent = v + '%'; if (k === 'dpi') { const d2 = $('[data-n=dpi2]'); if (d2) d2.placeholder = v; } sai(); };
