@@ -1,0 +1,4 @@
+historico/
+versoes/*
+!versoes/indice.json
+*.tmp
