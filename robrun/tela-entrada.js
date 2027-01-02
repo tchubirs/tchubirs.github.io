@@ -10,14 +10,14 @@
 export const CAPA = {
   rota: ['jewelry-store-east', 'electronics-store-downtown', 'looty-bay-bank'],
   largo: {
-    img: 'img/capa/cidade.webp', frente: 'img/capa/cidade-frente.webp', tam: [1920, 1080],
-    paradas: [[1699, 726], [655, 323], [1075, 146]],
-    trilho: [[1630, 841], { para: 0 }, [1629, 863], [1484, 902], [1338, 843], [1351, 679], [1019, 560], [894, 583], [813, 564], { para: 1 }, [894, 583], [973, 427], [1080, 409], [1077, 398], { para: 2 }],
+    img: 'img/capa/cidade-noite.webp', frente: 'img/capa/cidade-noite-frente.webp', tam: [2560, 1440],
+    paradas: [[2195, 682], [1285, 722], [1078, 222]],
+    trilho: [[2170, 742], { para: 0 }, [2130, 738], [2052, 883], [1987, 898], [1609, 790], [1569, 792], [1432, 773], [1394, 780], [1270, 767], { para: 1 }, [1207, 741], [1178, 666], [1223, 578], [1256, 548], [1180, 521], { para: 2 }],
   },
   cel: {
-    img: 'img/capa/cidade-cel.webp', frente: 'img/capa/cidade-cel-frente.webp', tam: [400, 480],
-    paradas: [[154, 405], [11, 105], [155, 74]],
-    trilho: [[88, 419], { para: 0 }, [71, 425], [8, 404], [15, 359], [130, 313], [125, 223], [80, 213], [74, 197], { para: 1 }, [80, 213], [204, 174], [248, 182], [255, 178], { para: 2 }],
+    img: 'img/capa/cidade-noite-cel.webp', frente: 'img/capa/cidade-noite-cel-frente.webp', tam: [1200, 1560],
+    paradas: [[640, 1188], [70, 612], [640, 258]],
+    trilho: [[706, 1249], { para: 0 }, [708, 1222], [478, 1182], [447, 1142], [523, 895], [514, 872], [514, 792], [499, 774], [492, 705], { para: 1 }, [514, 666], [604, 629], [732, 625], [783, 632], [800, 582], { para: 2 }],
   },
 };
 

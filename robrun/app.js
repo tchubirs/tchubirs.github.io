@@ -1,11 +1,11 @@
-import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=86082861';
-import { GL } from './icones.js?v=86082861';
-import { TXT } from './texto.js?v=86082861';
-import { pessoas } from './mira.js?v=86082861';
-import { telaMira } from './tela-mira.js?v=86082861';
-import { telaSens } from './tela-sens.js?v=86082861';
-import { telaEntrada, CAPA } from './tela-entrada.js?v=86082861';
-import { mapa3d } from './mapa3d.js?v=86082861';
+import { WEEK, wipeAt, progress, left, ttk, damageAt, cells, perCell, unlockPath, soma, marca, ramo, ordem, ics, jail, launder, grow, RAID, FENCE } from './calc.js?v=a0903cc4';
+import { GL } from './icones.js?v=a0903cc4';
+import { TXT } from './texto.js?v=a0903cc4';
+import { pessoas } from './mira.js?v=a0903cc4';
+import { telaMira } from './tela-mira.js?v=a0903cc4';
+import { telaSens } from './tela-sens.js?v=a0903cc4';
+import { telaEntrada, CAPA } from './tela-entrada.js?v=a0903cc4';
+import { mapa3d } from './mapa3d.js?v=a0903cc4';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tela = $('#tela');
